@@ -57,7 +57,7 @@
 
 #### ۳. 💵 بازار ارز، طلا و سکه (به تومان)
 - نمایش لحظه‌ای قیمت **دلار**، **طلای ۱۸ عیار**، **سکه تمام بهار آزادی**، **نیم سکه**، **ربع سکه** و **سکه ۱۰۰ سوتی** به همراه درصد تغییرات روزانه و نمودار روند کوتاه (Sparkline).
-- دریافت قیمت‌ها از **سایت TGJU** و برای دلار از **کانال تلگرامی `@DO_L4`** به صورت خودکار.
+- دریافت قیمت‌ها از **سایت TGJU** و برای دلار از **کانال تلگرامی `@DO_L4`** به صورت خودکار (و در صورت نبودن VPN یا فیلتربودن تلگرام، بازگشت خودکار و سریع به **TGJU** بدون گیرکردن برنامه).
 - **پشتیبانی از کانال تلگرام دلخواه:** در تنظیمات (`Telegram Dollar channel`) می‌توانید نام هر کانال عمومی تلگرامی دلخواه خودتان (بدون `@`) را وارد کنید تا قیمت دلار از همان کانال خوانده شود، یا با خالی گذاشتن آن فقط از TGJU استفاده کنید.
 - هر کدام از کارت‌ها (دلار، طلا، سکه‌ها، درصد تغییر و نمودار) را می‌توان به‌صورت جداگانه روشن یا خاموش کرد.
 
@@ -70,7 +70,7 @@
 #### ۴. 🪙 بازار رمزارزها (Crypto Market) به دلار و تومان
 - نمایش قیمت لحظه‌ای ارزهای دیجیتال با **درصد تغییرات ۲۴ ساعته** و **نمودار ۲۴ ساعته**.
 - **نمایش همزمان به دلار (`$`) و تومان (`T`):** قیمت دلاری به‌طور خودکار با نرخ زنده دلار به تومان تبدیل می‌شود و هر دو قیمت (دلار، تومان یا فقط یکی از آن‌ها) در تنظیمات قابل خاموش/روشن شدن است.
-- **قابلیت تغییر کوین‌ها در تنظیمات Windhawk:** به‌صورت پیش‌فرض `BTC,GRAM,TRX,ETH,SOL,BNB` نمایش داده می‌شوند که می‌توانید تا ۶ نماد دلخواه خودتان (مثلاً `BTC,ETH,TON,DOGE,XRP,SOL`) را در تنظیمات وارد کنید.
+- **قابلیت تغییر کوین‌ها در تنظیمات Windhawk:** به‌صورت پیش‌فرض `BTC,GRAM,TRX,ETH,SOL,BNB` نمایش داده می‌شوند که می‌توانید تا ۶ نماد دلخواه خودتان (مثلاً `BTC,ETH,TON,DOGE,XRP,SOL`) را در تنظیمات وارد کنید. در صورت عدم دسترسی یا فیلترشدن منابع بین‌المللی بدون VPN، قیمت‌ها به‌طور خودکار از **TGJU** جایگزین می‌شوند.
 
 <p align="center">
   <img src="previews/crypto-market.png" alt="بازار کریپتو به دلار و تومان" width="460" style="border-radius: 8px;"/>
@@ -80,7 +80,7 @@
 
 #### ۵. 📝 لیست کارها (To-Do List) با پشتیبانی کامل از فارسی و راست‌چین (RTL)
 - تب اختصاصی **لیست کارها** با رندر مستقیم **فونت فارسی `Vazir`** (یا هر فونت دلخواه مثل Tahoma) و پشتیبانی کامل از تایپ فارسی، انتخاب متن، کپی/پیست (`Ctrl+V`)، کلیدهای جهت‌نما و `Ctrl+A`.
-- **پشتیبانی از RTL و LTR:** در حالت راست‌چین (پیش‌فرض) تمام المان‌ها، عنوان و چک‌باکس‌ها راست‌چین و فارسی هستند، و در صورت خاموش کردن `TodoRtl` به چیدمان چپ‌چین انگلیسی تغییر می‌کند.
+- **پشتیبانی از RTL و LTR:** برچسب‌های پیش‌فرض انگلیسی هستند و با انتخاب زبان فارسی (`Modules > Language > فارسی (Persian)`) یا روشن‌کردن `Custom > Persian RTL layout (TodoRtl)` تمام عنوان‌ها، چک‌باکس‌ها و کارت‌های بازار به فارسی/راست‌چین سوئیچ می‌شوند.
 - امکان افزودن کار جدید (`+ جدید`)، تیک زدن، ویرایش، حذف تکی، پاک کردن کارهای انجام‌شده و ذخیره‌سازی خودکار روی دیسک (`TodoPersist`).
 
 <p align="center">
@@ -121,9 +121,9 @@
 | :--- | :--- | :--- |
 | **Calendar** | Gregorian calendar only | **Jalali (Shamsi) calendar** with Finglish month names, Friday-only weekend highlight option, and optional day+month above the collapsed clock (toggleable back to Gregorian). |
 | **Focus Timer** | Right-click menu presets only | Dedicated **interactive Focus Timer tab** with draggable/scrollable rotary dial, customizable 4 Focus + 2 Break preset durations, toggleable dial/presets/collapsed timer, Windows alarm chimes (`Alarm01`–`05`, `Notify`, `SystemBeep`), and configurable completion banner duration. |
-| **Currency & Gold** | Not available | **Live Iranian Market tab (Toman)** fetching Dollar (`@DO_L4` or any custom public Telegram channel + TGJU fallback), 18k Gold, Bahar Azadi, Half, Quarter, and 100-soot coins with % change and sparklines. |
-| **Crypto Market** | Not available | **Crypto Market tab** showing live prices in **both USD and Toman**, 24h % change, and 24h sparklines — coin list (`BTC,GRAM,TRX,ETH,SOL,BNB`) is customizable in Windhawk settings. |
-| **To-Do List** | Not available | **Persian RTL To-Do List tab** (`Vazir` font, inline editing, check/edit/delete, clear completed, persistent disk storage, and toggleable RTL/LTR layout). |
+| **Currency & Gold** | Not available | **Live Iranian Market tab (Toman)** fetching Dollar (`@DO_L4` / custom public Telegram channel with automatic no-VPN **TGJU** fallback), 18k Gold, Bahar Azadi, Half, Quarter, and 100-soot coins with % change and sparklines. |
+| **Crypto Market** | Not available | **Crypto Market tab** showing live prices in **both USD and Toman**, 24h % change, and 24h sparklines via CoinGecko with MEXC, Gate.io, and domestic **TGJU** fallbacks — coin list (`BTC,GRAM,TRX,ETH,SOL,BNB`) is customizable in Windhawk settings. |
+| **To-Do List** | Not available | **Persian RTL To-Do List tab** (`Vazir` font, inline editing, check/edit/delete, clear completed, persistent disk storage, and toggleable Persian RTL / English LTR layout). |
 | **Default Weather City** | Empty (IP geolocation) | **Hardcoded default `Tehran`** to prevent VPN IP drift; easily replaced with your city or cleared for IP detection. |
 | **Granular Toggles** | Some sections (Calendar, Notifications, USB, Clock, Pagination dots, Hardware cards) always on | **Everything is toggleable**: toggle Calendar tab, Clock tab, Collapsed Clock, Weather tab/collapsed independently, Windows Notifications, USB/Device alerts, Pagination dots, and individual Hardware Monitor cards (CPU/RAM/GPU/Disk/Net). |
 
@@ -194,6 +194,20 @@
 - 🟢 **Privacy Dots & System Flyouts:** Mic/camera dots, Volume & Brightness sliders, Bluetooth battery cards, Caps/Num Lock, USB alerts, Do Not Disturb, Clipboard text/image previews, and Windows Notifications.
 - 📺 **Full-Screen Autohide & Strip Mode:** Automatically hides during fullscreen apps/games, or rests as a thin strip until hovered (`Ctrl+Alt+D` instant hide/show).
 - 🎢 **360Hz+ Fluid Animations & Themes:** High-refresh spring physics, 8 curated themes + custom `#RRGGBBAA` hex colors, and real Windows DWM Blur / Acrylic backdrop.
+
+---
+
+## 🌐 Network Access (Hosts, Frequency & Toggles)
+
+| Host | Data Sent / Received | When It Runs | Setting to Turn Off |
+| :--- | :--- | :--- | :--- |
+| `call.tgju.org`, `api.tgju.org` | No user data / Toman Market & Crypto JSON | 3.5 s after startup, every `MarketRefreshMinutes` (10m default) + refresh button (also Crypto fallback) | `Custom > Currency & Gold Market tab` |
+| `t.me` | Public channel preview `t.me/s/<channel>` / Dollar quote HTML | Each Market cycle (or Crypto when Market is off); auto-falls back to TGJU without VPN | Clear `Telegram Dollar channel` |
+| `api.coingecko.com`, `api.mexc.com`, `api.gateio.ws` | Coin symbols / USD prices & 24h charts | 4.2 s after startup, every `CryptoRefreshMinutes` (5m default) + refresh button | `Custom > Crypto Market tab` |
+| `wttr.in` | `WeatherCity` (`Tehran` default, or IP if blank) / weather JSON | 3 s after startup, every 15 min | `Modules > Weather module` |
+| `amp.shazam.com` (+ cover URL) | Audio fingerprint peaks & random UUIDs / track info | Only on Song recognition hotkey (`Ctrl+Alt+R`) or menu item | `Modules > Song recognition (Shazam)` |
+| `lrclib.net` | Track title & artist / lyrics | On track change | `Modules > Lyrics module` (off by default) |
+| `api.dictionaryapi.dev`, `en.wikipedia.org`, `en.wiktionary.org` | Typed search query / definitions | When submitting a Quick Lookup search | `Modules > Quick Lookup` (off by default) |
 
 ---
 
