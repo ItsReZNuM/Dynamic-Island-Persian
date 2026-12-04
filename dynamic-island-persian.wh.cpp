@@ -1,9 +1,9 @@
 // ==WindhawkMod==
-// @id              dynamic-island-for-windows
-// @name            Dynamic Island Persian (for Windows)
-// @description     Persian & Iranian edition of Dynamic Island for Windows — Jalali calendar, live Toman Dollar/Gold & Crypto ticker, customizable Focus Timer, RTL To-Do list, and full per-module customization.
-// @version         1.4.0
-// @author          ItsReZNuM (forked from Himanshu / devcode90)
+// @id              dynamic-island-persian
+// @name            Dynamic Island Persian
+// @description     Persian & Iranian edition of Dynamic Island for Windows with Jalali calendar, live Toman Market & Crypto tickers, Focus Timer, RTL To-Do list, and full customization.
+// @version         1.0.0
+// @author          ItsReZNuM
 // @github          https://github.com/ItsReZNuM
 // @homepage        https://reznum.ir
 // @include         windhawk.exe
@@ -13,25 +13,25 @@
 
 // ==WindhawkModReadme==
 /*
-# Dynamic Island Persian (for Windows)
+# Dynamic Island Persian
 
-A Persian & Iranian edition of **Dynamic Island for Windows** — crafted with love for Persian speakers and Iranians worldwide. Includes a Jalali (Shamsi) calendar, live Dollar/Gold/Coin prices in Toman (TGJU + `@DO_L4` or any public Telegram channel), Crypto prices in USD & Toman, an interactive Focus Timer with rotary dial & alarm sounds, an RTL Persian To-Do List (`Vazir`), and granular toggles so every single module, tab, and alert can be enabled or turned off completely.
+A Persian & Iranian edition of **Dynamic Island for Windows** (forked from [devcode90/Dynamic-Island-for-Windows](https://github.com/devcode90/Dynamic-Island-for-Windows)) — built specifically for Persian speakers and Iranians worldwide. Includes a Jalali (Shamsi) calendar, live Dollar/Gold/Coin prices in Toman (TGJU + `@DO_L4` or any custom public Telegram channel), Crypto prices in USD & Toman, an interactive Focus Timer with rotary dial & alarm sounds, an RTL Persian To-Do List (`Vazir`), and granular toggles so every single module, tab, and alert can be enabled or turned off completely.
 
-![Dynamic Island running on the desktop](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/main/previews/desktop.png)
+![Dynamic Island running on the desktop](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/6d90ad6e3b01a6789d379bc271ac8bf19f4a7fa3/previews/desktop.png)
 
-![Dynamic Island surfaces](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/main/previews/Full-preview-v2.png)
+![Dynamic Island surfaces](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/6d90ad6e3b01a6789d379bc271ac8bf19f4a7fa3/previews/Full-preview-v2.png)
 
 ---
 
-## 🇮🇷 Persian & Custom Features
+## Persian & Custom Features
 
 | Feature | Description | Preview |
 | :--- | :--- | :--- |
-| **Jalali (Shamsi) Calendar** | Full Jalali calendar grid with Finglish month names, optional Friday-only weekend highlight, and optional day+month above the collapsed clock. | ![Jalali Calendar](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/main/previews/jalali-calendar.jpg) |
-| **Interactive Focus Timer** | Draggable rotary clock dial (plus scroll wheel), customizable Focus/Break presets, Windows alarm chimes, and toggleable dial/presets/collapsed indicator. | ![Focus Timer](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/main/previews/focus-timer.png) |
-| **Currency & Gold Market (Toman)** | Live Dollar (`@DO_L4` or custom Telegram channel / TGJU), 18k Gold, Bahar Azadi, Half, Quarter, and 100-soot coins with % change and sparklines. | ![Market Toman](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/main/previews/market-toman.png) |
-| **Crypto Market (USD & Toman)** | Live crypto prices (default `BTC,GRAM,TRX,ETH,SOL,BNB`, customizable in Windhawk settings) shown in both USD and live-converted Toman. | ![Crypto Market](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/main/previews/crypto-market.png) |
-| **Persian RTL To-Do List** | Compact To-Do list with Persian `Vazir` font, full RTL (or LTR) layout, inline add/edit/check/delete, and disk persistence. | ![To-Do RTL](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/main/previews/todo-rtl.png) |
+| **Jalali (Shamsi) Calendar** | Full Jalali calendar grid with Finglish month names, optional Friday-only weekend highlight, and optional day+month above the collapsed clock. | ![Jalali Calendar](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/6d90ad6e3b01a6789d379bc271ac8bf19f4a7fa3/previews/jalali-calendar.jpg) |
+| **Interactive Focus Timer** | Draggable rotary clock dial (plus scroll wheel), customizable Focus/Break presets, Windows alarm chimes, and toggleable dial/presets/collapsed indicator. | ![Focus Timer](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/6d90ad6e3b01a6789d379bc271ac8bf19f4a7fa3/previews/focus-timer.png) |
+| **Currency & Gold Market (Toman)** | Live Dollar (`@DO_L4` or custom Telegram channel / TGJU), 18k Gold, Bahar Azadi, Half, Quarter, and 100-soot coins with % change and sparklines. | ![Market Toman](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/6d90ad6e3b01a6789d379bc271ac8bf19f4a7fa3/previews/market-toman.png) |
+| **Crypto Market (USD & Toman)** | Live crypto prices (default `BTC,GRAM,TRX,ETH,SOL,BNB`, customizable in Windhawk settings) shown in both USD and live-converted Toman. | ![Crypto Market](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/6d90ad6e3b01a6789d379bc271ac8bf19f4a7fa3/previews/crypto-market.png) |
+| **Persian RTL To-Do List** | Compact To-Do list with Persian `Vazir` font, full RTL (or LTR) layout, inline add/edit/check/delete, and disk persistence. | ![To-Do RTL](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/6d90ad6e3b01a6789d379bc271ac8bf19f4a7fa3/previews/todo-rtl.png) |
 
 ---
 
@@ -41,35 +41,38 @@ The Dynamic Island intelligently expands to display context-aware dashboards. Sc
 
 | Module | Description | Preview |
 | :--- | :--- | :--- |
-| **Media Player** | Shows live album art, track details, audio waveforms, and full playback controls. | ![Media](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/main/previews/media-v2.png) |
-| **Live Lyrics** | Real-time synchronized lyrics with inline collapsed view and full lyrics tab. | ![Live Lyrics](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/main/previews/lyrics.png) |
-| **Blur & Acrylic** | Genuine Windows DWM blur and acrylic backdrop effects for modern depth. | ![Blur & Acrylic](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/main/previews/blur-acrylic.png) |
-| **Weather** | Real-time weather stats powered by wttr.in. **Default city is hardcoded to `Tehran`** — change it in Settings or leave blank for IP auto-detection (⚠️ VPNs change your detected IP city). | ![Weather](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/main/previews/weather-v2.png) |
-| **Hardware Monitor** | CPU, RAM, GPU, disk and live network throughput with per-metric toggles. | ![Hardware Monitor](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/main/previews/hardware-monitor.png) |
-| **Game Overlay** | Real-time FPS, CPU, GPU, RAM and disk, sized to whichever metrics you enable. | ![Gamebar](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/main/previews/gamebar-v2.png) |
-| **Idle View** | Minimal dashboard with your battery status, digital clock, and pagination dots. | ![Idle](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/main/previews/idle-v2.png) |
-| **Camera & Mic Privacy** | Green dot when webcam is active; orange dot when microphone is active. | ![Camera](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/main/previews/camera-detected-v2.png) |
+| **Media Player** | Shows live album art, track details, audio waveforms, and full playback controls. | ![Media](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/6d90ad6e3b01a6789d379bc271ac8bf19f4a7fa3/previews/media-v2.png) |
+| **Live Lyrics** | Real-time synchronized lyrics with inline collapsed view and full lyrics tab. | ![Live Lyrics](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/6d90ad6e3b01a6789d379bc271ac8bf19f4a7fa3/previews/lyrics.png) |
+| **Blur & Acrylic** | Genuine Windows DWM blur and acrylic backdrop effects for modern depth. | ![Blur & Acrylic](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/6d90ad6e3b01a6789d379bc271ac8bf19f4a7fa3/previews/blur-acrylic.png) |
+| **Weather** | Real-time weather stats powered by wttr.in. **Default city is hardcoded to `Tehran`** — change it in Settings or leave blank for IP auto-detection (note: VPNs change your detected IP city). | ![Weather](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/6d90ad6e3b01a6789d379bc271ac8bf19f4a7fa3/previews/weather-v2.png) |
+| **Hardware Monitor** | CPU, RAM, GPU, disk and live network throughput with per-metric toggles. | ![Hardware Monitor](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/6d90ad6e3b01a6789d379bc271ac8bf19f4a7fa3/previews/hardware-monitor.png) |
+| **Game Overlay** | Real-time FPS, CPU, GPU, RAM and disk, sized to whichever metrics you enable. | ![Gamebar](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/6d90ad6e3b01a6789d379bc271ac8bf19f4a7fa3/previews/gamebar-v2.png) |
+| **Idle View** | Minimal dashboard with your battery status, digital clock, and pagination dots. | ![Idle](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/6d90ad6e3b01a6789d379bc271ac8bf19f4a7fa3/previews/idle-v2.png) |
+| **Camera & Mic Privacy** | Green dot when webcam is active; orange dot when microphone is active. | ![Camera](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/6d90ad6e3b01a6789d379bc271ac8bf19f4a7fa3/previews/camera-detected-v2.png) |
 
 ---
 
 ## ⚙️ Full Customization & Weather Note
 
 - **Every Section Toggleable:** Turn off any dashboard tab (Clock, Calendar, Weather, Hardware Monitor, File Tray, Focus Timer, Currency Market, Crypto Market, To-Do, Lyrics), any collapsed element (Collapsed Clock, Collapsed Date, Collapsed Weather, Media Pill Clock), any popup alert (Notifications, USB/Device, Clipboard, Volume, Brightness, Caps Lock, Battery, Bluetooth, Do Not Disturb, Progress, Song Recognition, Quick Lookup), or even the side pagination dots.
-- **Weather City (`Tehran` Default):** `Weather City` defaults to **`Tehran`**. Replace it with your own city (e.g., `Mashhad`, `Shiraz`, `London`), or leave it blank to auto-detect by IP. **⚠️ Warning:** If you use a **VPN**, your IP changes continuously and IP-based geolocation may show weather from another country.
+- **Weather City (`Tehran` Default):** `Weather City` defaults to **`Tehran`**. Replace it with your own city (e.g., `Mashhad`, `Shiraz`, `London`), or leave it blank to auto-detect by IP. **Warning:** If you use a **VPN**, your IP changes continuously and IP-based geolocation may show weather from another country.
 - **Blur & Acrylic need Transparency effects:** Turn on **Settings > Personalization > Colors > Transparency effects** (and keep **Battery saver** off), then choose **Blur** or **Acrylic** under **Colors & Theming > Backdrop material**.
 - **Notifications:** Turn on **Settings > Privacy & security > Notifications > "Let apps access your notifications"**, or turn off `Modules > Notifications module` if you prefer not to show toasts on the island.
-- **⚠️ Right-click choices are per-session:** **Theme**, **shape style** and **pin open** reset to your Windhawk Mod Settings on restart — configure persistent preferences in **Mod Settings**.
+- **Right-click choices are per-session:** **Theme**, **shape style** and **pin open** reset to your Windhawk Mod Settings on restart — configure persistent preferences in **Mod Settings**.
 
 ---
 
 ## 📬 Contact & Credits
 
-- **Telegram:** [@ItsReZNuM](https://t.me/ItsReZNuM)
+Maintained by **ItsReZNuM** for Persian speakers and Iranians worldwide:
+
 - **Website:** [https://reznum.ir](https://reznum.ir)
+- **GitHub:** [https://github.com/ItsReZNuM](https://github.com/ItsReZNuM)
+- **Telegram:** [@ItsReZNuM](https://t.me/ItsReZNuM)
 - **Repository:** [ItsReZNuM/Dynamic-Island-Persian](https://github.com/ItsReZNuM/Dynamic-Island-Persian)
 
 ### Upstream Credits
-Forked from **[devcode90/Dynamic-Island-for-Windows](https://github.com/devcode90/Dynamic-Island-for-Windows)** (by **Himanshu**) with major contributions from **Sarthak Singh (sarthakaksh)**, **ciizerr**, **ChrisSch-dev**, **thevioletto**, **David Ravelo (DavidRaveloU)**, and **Retr0dev-jpg**.
+Based on **Dynamic Island for Windows v1.4.0** — forked from **[devcode90/Dynamic-Island-for-Windows](https://github.com/devcode90/Dynamic-Island-for-Windows)** (created by **Himanshu / devcode90**) with major contributions from **Sarthak Singh (sarthakaksh)**, **ciizerr**, **ChrisSch-dev**, **thevioletto**, **David Ravelo (DavidRaveloU)**, and **Retr0dev-jpg**.
 */
 // ==/WindhawkModReadme==
 
@@ -832,7 +835,7 @@ using namespace std::chrono_literals;
 
 namespace {
 
-constexpr wchar_t kWindowClass[] = L"Windhawk.DynamicIslandForWindows";
+constexpr wchar_t kWindowClass[] = L"Windhawk.DynamicIslandPersian";
 constexpr UINT WM_APP_LAYOUT_CHANGED = WM_APP + 0x442;
 constexpr UINT WM_APP_NEW_EVENT = WM_APP + 0x443;
 constexpr UINT WM_APP_MOUSE_WAKE = WM_APP + 0x446;
@@ -4482,7 +4485,7 @@ constexpr int kAccentEnableAcrylicBlurBehind = 4;
 constexpr int kWcaAccentPolicy = 19;
 constexpr int kWcaTransitionsForcedisabled = 3;
 constexpr int kMaxPills = 2;  // split / combined layouts still use one silhouette each
-constexpr wchar_t kClassName[] = L"DynamicIslandBackdrop";
+constexpr wchar_t kClassName[] = L"DynamicIslandPersianBackdrop";
 
 struct Slot {
     HWND hwnd = nullptr;
@@ -7640,7 +7643,7 @@ void PushAudioChunks(BYTE* data, UINT32 frames, WAVEFORMATEX* format) {
 // --- Weather Fetching Helpers ---
 std::string HttpGet(const wchar_t* host, const wchar_t* path, bool https = true) {
     std::string response;
-    HINTERNET hSession = WinHttpOpen(L"DynamicIsland/1.0", WINHTTP_ACCESS_TYPE_DEFAULT_PROXY, WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0);
+    HINTERNET hSession = WinHttpOpen(L"DynamicIslandPersian/1.0", WINHTTP_ACCESS_TYPE_DEFAULT_PROXY, WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0);
     if (!hSession) {
         Wh_Log(L"Weather HttpGet: WinHttpOpen failed with error %lu", GetLastError());
         return response;
@@ -8730,7 +8733,7 @@ DWORD WINAPI CryptoThreadProc(void*) {
 // ── Lyrics (LRCLIB, https://lrclib.net) ──────────────────────────────────────
 // User-Agent sent to LRCLIB.
 constexpr wchar_t kLyricsUserAgent[] =
-    L"DynamicIslandForWindows/" WH_MOD_VERSION L" (https://github.com/devcode90/Dynamic-Island-for-Windows)";
+    L"DynamicIslandPersian/" WH_MOD_VERSION L" (https://github.com/ItsReZNuM/Dynamic-Island-Persian)";
 
 bool IsUrlSafeChar(unsigned char c) {
     return (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') ||
@@ -11343,7 +11346,7 @@ int LookupRowAtContentPoint(const MediaContentPoint& pt, int rowCount, bool head
 
 // Wikimedia asks API clients to send a descriptive User-Agent with contact info.
 constexpr wchar_t kLookupUserAgent[] =
-    L"DynamicIslandForWindows/" WH_MOD_VERSION L" (https://github.com/devcode90/Dynamic-Island-for-Windows) QuickLookup";
+    L"DynamicIslandPersian/" WH_MOD_VERSION L" (https://github.com/ItsReZNuM/Dynamic-Island-Persian) QuickLookup";
 
 // Bumped for every new request AND when the card is dismissed. A worker only
 // publishes if its id is still current, so a slow reply can never resurrect a card
