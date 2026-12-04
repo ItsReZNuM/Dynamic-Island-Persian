@@ -4029,9 +4029,20 @@ void LoadSettings() {
         if (langTag.empty()) {
             langTag = L"en";
         }
+        if (DidSettingChangeSinceLastRun(L"LastConfiguredLanguage", langTag)) {
+            Wh_SetIntValue(L"LanguageOverride", -1);
+        }
         next.language = langTag;
-        const UiLanguage resolved = EqualsNoCase(langTag, L"auto") ? DetectSystemLanguage()
-                                                                  : LanguageFromTag(langTag);
+        const int langOverride = Wh_GetIntValue(L"LanguageOverride", -1);
+        UiLanguage resolved;
+        if (langOverride == 0) {
+            resolved = UiLanguage::English;
+        } else if (langOverride == 1) {
+            resolved = UiLanguage::Persian;
+        } else {
+            resolved = EqualsNoCase(langTag, L"auto") ? DetectSystemLanguage()
+                                                      : LanguageFromTag(langTag);
+        }
         g_uiLanguage.store(static_cast<int>(resolved), std::memory_order_relaxed);
     }
 
@@ -14183,6 +14194,9 @@ static constexpr UINT kShapeMenuIdBase = 50;
 // Lyrics sync submenu: +0 header (disabled), +1..+3 earlier 10/50/250, +4..+6 later 10/50/250, +7 reset.
 static constexpr UINT kLyricsSyncMenuIdBase = 60;
 
+// Language switcher submenu: +0 English, +1 Persian, +2 Follow Mod Settings.
+static constexpr UINT kLangMenuIdBase = 70;
+
 // Right-click nudge for the profile that is active right now (Bluetooth or speakers).
 // Stored separately from the Mod Settings value; effective offset = setting + nudge.
 // Deliberately does not call LoadSettings(), which also resets the pinned state.
@@ -14271,21 +14285,29 @@ void ShowContextMenu(HWND hwnd, POINT screenPoint) {
         timerRunning = g_state.timer.running;
     }
 
+    const bool fa = IsPersianUi();
     HMENU menu = CreatePopupMenu();
-    AppendMenuW(menu, MF_STRING, 40, g_manuallyHidden.load() ? L"Show Island" : L"Hide Island");
-    AppendMenuW(menu, MF_STRING, 1, L"Dismiss");
+    AppendMenuW(menu, MF_STRING, 40,
+                g_manuallyHidden.load()
+                    ? (fa ? L"\x0646\x0645\x0627\x06CC\x0634 \x062C\x0632\x06CC\x0631\x0647" : L"Show Island")
+                    : (fa ? L"\x0645\x062E\x0641\x06CC\x200C\x06A9\x0631\x062F\x0646 \x062C\x0632\x06CC\x0631\x0647" : L"Hide Island"));
+    AppendMenuW(menu, MF_STRING, 1, fa ? L"\x0628\x0633\x062A\x0646" : L"Dismiss");
     AppendMenuW(menu, MF_STRING | (g_settings.songRecognition ? 0 : (MF_GRAYED | MF_DISABLED)), 44,
-                L"Identify song");
+                fa ? L"\x062A\x0634\x062E\x06CC\x0635 \x0622\x0647\x0646\x06AF" : L"Identify song");
 
     HMENU timerMenu = CreatePopupMenu();
-    AppendMenuW(timerMenu, MF_STRING, 30, L"Start 25 min Focus");
-    AppendMenuW(timerMenu, MF_STRING, 31, L"Start 50 min Focus");
-    AppendMenuW(timerMenu, MF_STRING, 32, L"Start 5 min Break");
+    AppendMenuW(timerMenu, MF_STRING, 30, fa ? L"\x0634\x0631\x0648\x0639 \x06F2\x06F5 \x062F\x0642\x06CC\x0642\x0647 \x062A\x0645\x0631\x06A9\x0632" : L"Start 25 min Focus");
+    AppendMenuW(timerMenu, MF_STRING, 31, fa ? L"\x0634\x0631\x0648\x0639 \x06F5\x06F0 \x062F\x0642\x06CC\x0642\x0647 \x062A\x0645\x0631\x06A9\x0632" : L"Start 50 min Focus");
+    AppendMenuW(timerMenu, MF_STRING, 32, fa ? L"\x0634\x0631\x0648\x0639 \x06F5 \x062F\x0642\x06CC\x0642\x0647 \x0627\x0633\x062A\x0631\x0627\x062D\x062A" : L"Start 5 min Break");
     if (timerActive) {
-        AppendMenuW(timerMenu, MF_STRING, 33, timerRunning ? L"Pause Timer" : L"Resume Timer");
-        AppendMenuW(timerMenu, MF_STRING, 34, L"Stop Timer");
+        AppendMenuW(timerMenu, MF_STRING, 33,
+                    timerRunning
+                        ? (fa ? L"\x062A\x0648\x0642\x0641 \x062A\x0627\x06CC\x0645\x0631" : L"Pause Timer")
+                        : (fa ? L"\x0627\x062F\x0627\x0645\x0647 \x062A\x0627\x06CC\x0645\x0631" : L"Resume Timer"));
+        AppendMenuW(timerMenu, MF_STRING, 34, fa ? L"\x0644\x063A\x0648 \x062A\x0627\x06CC\x0645\x0631" : L"Stop Timer");
     }
-    AppendMenuW(menu, MF_POPUP, reinterpret_cast<UINT_PTR>(timerMenu), L"Focus Timer");
+    AppendMenuW(menu, MF_POPUP, reinterpret_cast<UINT_PTR>(timerMenu),
+                fa ? L"\x062A\x0627\x06CC\x0645\x0631 \x062A\x0645\x0631\x06A9\x0632" : L"Focus Timer");
 
     std::vector<MediaSourceMenuItem> mediaSourceItems;
     {
@@ -14308,8 +14330,11 @@ void ShowContextMenu(HWND hwnd, POINT screenPoint) {
                     clearLabel.c_str());
         AppendMenuW(menu, MF_POPUP, reinterpret_cast<UINT_PTR>(trayMenu), Loc(L"File Tray"));
     }
-    AppendMenuW(menu, MF_STRING, 2, L"Pin expanded");
-    AppendMenuW(menu, MF_STRING, 3, g_gameOverlayPinned.load() ? L"Hide game overlay" : L"Show game overlay");
+    AppendMenuW(menu, MF_STRING, 2, fa ? L"\x067E\x06CC\x0646 \x062F\x0631 \x062D\x0627\x0644\x062A \x0628\x0627\x0632" : L"Pin expanded");
+    AppendMenuW(menu, MF_STRING, 3,
+                g_gameOverlayPinned.load()
+                    ? (fa ? L"\x0645\x062E\x0641\x06CC\x200C\x06A9\x0631\x062F\x0646 \x0646\x0645\x0627\x06CC \x0628\x0627\x0632\x06CC" : L"Hide game overlay")
+                    : (fa ? L"\x0646\x0645\x0627\x06CC\x0634 \x0646\x0645\x0627\x06CC \x0628\x0627\x0632\x06CC" : L"Show game overlay"));
     {
         // g_settings already reflects any right-click override, so it is the
         // source of truth for which style is active.
@@ -14410,9 +14435,24 @@ void ShowContextMenu(HWND hwnd, POINT screenPoint) {
     AppendMenuW(themeMenu, MF_SEPARATOR, 0, nullptr);
     AppendMenuW(themeMenu, MF_STRING | (activeTheme >= kCustomThemeIndex ? MF_CHECKED : 0),
                 kThemeMenuIdBase + static_cast<UINT>(kCustomThemeIndex), L"Custom Colors");
-    AppendMenuW(menu, MF_POPUP, reinterpret_cast<UINT_PTR>(themeMenu), L"Theme");
+    AppendMenuW(menu, MF_POPUP, reinterpret_cast<UINT_PTR>(themeMenu),
+                fa ? L"\x067E\x0648\x0633\x062A\x0647" : L"Theme");
+    {
+        const int langOverride = Wh_GetIntValue(L"LanguageOverride", -1);
+        HMENU langMenu = CreatePopupMenu();
+        AppendMenuW(langMenu, MF_STRING | (!fa ? MF_CHECKED : 0), kLangMenuIdBase, L"English");
+        AppendMenuW(langMenu, MF_STRING | (fa ? MF_CHECKED : 0),
+                    kLangMenuIdBase + 1, L"\x0641\x0627\x0631\x0633\x06CC (Persian)");
+        AppendMenuW(langMenu, MF_SEPARATOR, 0, nullptr);
+        AppendMenuW(langMenu, MF_STRING | (langOverride < 0 ? MF_CHECKED : 0),
+                    kLangMenuIdBase + 2,
+                    fa ? L"\x067E\x06CC\x0631\x0648\x06CC \x0627\x0632 \x062A\x0646\x0638\x06CC\x0645\x0627\x062A" : L"Follow Mod Settings");
+        AppendMenuW(menu, MF_POPUP, reinterpret_cast<UINT_PTR>(langMenu),
+                    L"Language / \x0632\x0628\x0627\x0646");
+    }
     AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);
-    AppendMenuW(menu, MF_STRING, 9, L"Open Windhawk settings");
+    AppendMenuW(menu, MF_STRING, 9,
+                fa ? L"\x062A\x0646\x0638\x06CC\x0645\x0627\x062A Windhawk" : L"Open Windhawk settings");
 
     SetForegroundWindow(hwnd);
     DwmBackdrop::EnsureBehind(hwnd);
@@ -14573,6 +14613,16 @@ void ShowContextMenu(HWND hwnd, POINT screenPoint) {
             const int mediaTabLyricsSetting = Wh_GetIntSetting(L"Modules.MediaTabLyrics") != 0 ? 1 : 0;
             Wh_SetIntValue(L"MediaTabLyricsOverride", GetSettingsCopy().mediaTabLyrics ? 0 : 1);
             Wh_SetIntValue(L"MediaTabLyricsOverrideBase", mediaTabLyricsSetting);
+            LoadSettings();
+            g_layoutDirty = true;
+            TriggerNudge();
+            break;
+        }
+        case kLangMenuIdBase:
+        case kLangMenuIdBase + 1:
+        case kLangMenuIdBase + 2: {
+            const int val = (cmd == kLangMenuIdBase) ? 0 : ((cmd == kLangMenuIdBase + 1) ? 1 : -1);
+            Wh_SetIntValue(L"LanguageOverride", val);
             LoadSettings();
             g_layoutDirty = true;
             TriggerNudge();

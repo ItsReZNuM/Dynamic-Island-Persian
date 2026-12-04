@@ -80,7 +80,7 @@
 
 #### ۵. 📝 لیست کارها (To-Do List) با پشتیبانی کامل از فارسی و راست‌چین (RTL)
 - تب اختصاصی **لیست کارها** با رندر مستقیم **فونت فارسی `Vazir`** (یا هر فونت دلخواه مثل Tahoma) و پشتیبانی کامل از تایپ فارسی، انتخاب متن، کپی/پیست (`Ctrl+V`)، کلیدهای جهت‌نما و `Ctrl+A`.
-- **پشتیبانی از RTL و LTR:** برچسب‌های پیش‌فرض انگلیسی هستند و با انتخاب زبان فارسی (`Modules > Language > فارسی (Persian)`) یا روشن‌کردن `Custom > Persian RTL layout (TodoRtl)` تمام عنوان‌ها، چک‌باکس‌ها و کارت‌های بازار به فارسی/راست‌چین سوئیچ می‌شوند.
+- **پشتیبانی دوزبانه (انگلیسی / فارسی):** پیش‌فرضِ مود **انگلیسی کامل** است و با انتخاب **`فارسی (Persian)`** از بخش تنظیمات (`Modules > Language`) یا مستقیم از **منوی راست‌کلیک (`Language / زبان`)**، تمام ساعت، اعداد، تاریخ، تقویم شمسی، بازار، تایمر تمرکز و لیست کارها به‌صورت زنده فارسی و راست‌چین می‌شوند. همچنین گزینه `TodoRtl` چیدمان راست‌چین لیست کارها را به‌صورت مستقل کنترل می‌کند.
 - امکان افزودن کار جدید (`+ جدید`)، تیک زدن، ویرایش، حذف تکی، پاک کردن کارهای انجام‌شده و ذخیره‌سازی خودکار روی دیسک (`TodoPersist`).
 
 <p align="center">
@@ -123,7 +123,8 @@
 | **Focus Timer** | Right-click menu presets only | Dedicated **interactive Focus Timer tab** with draggable/scrollable rotary dial, customizable 4 Focus + 2 Break preset durations, toggleable dial/presets/collapsed timer, Windows alarm chimes (`Alarm01`–`05`, `Notify`, `SystemBeep`), and configurable completion banner duration. |
 | **Currency & Gold** | Not available | **Live Iranian Market tab (Toman)** fetching Dollar (`@DO_L4` / custom public Telegram channel with automatic no-VPN **TGJU** fallback), 18k Gold, Bahar Azadi, Half, Quarter, and 100-soot coins with % change and sparklines. |
 | **Crypto Market** | Not available | **Crypto Market tab** showing live prices in **both USD and Toman**, 24h % change, and 24h sparklines via CoinGecko with MEXC, Gate.io, and domestic **TGJU** fallbacks — coin list (`BTC,GRAM,TRX,ETH,SOL,BNB`) is customizable in Windhawk settings. |
-| **To-Do List** | Not available | **Persian RTL To-Do List tab** (`Vazir` font, inline editing, check/edit/delete, clear completed, persistent disk storage, and toggleable Persian RTL / English LTR layout). |
+| **Bilingual (EN / FA)** | English & 11 other languages | Full **English (default) & Persian (`fa`)** UI across clock, digits, dates, Jalali calendar, market, timer, To-Do, and **right-click `Language / زبان` menu toggle**. |
+| **To-Do List** | Not available | **To-Do List tab** (`Vazir` font, inline editing, check/edit/delete, clear completed, persistent disk storage, and toggleable RTL/LTR layout). |
 | **Default Weather City** | Empty (IP geolocation) | **Hardcoded default `Tehran`** to prevent VPN IP drift; easily replaced with your city or cleared for IP detection. |
 | **Granular Toggles** | Some sections (Calendar, Notifications, USB, Clock, Pagination dots, Hardware cards) always on | **Everything is toggleable**: toggle Calendar tab, Clock tab, Collapsed Clock, Weather tab/collapsed independently, Windows Notifications, USB/Device alerts, Pagination dots, and individual Hardware Monitor cards (CPU/RAM/GPU/Disk/Net). |
 
