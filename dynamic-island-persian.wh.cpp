@@ -2582,6 +2582,19 @@ inline bool IsPersianUi() {
     return g_uiLanguage.load(std::memory_order_relaxed) == static_cast<int>(UiLanguage::Persian);
 }
 
+inline std::wstring ToPersianDigits(std::wstring text) {
+    for (wchar_t& ch : text) {
+        if (ch >= L'0' && ch <= L'9') {
+            ch = static_cast<wchar_t>(0x06F0 + (ch - L'0'));
+        }
+    }
+    return text;
+}
+
+inline std::wstring LocDigits(std::wstring text) {
+    return IsPersianUi() ? ToPersianDigits(std::move(text)) : text;
+}
+
 inline bool UseTodoRtl(const Settings& s) {
     return s.todoRtl || IsPersianUi();
 }
@@ -2627,12 +2640,24 @@ UiLanguage DetectSystemLanguage() {
 std::wstring FormatIslandTime(const SYSTEMTIME& local, bool followSystem, bool use24Hour,
                               bool showSeconds) {
     wchar_t buffer[64] = {};
+    const bool fa = IsPersianUi();
+    auto finalize = [&](std::wstring s) {
+        if (!fa) return s;
+        for (const auto& [from, to] : {std::pair{L"AM", L"\x0642.\x0638"}, std::pair{L"PM", L"\x0628.\x0638"}}) {
+            size_t pos = 0;
+            while ((pos = s.find(from, pos)) != std::wstring::npos) {
+                s.replace(pos, 2, to);
+                pos += 3;
+            }
+        }
+        return ToPersianDigits(std::move(s));
+    };
 
     if (followSystem) {
         const DWORD flags = showSeconds ? 0 : TIME_NOSECONDS;
         if (GetTimeFormatEx(LOCALE_NAME_USER_DEFAULT, flags, &local, nullptr, buffer,
                             ARRAYSIZE(buffer)) > 0) {
-            return buffer;
+            return finalize(buffer);
         }
         return L"--:--";
     }
@@ -2642,7 +2667,7 @@ std::wstring FormatIslandTime(const SYSTEMTIME& local, bool followSystem, bool u
                                        : (showSeconds ? L"h:mm:ss tt" : L"h:mm tt");
     if (GetTimeFormatEx(LOCALE_NAME_USER_DEFAULT, 0, &local, pattern, buffer,
                         ARRAYSIZE(buffer)) > 0) {
-        return buffer;
+        return finalize(buffer);
     }
     return L"--:--";
 }
@@ -2730,14 +2755,15 @@ std::wstring FormatIslandDate(const SYSTEMTIME& local, const std::wstring& custo
                               const wchar_t* fallbackPattern) {
     if (!g_jalaliCalendar.load(std::memory_order_relaxed)) {
         wchar_t buffer[128] = {};
+        const wchar_t* locName = IsPersianUi() ? L"fa-IR" : LOCALE_NAME_USER_DEFAULT;
         if (!customFormat.empty() &&
-            GetDateFormatEx(LOCALE_NAME_USER_DEFAULT, 0, &local, customFormat.c_str(), buffer,
+            GetDateFormatEx(locName, 0, &local, customFormat.c_str(), buffer,
                             ARRAYSIZE(buffer), nullptr) > 0) {
-            return buffer;
+            return LocDigits(buffer);
         }
-        if (GetDateFormatEx(LOCALE_NAME_USER_DEFAULT, 0, &local, fallbackPattern, buffer,
+        if (GetDateFormatEx(locName, 0, &local, fallbackPattern, buffer,
                             ARRAYSIZE(buffer), nullptr) > 0) {
-            return buffer;
+            return LocDigits(buffer);
         }
         return std::wstring();
     }
@@ -2802,7 +2828,7 @@ std::wstring FormatIslandDate(const SYSTEMTIME& local, const std::wstring& custo
         out.push_back(ch);
         ++i;
     }
-    return out;
+    return LocDigits(std::move(out));
 }
 
 const wchar_t* Loc(const wchar_t* english) {
@@ -14754,6 +14780,8 @@ std::wstring WidestDigitForm(std::wstring text) {
     for (wchar_t& c : text) {
         if (c >= L'0' && c <= L'9') {
             c = L'0';
+        } else if (c >= 0x06F0 && c <= 0x06F9) {
+            c = 0x06F0;
         }
     }
     return text;
@@ -15115,7 +15143,7 @@ class Renderer {
             }
             constexpr float kWeatherIconReserve = 17.0f;  // 13px vector icon + 4px gap
             metrics.weatherWidth = kWeatherIconReserve +
-                MeasureTextWidthCached(WidestDigitForm(tempBuf), fmt, idleWeatherWidthCache_);
+                MeasureTextWidthCached(WidestDigitForm(LocDigits(tempBuf)), fmt, idleWeatherWidthCache_);
         }
 
         metrics.hasPrivacy =
@@ -16414,13 +16442,14 @@ class Renderer {
                                accent.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
         }
 
-        wchar_t yearStr[16] = {};
-        swprintf_s(yearStr, L"%d", dispYear);
+        wchar_t yearStrBuf[16] = {};
+        swprintf_s(yearStrBuf, L"%d", dispYear);
+        const std::wstring yearStr = LocDigits(yearStrBuf);
         mutedBrush_->SetOpacity(0.62f);
         if (smallTextFormat_) {
             smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
             smallTextFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
-            target_->DrawTextW(yearStr, static_cast<UINT32>(wcslen(yearStr)), smallTextFormat_.Get(),
+            target_->DrawTextW(yearStr.c_str(), static_cast<UINT32>(yearStr.size()), smallTextFormat_.Get(),
                                D2D1::RectF(hero.left, hero.top + 21.0f * scale,
                                            hero.right, hero.top + 36.0f * scale),
                                mutedBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
@@ -16428,10 +16457,11 @@ class Renderer {
             smallTextFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
         }
 
-        wchar_t dayStr[16] = {};
-        swprintf_s(dayStr, L"%d", dispDay);
+        wchar_t dayStrBuf[16] = {};
+        swprintf_s(dayStrBuf, L"%d", dispDay);
+        const std::wstring dayStr = LocDigits(dayStrBuf);
         textBrush_->SetOpacity(0.97f);
-        target_->DrawTextW(dayStr, static_cast<UINT32>(wcslen(dayStr)),
+        target_->DrawTextW(dayStr.c_str(), static_cast<UINT32>(dayStr.size()),
                            calDayLargeFormat_ ? calDayLargeFormat_.Get() : hugeTextFormat_.Get(),
                            D2D1::RectF(hero.left, hero.top + 34.0f * scale,
                                        hero.right, hero.bottom - 26.0f * scale),
@@ -16495,7 +16525,7 @@ class Renderer {
         for (int d = 1; d <= monthDays; ++d) {
             const D2D1_RECT_F cell = D2D1::RectF(gridStart + col * colW, datesTop + row * rowH,
                                                  gridStart + (col + 1) * colW, datesTop + (row + 1) * rowH);
-            const std::wstring dayText = std::to_wstring(d);
+            const std::wstring dayText = LocDigits(std::to_wstring(d));
             const int weekday = (firstDay + col) % 7;
             const bool isWeekend = settings.jalaliWeekendFridayOnly ? (weekday == 5)
                                                                     : (weekday == 0 || weekday == 6);
@@ -16819,9 +16849,10 @@ class Renderer {
     }
 
     void DrawWeatherDashboard(const SharedState& state, D2D1_RECT_F rect, const Settings& settings, double now, float scale, bool hasWeather, const std::wstring& wIcon, const std::wstring& wText) {
-        wchar_t wTemp[32] = {};
-        if (hasWeather) swprintf_s(wTemp, L"%.0f\x00B0", state.weather.temperature);
-        else wcscpy_s(wTemp, L"--\x00B0");
+        wchar_t wTempBuf[32] = {};
+        if (hasWeather) swprintf_s(wTempBuf, L"%.0f\x00B0", state.weather.temperature);
+        else wcscpy_s(wTempBuf, L"--\x00B0");
+        const std::wstring wTemp = LocDigits(wTempBuf);
 
         std::wstring city = hasWeather ? state.weather.city : std::wstring(Loc(L"Locating..."));
         std::wstring desc = wText;
@@ -16870,7 +16901,7 @@ class Renderer {
         textBrush_->SetOpacity(0.98f);
         if (hugeTextFormat_) {
             hugeTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
-            target_->DrawTextW(wTemp, static_cast<UINT32>(wcslen(wTemp)), hugeTextFormat_.Get(),
+            target_->DrawTextW(wTemp.c_str(), static_cast<UINT32>(wTemp.size()), hugeTextFormat_.Get(),
                                D2D1::RectF(heroLeft + 52.0f * scale, readingCenterY - 32.0f * scale,
                                            heroRight, readingCenterY + 32.0f * scale),
                                textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
@@ -16958,12 +16989,12 @@ class Renderer {
         const std::wstring windUnit = settings.weatherFahrenheit ? L" mph" : L" km/h";
         const Metric metrics[3] = {
             {0, Loc(L"Wind"),
-             hasWeather ? state.weather.windSpeed + windUnit + L" " + WindDirToArrow(state.weather.windDir)
+             hasWeather ? LocDigits(state.weather.windSpeed) + windUnit + L" " + WindDirToArrow(state.weather.windDir)
                         : std::wstring(L"--")},
             {1, Loc(L"Feels Like"),
-             hasWeather ? state.weather.feelsLike + L"\x00B0" : std::wstring(L"--")},
+             hasWeather ? LocDigits(state.weather.feelsLike) + L"\x00B0" : std::wstring(L"--")},
             {2, Loc(L"Humidity"),
-             hasWeather ? state.weather.humidity + L"%" : std::wstring(L"--")},
+             hasWeather ? LocDigits(state.weather.humidity) + L"%" : std::wstring(L"--")},
         };
 
         const float cardH = 40.0f * scale;
@@ -17650,22 +17681,32 @@ class Renderer {
             }
         }
 
-        wchar_t timeBuf[24] = {};
+        const bool fa = IsPersianUi();
+        wchar_t timeRaw[24] = {};
         const int remSec = static_cast<int>(std::ceil(remaining));
-        swprintf_s(timeBuf, L"%02d:%02d", remSec / 60, remSec % 60);
+        swprintf_s(timeRaw, L"%02d:%02d", remSec / 60, remSec % 60);
+        const std::wstring timeBuf = LocDigits(timeRaw);
         textBrush_->SetOpacity(0.97f);
         IDWriteTextFormat* mainTimeFmt = (!showDial && hugeTextFormat_) ? hugeTextFormat_.Get() : clockFormat_.Get();
         if (mainTimeFmt) {
-            target_->DrawTextW(timeBuf, static_cast<UINT32>(wcslen(timeBuf)), mainTimeFmt,
+            target_->DrawTextW(timeBuf.c_str(), static_cast<UINT32>(timeBuf.size()), mainTimeFmt,
                                D2D1::RectF(leftCard.left, center.y - 18.0f * scale,
                                            leftCard.right, center.y + 18.0f * scale),
                                textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
         }
 
         const wchar_t* statusTxt = isFinished
-            ? L"Complete!"
-            : (isActive ? (state.timer.running ? (state.timer.isBreak ? L"Break" : L"Focus") : L"Paused")
-                        : (dialHover ? L"Rotate dial" : (showDial && g_timerDialSeconds.load(std::memory_order_relaxed) >= 10 ? L"Custom dial" : L"Focus Timer")));
+            ? (fa ? L"\x062A\x0645\x0627\x0645 \x0634\x062F!" : L"Complete!")
+            : (isActive
+                ? (state.timer.running
+                    ? (state.timer.isBreak ? (fa ? L"\x0627\x0633\x062A\x0631\x0627\x062D\x062A" : L"Break")
+                                           : (fa ? L"\x062A\x0645\x0631\x06A9\x0632" : L"Focus"))
+                    : (fa ? L"\x0645\x062A\x0648\x0642\x0641" : L"Paused"))
+                : (dialHover
+                    ? (fa ? L"\x0628\x0686\x0631\x062E\x0627\x0646\x06CC\x062F" : L"Rotate dial")
+                    : (showDial && g_timerDialSeconds.load(std::memory_order_relaxed) >= 10
+                        ? (fa ? L"\x062F\x0644\x062E\x0648\x0627\x0647" : L"Custom dial")
+                        : (fa ? L"\x062A\x0627\x06CC\x0645\x0631 \x062A\x0645\x0631\x06A9\x0632" : L"Focus Timer"))));
         if (smallTextFormat_) {
             smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
             smallTextFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
@@ -17696,21 +17737,25 @@ class Renderer {
         if (isActive) {
             const D2D1_RECT_F b0 = TimerTabLayout::ActionBtnRect(leftCard.left, leftCard.bottom, 0, true, cardW);
             const D2D1_RECT_F b1 = TimerTabLayout::ActionBtnRect(leftCard.left, leftCard.bottom, 1, true, cardW);
-            drawBtn(b0, state.timer.running ? L"Pause" : L"Resume", hoveredAction == 0);
-            drawBtn(b1, L"Stop", hoveredAction == 1);
+            const wchar_t* pauseLbl = state.timer.running
+                ? (fa ? L"\x062A\x0648\x0642\x0641" : L"Pause")
+                : (fa ? L"\x0627\x062F\x0627\x0645\x0647" : L"Resume");
+            drawBtn(b0, pauseLbl, hoveredAction == 0);
+            drawBtn(b1, fa ? L"\x0644\x063A\x0648" : L"Stop", hoveredAction == 1);
         } else {
             const D2D1_RECT_F b0 = TimerTabLayout::ActionBtnRect(leftCard.left, leftCard.bottom, 0, false, cardW);
-            wchar_t startLbl[32] = {};
+            wchar_t startRaw[32] = {};
             if (isFinished) {
-                wcscpy_s(startLbl, L"Dismiss");
+                wcscpy_s(startRaw, fa ? L"\x0628\x0633\x062A\x0646" : L"Dismiss");
             } else if (dialSeconds < 60) {
-                swprintf_s(startLbl, L"Start %ds", dialSeconds);
+                swprintf_s(startRaw, fa ? L"\x0634\x0631\x0648\x0639 %d\x062B" : L"Start %ds", dialSeconds);
             } else if ((dialSeconds % 60) != 0) {
-                swprintf_s(startLbl, L"Start %d:%02d", dialSeconds / 60, dialSeconds % 60);
+                swprintf_s(startRaw, fa ? L"\x0634\x0631\x0648\x0639 %d:%02d" : L"Start %d:%02d", dialSeconds / 60, dialSeconds % 60);
             } else {
-                swprintf_s(startLbl, L"Start %dm", dialSeconds / 60);
+                swprintf_s(startRaw, fa ? L"\x0634\x0631\x0648\x0639 %d\x062F" : L"Start %dm", dialSeconds / 60);
             }
-            drawBtn(b0, startLbl, hoveredAction == 0);
+            const std::wstring startLbl = LocDigits(startRaw);
+            drawBtn(b0, startLbl.c_str(), hoveredAction == 0);
         }
 
         if (showPresets) {
@@ -17723,7 +17768,7 @@ class Renderer {
             if (boldTextFormat_) {
                 boldTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
                 textBrush_->SetOpacity(0.92f);
-                const wchar_t* hdr = IsPersianUi()
+                const wchar_t* hdr = fa
                     ? L"\x062A\x0627\x06CC\x0645\x0631 \x062A\x0645\x0631\x06A9\x0632"
                     : L"Focus Timer";
                 target_->DrawTextW(hdr, static_cast<UINT32>(wcslen(hdr)), boldTextFormat_.Get(),
@@ -17738,13 +17783,16 @@ class Renderer {
                 br.right = rect.left + br.right * scale;
                 br.top = rect.top + br.top * scale;
                 br.bottom = rect.top + br.bottom * scale;
-                wchar_t pLbl[32] = {};
+                wchar_t pRaw[32] = {};
                 if (i < 4) {
-                    swprintf_s(pLbl, L"%dm Focus", settings.timerFocusPresets[static_cast<size_t>(i)]);
+                    swprintf_s(pRaw, fa ? L"%d\x062F \x062A\x0645\x0631\x06A9\x0632" : L"%dm Focus",
+                               settings.timerFocusPresets[static_cast<size_t>(i)]);
                 } else {
-                    swprintf_s(pLbl, L"%dm Break", settings.timerBreakPresets[static_cast<size_t>(i - 4)]);
+                    swprintf_s(pRaw, fa ? L"%d\x062F \x0627\x0633\x062A\x0631\x0627\x062D\x062A" : L"%dm Break",
+                               settings.timerBreakPresets[static_cast<size_t>(i - 4)]);
                 }
-                drawBtn(br, pLbl, hoveredAction == (10 + i));
+                const std::wstring pLbl = LocDigits(pRaw);
+                drawBtn(br, pLbl.c_str(), hoveredAction == (10 + i));
             }
         }
 
@@ -17793,11 +17841,12 @@ class Renderer {
         }
         if (smallTextFormat_) {
             if (!updatedTimeStr.empty()) {
+                const std::wstring dispTime = LocDigits(updatedTimeStr);
                 smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_TRAILING);
                 smallTextFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
                 mutedBrush_->SetOpacity(0.65f);
-                target_->DrawTextW(updatedTimeStr.c_str(),
-                                   static_cast<UINT32>(updatedTimeStr.size()),
+                target_->DrawTextW(dispTime.c_str(),
+                                   static_cast<UINT32>(dispTime.size()),
                                    smallTextFormat_.Get(),
                                    D2D1::RectF(rect.left + 140.0f * scale, refBtn.top,
                                                refBtn.left - 6.0f * scale, refBtn.bottom),
@@ -17811,8 +17860,9 @@ class Renderer {
     void DrawPriceChangeBadge(D2D1_RECT_F box, float changePct, float scale, DWRITE_TEXT_ALIGNMENT align) {
         (void)scale;
         if (!smallTextFormat_) return;
-        wchar_t pctBuf[24] = {};
-        swprintf_s(pctBuf, L"%+.2f%%", changePct);
+        wchar_t pctRaw[24] = {};
+        swprintf_s(pctRaw, L"%+.2f%%", changePct);
+        const std::wstring pctBuf = LocDigits(pctRaw);
         D2D1_COLOR_F pCol = (changePct > 0.005f)
             ? D2D1::ColorF(0.22f, 0.85f, 0.45f, settingsOpacity_)
             : (changePct < -0.005f
@@ -17821,7 +17871,7 @@ class Renderer {
         if (ID2D1SolidColorBrush* pBrush = AcquireBrush(pCol)) {
             smallTextFormat_->SetTextAlignment(align);
             smallTextFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
-            target_->DrawTextW(pctBuf, static_cast<UINT32>(wcslen(pctBuf)), smallTextFormat_.Get(),
+            target_->DrawTextW(pctBuf.c_str(), static_cast<UINT32>(pctBuf.size()), smallTextFormat_.Get(),
                                box, pBrush, D2D1_DRAW_TEXT_OPTIONS_CLIP);
             smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
             smallTextFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
@@ -17971,7 +18021,9 @@ class Renderer {
                                   a.history, scale);
             }
 
-            const std::wstring priceStr = (a.priceToman > 0) ? MarketParser::FormatWithCommas(a.priceToman) : L"--";
+            const std::wstring priceStr = (a.priceToman > 0)
+                ? LocDigits(MarketParser::FormatWithCommas(a.priceToman))
+                : std::wstring(L"--");
             if (smallTextFormat_) {
                 smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_TRAILING);
                 smallTextFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
@@ -18059,8 +18111,8 @@ class Renderer {
                 const bool showToman = settings.cryptoShowToman;
                 const std::wstring usdStr = CryptoParser::FormatUsdPrice(a.priceUsd);
                 const std::wstring tomanStr = (a.priceToman > 0)
-                    ? (MarketParser::FormatWithCommas(a.priceToman) + L" T")
-                    : L"--";
+                    ? LocDigits(MarketParser::FormatWithCommas(a.priceToman) + (IsPersianUi() ? L" \x062A" : L" T"))
+                    : std::wstring(L"--");
 
                 if (showUsd && showToman) {
                     textBrush_->SetOpacity(0.96f);
@@ -19155,32 +19207,33 @@ class Renderer {
             std::wstring label;
             D2D1_COLOR_F dotColor;
 
+            const bool fa = IsPersianUi();
             if (camActive && micActive) {
                 dotColor = settings.privacyDotsCamHex;
                 if (!state.system.cameraApp.empty() && !state.system.micApp.empty() && state.system.cameraApp == state.system.micApp) {
-                    label = state.system.cameraApp + L" is using camera & microphone";
+                    label = state.system.cameraApp + (fa ? L" \x062F\x0631 \x062D\x0627\x0644 \x0627\x0633\x062A\x0641\x0627\x062F\x0647 \x0627\x0632 \x062F\x0648\x0631\x0628\x06CC\x0646 \x0648 \x0645\x06CC\x06A9\x0631\x0648\x0641\x0648\x0646" : L" is using camera & microphone");
                 } else if (!state.system.cameraApp.empty() && !state.system.micApp.empty()) {
-                    label = state.system.cameraApp + L" & " + state.system.micApp + L" using camera & mic";
+                    label = state.system.cameraApp + L" & " + state.system.micApp + (fa ? L" \x062F\x0631 \x062D\x0627\x0644 \x0627\x0633\x062A\x0641\x0627\x062F\x0647 \x0627\x0632 \x062F\x0648\x0631\x0628\x06CC\x0646 \x0648 \x0645\x06CC\x06A9\x0631\x0648\x0641\x0648\x0646" : L" using camera & mic");
                 } else if (!state.system.cameraApp.empty()) {
-                    label = state.system.cameraApp + L" is using camera & microphone";
+                    label = state.system.cameraApp + (fa ? L" \x062F\x0631 \x062D\x0627\x0644 \x0627\x0633\x062A\x0641\x0627\x062F\x0647 \x0627\x0632 \x062F\x0648\x0631\x0628\x06CC\x0646 \x0648 \x0645\x06CC\x06A9\x0631\x0648\x0641\x0648\x0646" : L" is using camera & microphone");
                 } else if (!state.system.micApp.empty()) {
-                    label = state.system.micApp + L" is using camera & microphone";
+                    label = state.system.micApp + (fa ? L" \x062F\x0631 \x062D\x0627\x0644 \x0627\x0633\x062A\x0641\x0627\x062F\x0647 \x0627\x0632 \x062F\x0648\x0631\x0628\x06CC\x0646 \x0648 \x0645\x06CC\x06A9\x0631\x0648\x0641\x0648\x0646" : L" is using camera & microphone");
                 } else {
-                    label = L"Camera & microphone in use";
+                    label = fa ? L"\x062F\x0648\x0631\x0628\x06CC\x0646 \x0648 \x0645\x06CC\x06A9\x0631\x0648\x0641\x0648\x0646 \x0641\x0639\x0627\x0644 \x0627\x0633\x062A" : L"Camera & microphone in use";
                 }
             } else if (camActive) {
                 dotColor = settings.privacyDotsCamHex;
                 if (!state.system.cameraApp.empty()) {
-                    label = state.system.cameraApp + L" is using your camera";
+                    label = state.system.cameraApp + (fa ? L" \x062F\x0631 \x062D\x0627\x0644 \x0627\x0633\x062A\x0641\x0627\x062F\x0647 \x0627\x0632 \x062F\x0648\x0631\x0628\x06CC\x0646" : L" is using your camera");
                 } else {
-                    label = L"Camera in use";
+                    label = fa ? L"\x062F\x0648\x0631\x0628\x06CC\x0646 \x0641\x0639\x0627\x0644 \x0627\x0633\x062A" : L"Camera in use";
                 }
             } else {
                 dotColor = settings.privacyDotsMicHex;
                 if (!state.system.micApp.empty()) {
-                    label = state.system.micApp + L" is using your microphone";
+                    label = state.system.micApp + (fa ? L" \x062F\x0631 \x062D\x0627\x0644 \x0627\x0633\x062A\x0641\x0627\x062F\x0647 \x0627\x0632 \x0645\x06CC\x06A9\x0631\x0648\x0641\x0648\x0646" : L" is using your microphone");
                 } else {
-                    label = L"Microphone in use";
+                    label = fa ? L"\x0645\x06CC\x06A9\x0631\x0648\x0641\x0648\x0646 \x0641\x0639\x0627\x0644 \x0627\x0633\x062A" : L"Microphone in use";
                 }
             }
 
@@ -19393,14 +19446,15 @@ class Renderer {
                         iconSize, visual, iconStrong.Get(), iconSoft.Get());
                 }
 
-                wchar_t weatherLabel[16] = {};
-                if (hasWeather) swprintf_s(weatherLabel, L"%.0f\x00B0", state.weather.temperature);
-                else wcscpy_s(weatherLabel, ARRAYSIZE(weatherLabel), L"--\x00B0");
+                wchar_t weatherRaw[16] = {};
+                if (hasWeather) swprintf_s(weatherRaw, L"%.0f\x00B0", state.weather.temperature);
+                else wcscpy_s(weatherRaw, ARRAYSIZE(weatherRaw), L"--\x00B0");
+                const std::wstring weatherLabel = LocDigits(weatherRaw);
 
                 const D2D1_RECT_F wRect =
                     D2D1::RectF(slotX + iconSize + iconGap, rect.top,
                                 slotX + idleMetrics.weatherWidth, rect.bottom);
-                target_->DrawTextW(weatherLabel, static_cast<UINT32>(wcslen(weatherLabel)), idleFmt,
+                target_->DrawTextW(weatherLabel.c_str(), static_cast<UINT32>(weatherLabel.size()), idleFmt,
                                    wRect, textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
             }
             textBrush_->SetOpacity(1.0f);
