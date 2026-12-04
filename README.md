@@ -1,168 +1,242 @@
-# 🏝️ Dynamic Island for Windows
+<div align="center">
 
-A smooth, interactive overlay for your desktop, inspired by Apple's Dynamic Island. It brings a sleek media widget, notifications, and system alerts to Windows without slowing down your PC.
+# 🏝️ Dynamic Island Persian (for Windows)
+
+### **نسخه پارسی و ایرانی‌سازی‌شده‌ی Dynamic Island برای ویندوز**
+
+[🇺🇸 English](#english) • [🇮🇷 فارسی](#persian) • [✨ Differences vs Original](#differences-from-upstream) • [📬 Contact](#contact)
+
+> **ساخته‌شده با عشق برای پارسی‌زبانان و ایرانیان سراسر جهان — تلاشی کوچک و صمیمانه برای هموطنان عزیز.**  
+> *Crafted specifically for Persian speakers and Iranians worldwide — a dedicated effort for fellow Iranians.*
+
+<p align="center">
+  <img src="previews/desktop.png" alt="Dynamic Island running on the desktop" width="900" style="border-radius: 8px; margin: 10px;"/>
+</p>
+
+<p align="center">
+  <img src="previews/Full-preview-v2.png" alt="Dynamic Island surfaces" width="760" style="border-radius: 8px; margin: 10px;"/>
+</p>
+
+</div>
 
 ---
 
-## 📸 See it in Action
+<a id="persian"></a>
+## 🇮🇷 معرفی نسخه پارسی (فارسی)
+
+**Dynamic Island Persian** یک نسخه ارتقایافته و شخصی‌سازی‌شده از پروژه [Dynamic Island for Windows](https://github.com/devcode90/Dynamic-Island-for-Windows) است که به‌طور ویژه برای **پارسی‌زبانان و ایرانیان داخل و خارج از کشور** طراحی شده است. علاوه بر حفظ تمامی امکانات پروژه اصلی (کنترل رسانه، لیریک زنده، تشخیص آهنگ Shazam، بلور/اکریلیک واقعی ویندوز، مانیتور سخت‌افزار، پوشه کشیدن فایل و...)، بخش‌های اختصاصی زیر با بالاترین سطح شخصی‌سازی اضافه شده‌اند؛ به‌طوری که **هر بخش، تب یا هشدار را می‌توان حتی به‌طور کامل خاموش کرد**.
+
+### 🌟 امکانات جدید و اختصاصی این نسخه
+
+#### ۱. 📅 تقویم شمسی (جلالی) و تاریخ بالای ساعت
+- تبدیل کامل تب تقویم به **تقویم شمسی (جلالی)** با نام ماه‌های فینگلیش، سال شمسی و محاسبه دقیق سال‌های کبیسه.
+- امکان انتخاب **تعطیلی آخر هفته فقط جمعه** (یا شنبه و یکشنبه به سبک میلادی) و تنظیم روز اول هفته.
+- نمایش **روز و ماه بالای ساعت** در حالت جمع‌شده (Collapsed Pill) با فرمت قابل تنظیم (پیش‌فرض: `d MMMM` مثل `13 Azar`) و آیکون برداری آب‌وهوا.
+- امکان خاموش کردن کامل تقویم شمسی (بازگشت به میلادی) یا خاموش کردن کل تب تقویم از تنظیمات.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/9fdd6610ff4e48928ecde99362a87f1d43afefbe/previews/desktop.png" alt="Dynamic Island running on the desktop" width="900" style="border-radius: 8px; margin: 10px;"/>
+  <img src="previews/jalali-calendar.jpg" alt="تقویم شمسی در Dynamic Island Persian" width="460" style="border-radius: 8px;"/>
 </p>
 
+---
+
+#### ۲. ⏱️ تایمر تمرکز (Focus Timer) تعاملی با شخصی‌سازی پیشرفته
+- اضافه شدن **تب اختصاصی Focus Timer** در داخل جزیره (در کنار دسترسی از منوی راست‌کلیک).
+- **صفحه چرخان تعاملی (Rotary Dial):** می‌توانید با کشیدن دایره دور ساعت یا چرخاندن اسکرول ماوس روی آن، زمان دلخواه (از ۱۰ ثانیه تا ۱۲۰ دقیقه) را تنظیم کنید.
+- **شخصی‌سازی کامل دکمه‌ها و ظاهر:**
+  - تغییر مدت‌زمان پیش‌فرض دکمه Start (`TimerFocusMinutes`) و استراحت (`TimerBreakMinutes`).
+  - تغییر **هر ۴ دکمه Focus** و **هر ۲ دکمه Break** به مقادیر دلخواه در تنظیمات (`TimerFocusPresets` و `TimerBreakPresets`).
+  - قابلیت **خاموش/روشن کردن دایره چرخان** (`TimerShowDial`)، **مخفی کردن دکمه‌های آماده** (`TimerShowPresets`)، و **خاموش کردن نمایش تایمر در حالت جمع‌شده** (`TimerShowCollapsed`).
+  - انتخاب **صدای زنگ پایان تایمر** (`Alarm01` تا `Alarm05`، `Notify` و `SystemBeep`) و مدت نمایش بنر پایان.
+
 <p align="center">
-  <img src="https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/9fdd6610ff4e48928ecde99362a87f1d43afefbe/previews/Full-preview-v2.png" alt="Dynamic Island surfaces" width="760" style="border-radius: 8px; margin: 10px;"/>
+  <img src="previews/focus-timer.png" alt="تایمر تمرکز تعاملی" width="460" style="border-radius: 8px;"/>
 </p>
+
+---
+
+#### ۳. 💵 بازار ارز، طلا و سکه (به تومان)
+- نمایش لحظه‌ای قیمت **دلار**، **طلای ۱۸ عیار**، **سکه تمام بهار آزادی**، **نیم سکه**، **ربع سکه** و **سکه ۱۰۰ سوتی** به همراه درصد تغییرات روزانه و نمودار روند کوتاه (Sparkline).
+- دریافت قیمت‌ها از **سایت TGJU** و برای دلار از **کانال تلگرامی `@DO_L4`** به صورت خودکار.
+- **پشتیبانی از کانال تلگرام دلخواه:** در تنظیمات (`Telegram Dollar channel`) می‌توانید نام هر کانال عمومی تلگرامی دلخواه خودتان (بدون `@`) را وارد کنید تا قیمت دلار از همان کانال خوانده شود، یا با خالی گذاشتن آن فقط از TGJU استفاده کنید.
+- هر کدام از کارت‌ها (دلار، طلا، سکه‌ها، درصد تغییر و نمودار) را می‌توان به‌صورت جداگانه روشن یا خاموش کرد.
+
+<p align="center">
+  <img src="previews/market-toman.png" alt="بازار دلار، طلا و سکه به تومان" width="460" style="border-radius: 8px;"/>
+</p>
+
+---
+
+#### ۴. 🪙 بازار رمزارزها (Crypto Market) به دلار و تومان
+- نمایش قیمت لحظه‌ای ارزهای دیجیتال با **درصد تغییرات ۲۴ ساعته** و **نمودار ۲۴ ساعته**.
+- **نمایش همزمان به دلار (`$`) و تومان (`T`):** قیمت دلاری به‌طور خودکار با نرخ زنده دلار به تومان تبدیل می‌شود و هر دو قیمت (دلار، تومان یا فقط یکی از آن‌ها) در تنظیمات قابل خاموش/روشن شدن است.
+- **قابلیت تغییر کوین‌ها در تنظیمات Windhawk:** به‌صورت پیش‌فرض `BTC,GRAM,TRX,ETH,SOL,BNB` نمایش داده می‌شوند که می‌توانید تا ۶ نماد دلخواه خودتان (مثلاً `BTC,ETH,TON,DOGE,XRP,SOL`) را در تنظیمات وارد کنید.
+
+<p align="center">
+  <img src="previews/crypto-market.png" alt="بازار کریپتو به دلار و تومان" width="460" style="border-radius: 8px;"/>
+</p>
+
+---
+
+#### ۵. 📝 لیست کارها (To-Do List) با پشتیبانی کامل از فارسی و راست‌چین (RTL)
+- تب اختصاصی **لیست کارها** با رندر مستقیم **فونت فارسی `Vazir`** (یا هر فونت دلخواه مثل Tahoma) و پشتیبانی کامل از تایپ فارسی، انتخاب متن، کپی/پیست (`Ctrl+V`)، کلیدهای جهت‌نما و `Ctrl+A`.
+- **پشتیبانی از RTL و LTR:** در حالت راست‌چین (پیش‌فرض) تمام المان‌ها، عنوان و چک‌باکس‌ها راست‌چین و فارسی هستند، و در صورت خاموش کردن `TodoRtl` به چیدمان چپ‌چین انگلیسی تغییر می‌کند.
+- امکان افزودن کار جدید (`+ جدید`)، تیک زدن، ویرایش، حذف تکی، پاک کردن کارهای انجام‌شده و ذخیره‌سازی خودکار روی دیسک (`TodoPersist`).
+
+<p align="center">
+  <img src="previews/todo-rtl.png" alt="لیست کارها با پشتیبانی از RTL و فارسی" width="460" style="border-radius: 8px;"/>
+</p>
+
+---
+
+### 🌤️ نکته مهم درباره آب‌وهوا (پیش‌فرض تهران و هشدار VPN)
+
+> [!WARNING]
+> **شهر پیش‌فرض آب‌وهوا به صورت هاردکد روی `Tehran` قرار داده شده است.**
+>
+> - برای دیدن آب‌وهوای شهر خودتان، وارد تنظیمات مود در Windhawk شوید و در بخش **Modules & Features → Weather City (Optional)** نام شهر خود را به انگلیسی جایگزین کنید (مثلاً `Mashhad`، `Shiraz`، `Isfahan`، `Tabriz`، `Khorramabad`، `London` و...).
+> - اگر این فیلد را **خالی بگذارید**، برنامه به‌صورت خودکار از روی **آی‌پی (IP)** موقعیت شما را تشخیص می‌دهد.
+> - **⚠️ هشدار وی‌پی‌ان (VPN):** در صورت خالی گذاشتن نام شهر، با روشن کردن VPN آی‌پی شما مدام تغییر می‌کند و ممکن است آب‌وهوای شهرها و کشورهای دیگر (مثلاً آلمان، هلند، آمریکا و...) نمایش داده شود! بنابراین برای کاربران داخل ایران توصیه می‌شود نام شهر خود را به‌صورت دستی وارد کنید.
+
+---
+
+### 🎛️ شخصی‌سازی حداکثری (خاموش کردن کامل هر بخش)
+
+در این نسخه تقریباً **تمامی بخش‌ها** به صورت جداگانه قابل خاموش یا تنظیم هستند:
+- **خاموش کردن هر تب داشبورد:** ساعت (`ClockTab`)، تقویم (`CalendarModule`)، آب‌وهوا (`WeatherTab`)، مانیتور سخت‌افزار (`HardwareMonitorModule` + تک‌تک کارت‌های CPU/RAM/GPU/Disk/Network)، قفسه فایل (`FileTrayModule`)، تایمر تمرکز (`TimerTab`)، بازار ارز و طلا (`MarketModule`)، کریپتو (`CryptoModule`)، لیست کارها (`TodoModule`) و لیریک (`Lyrics`).
+- **خاموش کردن بخش‌های حالت جمع‌شده:** ساعت جمع‌شده (`ClockCollapsed`)، تاریخ بالای ساعت (`CollapsedPillDate`)، آب‌وهوای جمع‌شده (`WeatherCollapsed`)، ساعت کنار پخش موسیقی (`MediaPillClock`) و تایمر جمع‌شده (`TimerShowCollapsed`).
+- **خاموش کردن تمامی اعلان‌ها و پاپ‌آپ‌ها:** نوتیفیکیشن‌های ویندوز (`Notifications`)، هشدار اتصال/قطع USB (`UsbIndicator`)، کلیپ‌بورد (`Clipboard`)، ولوم (`Volume`)، روشنایی (`Brightness`)، Caps/Num Lock (`CapsLock`)، باتری (`Battery`)، بلوتوث (`BluetoothIndicator`)، Do Not Disturb، نوار پیشرفت (`Progress`)، نقاط حریم خصوصی دوربین/میکروفون (`PrivacyDots` / `PrivacyDotsMic` / `PrivacyDotsCam`) و حتی **نقطه‌های صفحه‌بندی کنار جزیره** (`ShowTabPagination`).
+
+---
+
+<a id="english"></a>
+## 🇺🇸 English Overview
+
+**Dynamic Island Persian** is an enhanced, Iranian & Persian-friendly fork of **[Dynamic Island for Windows](https://github.com/devcode90/Dynamic-Island-for-Windows)** — built specifically for **Persian speakers and Iranians around the world**. It preserves every upstream feature (including Media Controls, Live Lyrics, Song Recognition via Shazam, Quick Lookup, File Tray with drag-out, Windows Blur/Acrylic backdrop, and 360Hz+ spring animations) while adding five major new modules and deep per-section customization so **every single tab, indicator, and popup can be toggled off**.
+
+<a id="differences-from-upstream"></a>
+### 🔄 Differences from Original Project (`devcode90/Dynamic-Island-for-Windows`)
+
+| Area | Original Project | Dynamic Island Persian (This Fork) |
+| :--- | :--- | :--- |
+| **Calendar** | Gregorian calendar only | **Jalali (Shamsi) calendar** with Finglish month names, Friday-only weekend highlight option, and optional day+month above the collapsed clock (toggleable back to Gregorian). |
+| **Focus Timer** | Right-click menu presets only | Dedicated **interactive Focus Timer tab** with draggable/scrollable rotary dial, customizable 4 Focus + 2 Break preset durations, toggleable dial/presets/collapsed timer, Windows alarm chimes (`Alarm01`–`05`, `Notify`, `SystemBeep`), and configurable completion banner duration. |
+| **Currency & Gold** | Not available | **Live Iranian Market tab (Toman)** fetching Dollar (`@DO_L4` or any custom public Telegram channel + TGJU fallback), 18k Gold, Bahar Azadi, Half, Quarter, and 100-soot coins with % change and sparklines. |
+| **Crypto Market** | Not available | **Crypto Market tab** showing live prices in **both USD and Toman**, 24h % change, and 24h sparklines — coin list (`BTC,GRAM,TRX,ETH,SOL,BNB`) is customizable in Windhawk settings. |
+| **To-Do List** | Not available | **Persian RTL To-Do List tab** (`Vazir` font, inline editing, check/edit/delete, clear completed, persistent disk storage, and toggleable RTL/LTR layout). |
+| **Default Weather City** | Empty (IP geolocation) | **Hardcoded default `Tehran`** to prevent VPN IP drift; easily replaced with your city or cleared for IP detection. |
+| **Granular Toggles** | Some sections (Calendar, Notifications, USB, Clock, Pagination dots, Hardware cards) always on | **Everything is toggleable**: toggle Calendar tab, Clock tab, Collapsed Clock, Weather tab/collapsed independently, Windows Notifications, USB/Device alerts, Pagination dots, and individual Hardware Monitor cards (CPU/RAM/GPU/Disk/Net). |
+
+---
+
+## 📸 See it in Action (Original & Persian Dashboards)
+
+### Persian & Custom Modules
+
+| Jalali Calendar | Interactive Focus Timer | Currency & Gold (Toman) | Crypto (USD & Toman) | Persian RTL To-Do List |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="previews/jalali-calendar.jpg" width="210" /> | <img src="previews/focus-timer.png" width="210" /> | <img src="previews/market-toman.png" width="210" /> | <img src="previews/crypto-market.png" width="210" /> | <img src="previews/todo-rtl.png" width="210" /> |
+
+### Core Dashboards (Upstream)
+
+| Media Player | Calendar (Gregorian) | Weather | Game Overlay | Idle View |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="previews/media-v2.png" width="200" /> | <img src="previews/calendar.png" width="200" /> | <img src="previews/weather-v2.png" width="200" /> | <img src="previews/gamebar-v2.png" width="200" /> | <img src="previews/idle-v2.png" width="200" /> |
 
 ### 🎵 Live Lyrics
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/lyrics.png" alt="Live Lyrics on Dynamic Island" width="880" style="border-radius: 8px; margin: 10px;"/>
+  <img src="previews/lyrics.png" alt="Live Lyrics on Dynamic Island" width="880" style="border-radius: 8px; margin: 10px;"/>
 </p>
 
 ### 🪟 Real Blur & Acrylic Backdrop
 
 <p align="center">
-  <video src="https://github.com/devcode90/Dynamic-Island-for-Windows/raw/main/previews/blur.mp4" controls="controls" muted="muted" width="880" style="border-radius: 8px; margin: 10px; max-height: 480px;">
-    <a href="https://github.com/devcode90/Dynamic-Island-for-Windows/raw/main/previews/blur.mp4">
-      <img src="https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/blur-acrylic.png" alt="Dynamic Island Real Blur & Acrylic Backdrop" width="880" style="border-radius: 8px; margin: 10px;"/>
+  <video src="https://github.com/ItsReZNuM/Dynamic-Island-Persian/raw/main/previews/blur.mp4" controls="controls" muted="muted" width="880" style="border-radius: 8px; margin: 10px; max-height: 480px;">
+    <a href="https://github.com/ItsReZNuM/Dynamic-Island-Persian/raw/main/previews/blur.mp4">
+      <img src="previews/blur-acrylic.png" alt="Dynamic Island Real Blur & Acrylic Backdrop" width="880" style="border-radius: 8px; margin: 10px;"/>
     </a>
   </video>
 </p>
 
-### Dashboards
-
-| Media Player | Calendar | Weather | Game Overlay | Idle View |
-| :---: | :---: | :---: | :---: | :---: |
-| <img src="https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/9fdd6610ff4e48928ecde99362a87f1d43afefbe/previews/media-v2.png" width="200" /> | <img src="https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/9fdd6610ff4e48928ecde99362a87f1d43afefbe/previews/calendar.png" width="200" /> | <img src="https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/9fdd6610ff4e48928ecde99362a87f1d43afefbe/previews/weather-v2.png" width="200" /> | <img src="https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/9fdd6610ff4e48928ecde99362a87f1d43afefbe/previews/gamebar-v2.png" width="200" /> | <img src="https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/9fdd6610ff4e48928ecde99362a87f1d43afefbe/previews/idle-v2.png" width="200" /> |
-
 ### Hardware Monitor
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/9fdd6610ff4e48928ecde99362a87f1d43afefbe/previews/hardware-monitor.png" alt="Hardware Monitor" width="420" style="border-radius: 8px; margin: 10px;"/>
+  <img src="previews/hardware-monitor.png" alt="Hardware Monitor" width="420" style="border-radius: 8px; margin: 10px;"/>
 </p>
 
 ### Themes
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/9fdd6610ff4e48928ecde99362a87f1d43afefbe/previews/themes.png" alt="Themes" width="760" style="border-radius: 8px; margin: 10px;"/>
+  <img src="previews/themes.png" alt="Themes" width="760" style="border-radius: 8px; margin: 10px;"/>
 </p>
 
 ### Privacy Indicators
 
 | Camera Detected | Microphone Detected |
 | :---: | :---: |
-| <img src="https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/9fdd6610ff4e48928ecde99362a87f1d43afefbe/previews/camera-detected-v2.png" width="200" /> | <img src="https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/9fdd6610ff4e48928ecde99362a87f1d43afefbe/previews/mic-detected-v2.png" width="200" /> |
+| <img src="previews/camera-detected-v2.png" width="200" /> | <img src="previews/mic-detected-v2.png" width="200" /> |
 
 ---
 
-## ✨ What it does
+## ✨ Core Features (Full List)
 
-**🚀 New Features (Added in Latest Update):**
-
-- 🎤 **Live Lyrics:** Switch on "Show lyrics on collapsed island" from the right-click menu to see the current line pan across the pill as it is sung.
-- 🎶 **Song Recognition (Shazam):** Identify any track playing on your desktop in seconds — the island listens to your system audio and displays the song title, artist, and cover art with zero API keys required.
-- 📖 **Quick Lookup:** Once enabled under Modules, press `Ctrl+Alt+Space` to open a search box right on the island to instantly find definitions or summaries for words and clipboard text.
-- 🔀 **Cross-Source Media Switching:** Smoothly swap between active playback controls of multiple media apps simultaneously without opening the apps.
-- 💾 **Lyrics Cache:** Fast, local caching of lyrics retrieved from LRCLIB (sending title, artist, album, and duration to look up matching tracks) stored in the mod's storage folder with a tiny disk footprint.
-- 📺 **Full-Screen Autohide:** Smart autohide ensures the island stays completely out of your way during full-screen apps, videos, and gaming.
-- 🙈 **Instant Hide/Unhide:** Toggle the island visibility instantly with a customizable shortcut (Default: `Ctrl+Alt+D`). It consumes almost no CPU while hidden!
-- 🕒 **Expandable Hover Clock:** Hover over the island to instantly expand a sleek clock displaying the current time and date.
-- ⏱️ **Built-in Focus Timer:** Stay productive by launching a focus timer anytime simply by right-clicking the island.
-- 📶 **Bluetooth Integration:** Get rich notifications showing the connected device's name, battery level, and logo whenever a Bluetooth device connects or disconnects.
-- 🎵 **Smooth Media Controls:** Fully overhauled media controls directly from the island. No more lag or bugs—just fluid, instant playback control alongside live album art.
-- 🖼️ **Image Clipboard Thumbnails:** Instantly preview a thumbnail of any image you copy to your clipboard. It's highly optimized and adds zero load to your system.
-- 🔕 **Do Not Disturb Integration:** Respects Windows notification panel Do Not Disturb mode and displays a status alert when toggled.
-
-**Core Features:**
-
-- 🟢 **Privacy Dots:** See an orange dot when your mic is on and a green dot for your camera.
-- 📅 **Dashboards:** Scroll your mouse wheel to easily switch between Media, Calendar, and live Weather (via wttr.in).
-- 🔒 **Key Alerts:** Get quick visual popups when you hit Caps Lock or Num Lock.
-- 🔋 **Battery & Power:** Fluid animations when you plug in, unplug, or hit low battery.
-- 🔌 **USB Status:** Visual alerts whenever you plug in a USB drive.
-- 🎢 **360Hz+ Fluid Animations:** Ultra-smooth spring physics with support for high refresh rate monitors (up to 360Hz/500Hz+) with zero idle CPU drain.
-- 🖥️ **Windows 11 Style:** Swap to a modern Windows 11 Fluent style.
-- 📊 **Game Overlay:** Real-time FPS, CPU, GPU, and RAM stats built right in.
-- 📋 **Text & Notifications:** Instantly preview your text clipboard history or see your latest Windows notifications.
-- 🎨 **Themes & Fonts:** Eight curated themes — Obsidian, Graphite, Slate, Nord, Evergreen, Espresso, Plum, and a light Porcelain — switchable from the right-click Theme submenu, or customize your own palette and use custom font families.
+- 🇮🇷 **Jalali Calendar & Collapsed Date:** Full Shamsi calendar with Friday-only weekend mode and optional `d MMMM` date above the collapsed clock.
+- ⏱️ **Interactive Focus Timer:** Rotary clock dial + mouse-wheel adjustment + 6 customizable Focus/Break preset buttons + Windows alarm chimes + toggleable UI parts.
+- 💵 **Live Dollar, Gold & Coin Market (Toman):** Live quotes from **TGJU** and **`@DO_L4`** (or any custom public Telegram channel), with % change and sparkline mini charts.
+- 🪙 **Crypto Market (USD & Toman):** Up to 6 configurable coins (`BTC,GRAM,TRX,ETH,SOL,BNB` by default) from CoinGecko (with MEXC/Gate fallback), converted live to Toman.
+- 📝 **RTL Persian To-Do List:** `Vazir` font rendering, inline add/edit/check/delete, clear done, disk persistence, and RTL/LTR toggle.
+- 🎶 **Song Recognition (Shazam):** Identify any track playing on your desktop in seconds — zero API keys required.
+- 🎤 **Live Lyrics & Collapsed Lyrics:** Real-time synced lyrics from LRCLIB with karaoke wipe, Bluetooth sync offset, and local disk cache.
+- 📖 **Quick Lookup:** Press `Ctrl+Alt+Space` to look up words or clipboard text right inside the island.
+- 🔀 **Cross-Source Media Switching:** Swap between multiple active media players directly from the island.
+- 🗂️ **File Tray:** Drag files onto the island to park them on a shelf, click to open, or drag back out into any folder/app.
+- 🟢 **Privacy Dots & System Flyouts:** Mic/camera dots, Volume & Brightness sliders, Bluetooth battery cards, Caps/Num Lock, USB alerts, Do Not Disturb, Clipboard text/image previews, and Windows Notifications.
+- 📺 **Full-Screen Autohide & Strip Mode:** Automatically hides during fullscreen apps/games, or rests as a thin strip until hovered (`Ctrl+Alt+D` instant hide/show).
+- 🎢 **360Hz+ Fluid Animations & Themes:** High-refresh spring physics, 8 curated themes + custom `#RRGGBBAA` hex colors, and real Windows DWM Blur / Acrylic backdrop.
 
 ---
 
-## ⚙️ Customization
+## ⚙️ Weather City & Customization Notes
 
-Tweak the mod easily from the **Windhawk settings panel**:
-
-- **Position:** Place it Top Center, Top Left, Top Right, Bottom Center, Bottom Left, or Bottom Right, with optional separate vertical offsets for the collapsed and expanded states.
-- **Scale & Fonts:** Adjust the size scale, scale all island text independently from 70% to 160%, and specify any custom font family with automatic system fallbacks.
-- **Shortcuts:** Customize your keyboard shortcuts, including the instant hide/unhide toggle (Default: `Ctrl+Alt+D`).
-- **Style:** Choose the classic iPhone Pill look, macOS Notch, or modern Windows 11 style.
-- **Themes & Colors:** Choose built-in presets (with matching borders), set custom palette colors, or let album art dynamically tint the island. Hex colors accept an alpha channel (`#RRGGBBAA`) for a translucent island with crisp text.
-- **Depth & Material:** Toggle the layered depth shading, the specular glass edge, and the soft drop shadow, and dial the album-art accent bloom from 0 to 200%.
-- **Backdrop Material:** Turn on real Windows blur or frosted acrylic behind the island, then set how much of it shows through. Requires Windows 10 1803 or newer (on older builds the island just stays opaque) and Windows' **Transparency effects** turned on, see the note below.
-- **Language:** Pick from 12 languages, or let the island follow your Windows display language.
-- **Clock & Date:** Choose 12- or 24-hour time, show seconds, promote the date above the time, and set a custom date pattern — CJK forms like `yyyy年MM月dd日` work as typed.
-- **File Tray:** Enable the shelf, then drag files onto the island to park them. Click a row to open it; right-click the island to clear it. Files are only referenced, never copied or moved.
-- **Media Exclusions:** Name apps or sites that should never make the island expand on a track change, so short-form video feeds stop popping it open.
-- **Game Overlay:** Choose which of FPS, CPU, GPU, RAM and disk to show, and switch to a compact strip that fits the taskbar.
-- **Refresh Rate & Animations:** Match your display's refresh rate (up to 360Hz/500Hz+), select physics styles (Smooth, Default, Bouncy, Snappy), and fine-tune animation speeds.
-- **Audio Spectrum & Progress Bar:** Choose the audio visualizer next to the album art (Classic Bars, Pulse Orb, Plasma Thread or Peak Matrix) and the look of the song progress bar (Slim, Wavy, Squiggle or Bar).
-- **Track-Change Animations:** Optionally animate the song title, artist, album, cover flip, playback controls and the collapsed pill's cover spin. Off by default, in **Animations & Performance**.
-- **Media Pill Clock:** Optionally show the current time on the left of the collapsed media pill, using the same 12/24-hour and seconds settings as the idle clock.
-- **Volume & Brightness Flyouts:** Slider banners appear on the island when the system volume or your laptop screen brightness changes. Both can be switched off in **Modules & Features**.
-- **Modules & Visibility:** Configure media, dashboards, privacy dots, system flyouts, auto-hide idle behavior, and shortcuts.
-- **Notification Permission (for Notifications):** Windows must allow apps to read your notifications. Turn on **Settings → Privacy & security → Notifications → "Let apps access your notifications"**. If this is off, Windows denies the listener and no notification will reach the island no matter how the mod is configured. When notifications still don't show, check the mod's log in Windhawk for a "permission not granted" line. Note: notifications from command-line consoles and terminal hosts (PowerShell, cmd.exe, conhost) are filtered out by default to avoid toast spam from terminal scripts and build jobs.
-
-> [!NOTE]
-> **Blur & Acrylic need Windows' Transparency effects.**
->
-> Windows does not enable this on every PC by default, and the Blur and Acrylic backdrop will not show without it (you will only see a flat tint instead). Turn it on in **Settings → Personalization → Colors → Transparency effects**. On Windows 11 you can also find it under **Settings → Accessibility → Visual effects → Transparency effects**.
->
-> Also make sure **Battery saver** is off, because it disables these effects too. Then pick a material under **Mod Settings → Themes → Backdrop material**. The change applies live, no restart needed.
-
-> [!IMPORTANT]
-> **The right-click menu is per-session, not persistent configuration.**
->
-> **Theme**, **shape style** (Pill / Notch / Windows 11) and **pin open** are re-applied from your Windhawk settings every time the mod restarts, so a reboot, a mod update, or disabling and re-enabling the mod will discard whatever you picked from the menu. Set anything you want to keep in the **Mod Settings** tab instead.
->
-> Transparency and Expand-on-hover chosen from the menu do survive a restart, but the settings tab remains the reliable place to configure them.
+- **Weather Default (`Tehran`):** `Weather City (Optional)` is hardcoded to **`Tehran`** by default. Replace it with your own city (e.g., `Mashhad`, `Shiraz`, `London`) to see your local weather, or leave it blank to detect your city via IP. **⚠️ VPN Warning:** If you leave it blank while using a VPN, your IP changes constantly and the weather widget may show cities from other countries.
+- **Full Per-Section Control:** Every dashboard tab (`ClockTab`, `CalendarModule`, `WeatherTab`, `HardwareMonitorModule` + per-metric toggles, `FileTrayModule`, `TimerTab`, `MarketModule`, `CryptoModule`, `TodoModule`, `Lyrics`), every collapsed strip item (`ClockCollapsed`, `CollapsedPillDate`, `WeatherCollapsed`, `MediaPillClock`, `TimerShowCollapsed`), every alert (`Notifications`, `UsbIndicator`, `Clipboard`, `Volume`, `Brightness`, `CapsLock`, `Battery`, `BluetoothIndicator`, `Progress`, `DoNotDisturbIndicator`), and `ShowTabPagination` can be toggled independently in **Mod Settings**.
+- **Blur & Acrylic:** Requires Windows **Transparency effects** ON (**Settings → Personalization → Colors → Transparency effects**) and **Battery saver** OFF.
+- **⚠️ Right-click menu vs Mod Settings:** Theme, shape style, and pin open from the right-click menu are per-session — set persistent choices in Windhawk's **Mod Settings** tab.
 
 ---
 
-## 💬 Let's Chat!
+<a id="contact"></a>
+## 📬 Contact & Maintainer
 
-Found a bug? Have a cool feature idea? We want to hear from you! Please drop an issue on our [GitHub Repository](https://github.com/devcode90/Dynamic-Island-for-Windows/issues). Your feedback keeps this mod alive.
+Built and maintained for Persian speakers and Iranians worldwide by **ReZNuM**:
 
----
-
-## 🙌 Shoutouts
-
-- **[Sarthak Singh (sarthakaksh)](https://github.com/sarthakaksh)**: Major feature overhaul including smoothing animations, strip mode, lyrics for songs, song recognition (Shazam),  quick lookup, Cross-Source Media Switching, the right-click focus timer, hover clock, robust media controls, zero-CPU instant hide shortcut, Bluetooth battery integration, image clipboard thumbnails, and full-screen autohide fixes.
-- **[ciizerr](https://github.com/ciizerr)**: Massive thanks for fixing UI alignments, smoothing out the dashboard sizing, and polishing the calendar and weather tabs.
-- **[ChrisSch-dev @GitHub](https://github.com/ChrisSch-dev)**: Added album title support, word wrapping for weather descriptions, sleep resume fixes, and various performance/movement stability improvements.
-- **[thevioletto @GitHub](https://github.com/thevioletto)**: Added custom font support, Windows Do Not Disturb integration and status alerts, improved album art color extraction, reorganized settings into logical categories, and fixed various UI, media, and theme edge cases.
-- **[David Ravelo (DavidRaveloU) @GitHub](https://github.com/DavidRaveloU)**: Added selectable audio spectrum styles with a live frequency analyzer, new progress bar styles, optional track-change animations for the title, cover flip, playback controls and pill cover spin, an optional clock in the collapsed media pill, and a brightness slider flyout.
-- **[Retr0dev-jpg @GitHub](https://github.com/Retr0dev-jpg)**: Event-driven volume flyout with animated bar and default device switching, plus a calendar that follows the Windows locale for weekday initials and first day of the week (with a Monday/Sunday override).
+- **Telegram:** [@ItsReZNuM](https://t.me/ItsReZNuM)
+- **Website:** [https://reznum.ir](https://reznum.ir)
+- **GitHub:** [https://github.com/ItsReZNuM/Dynamic-Island-Persian](https://github.com/ItsReZNuM/Dynamic-Island-Persian)
 
 ---
 
-## 🤝 Contributing
+## 🙌 Shoutouts & Upstream Credits
 
-We love community contributions! If you want to add a feature or fix a bug, please follow these strict rules to ensure high-quality updates:
+This project is forked from **[devcode90/Dynamic-Island-for-Windows](https://github.com/devcode90/Dynamic-Island-for-Windows)**. Full credit to the original creator and all upstream contributors:
 
-1. **Fork & Branch:** Fork the repository and create your feature branch.
-2. **Respect Existing Features:** Do not outright remove or break other people's features unless you have a critical, fully explained reason in your PR. You are highly encouraged to *refine* and *improve* existing features, but destructive changes without discussion will not be accepted.
-3. **Credit Yourself:** After completing your feature, add your name and a short summary of your contribution to the **Credits** section in both `README.md` and the top comment block of `dynamic-island-for-windows.wh.cpp`!
-4. **Submit a PR:** Push to your fork and submit a Pull Request.
+- **[Himanshu (devcode90) @GitHub](https://github.com/devcode90)**: Creator of Dynamic Island for Windows.
+- **[Sarthak Singh (sarthakaksh)](https://github.com/sarthakaksh)**: Major feature overhaul including smoothing animations, strip mode, lyrics for songs, song recognition (Shazam), quick lookup, Cross-Source Media Switching, focus timer, hover clock, robust media controls, zero-CPU instant hide shortcut, Bluetooth battery integration, image clipboard thumbnails, and full-screen autohide fixes.
+- **[ciizerr](https://github.com/ciizerr)**: UI alignments, dashboard sizing, and calendar/weather tabs polish.
+- **[ChrisSch-dev @GitHub](https://github.com/ChrisSch-dev)**: Album title support, word wrapping for weather descriptions, sleep resume fixes, and stability improvements.
+- **[thevioletto @GitHub](https://github.com/thevioletto)**: Custom font support, Windows Do Not Disturb integration, improved album art color extraction, and reorganized settings.
+- **[David Ravelo (DavidRaveloU) @GitHub](https://github.com/DavidRaveloU)**: Selectable audio spectrum styles, progress bar styles, track-change animations, media pill clock, and brightness slider flyout.
+- **[Retr0dev-jpg @GitHub](https://github.com/Retr0dev-jpg)**: Event-driven volume flyout and locale-aware calendar.
+- **[ItsReZNuM @GitHub](https://github.com/ItsReZNuM)**: Persian & Iranian edition — Jalali calendar, collapsed pill date, interactive Focus Timer tab with rotary dial & alarm sounds, TGJU + Telegram Market ticker, USD/Toman Crypto ticker, RTL Persian To-Do List, and full per-section customization toggles.
 
 ---
 
 ## 🛠️ Nerd Stuff
 
-Built with C++23 and deeply integrated with Windows for maximum performance:
-
-- **Direct2D & High Refresh Rate Pacing:** Hardware-accelerated rendering with intelligent 1ms timer resolution and zero-spin frame pacing for buttery smooth animations up to 360Hz/500Hz+.
-- **Zero Lag:** Rate-limited polling and efficient system hooks mean it uses almost 0% CPU in the background.
+Built with C++23 and deeply integrated with Windows:
+- **Direct2D & DirectWrite:** Hardware-accelerated rendering with RTL Persian (`fa-IR` / `Vazir`) text shaping and zero-spin frame pacing up to 360Hz/500Hz+.
+- **WinHTTP & WinRT:** Native background polling with minimal CPU footprint (~0% when idle or hidden).
 
 ---
 
