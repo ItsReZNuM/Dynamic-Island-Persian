@@ -486,12 +486,13 @@ Based on **Dynamic Island for Windows v1.4.0** — forked from **[devcode90/Dyna
       - '10': 10 MB
       - '25': 25 MB (default)
       - '100': 100 MB
-  - Language: auto
+  - Language: en
     $name: Language
-    $description: Language for the island's own text labels. Auto follows your Windows display language.
+    $description: Language for the island's text labels (can also be switched quickly from the right-click menu). Auto follows your Windows display language.
     $options:
+      - en: English (Default)
+      - fa: فارسی (Persian)
       - auto: Auto (Follow Windows)
-      - en: English
       - fr: Français (French)
       - es: Español (Spanish)
       - de: Deutsch (German)
@@ -499,7 +500,6 @@ Based on **Dynamic Island for Windows v1.4.0** — forked from **[devcode90/Dyna
       - it: Italiano (Italian)
       - ru: Русский (Russian)
       - tr: Türkçe (Turkish)
-      - fa: فارسی (Persian)
       - hi: हिन्दी (Hindi)
       - zh: 简体中文 (Simplified Chinese)
       - ja: 日本語 (Japanese)
@@ -757,8 +757,8 @@ Based on **Dynamic Island for Windows v1.4.0** — forked from **[devcode90/Dyna
     $name: Persian UI font (To-Do & Market)
     $description: Font family used for Persian text in the To-Do List and Market cards (e.g. Vazir, Tahoma).
   - TodoRtl: false
-    $name: Persian RTL layout (To-Do & Market labels)
-    $description: Aligns the To-Do List right-to-left with Persian labels and switches Market cards to Persian names (also enabled automatically when Language is Persian). Turn off for English LTR.
+    $name: Right-to-left (RTL) To-Do layout
+    $description: Aligns the To-Do List right-to-left (enabled automatically when Language is Persian). Turn off for LTR.
   - TodoPersist: true
     $name: Remember To-Do items (disk)
     $description: Saves your To-Do list in Windhawk mod storage across restarts.
@@ -2609,10 +2609,11 @@ UiLanguage LanguageFromTag(std::wstring_view tag) {
     return UiLanguage::English;
 }
 
-// Resolves the "auto" language setting from the user's Windows UI language.
+// Resolves the "auto" language setting from the user's Windows UI display language.
 UiLanguage DetectSystemLanguage() {
     wchar_t name[LOCALE_NAME_MAX_LENGTH] = {};
-    if (GetUserDefaultLocaleName(name, ARRAYSIZE(name)) > 0) {
+    const LCID uiLcid = MAKELCID(GetUserDefaultUILanguage(), SORT_DEFAULT);
+    if (LCIDToLocaleName(uiLcid, name, ARRAYSIZE(name), 0) > 0) {
         return LanguageFromTag(name);
     }
     return UiLanguage::English;
@@ -4000,7 +4001,7 @@ void LoadSettings() {
     {
         std::wstring langTag = GetStringSettingCopy(L"Modules.Language");
         if (langTag.empty()) {
-            langTag = L"auto";
+            langTag = L"en";
         }
         next.language = langTag;
         const UiLanguage resolved = EqualsNoCase(langTag, L"auto") ? DetectSystemLanguage()
@@ -17878,7 +17879,7 @@ class Renderer {
 
     void DrawMarketDashboard(const SharedState& state, D2D1_RECT_F rect,
                              const Settings& settings, float scale) {
-        const bool persianLabels = UseTodoRtl(settings);
+        const bool persianLabels = IsPersianUi();
         EnsureVazirFormats(settings.todoFont, settings.textScale, true);
         const float padX = MarketTabLayout::kPadX * scale;
         const float contentW = rect.right - rect.left;
@@ -18092,6 +18093,7 @@ class Renderer {
     void DrawTodoDashboard(const SharedState& state, D2D1_RECT_F rect,
                            const Settings& settings, double now, float scale) {
         const bool rtl = UseTodoRtl(settings);
+        const bool faText = IsPersianUi();
         EnsureVazirFormats(settings.todoFont, settings.textScale, rtl);
         const float padX = TodoTabLayout::kPadX * scale;
         const float contentW = (rect.right - rect.left) / scale;
@@ -18102,7 +18104,7 @@ class Renderer {
 
         if (vazirBoldFormat_) {
             wchar_t hdrBuf[64] = {};
-            if (rtl) {
+            if (faText) {
                 if (totalCount > 0) {
                     swprintf_s(hdrBuf, L"\x0644\x06CC\x0633\x062A \x06A9\x0627\x0631\x0647\x0627 (%d/%d)", doneCount, totalCount);
                 } else {
@@ -18150,10 +18152,10 @@ class Renderer {
         };
 
         drawRtlBtn(TodoTabLayout::AddBtnRect(contentW, rtl),
-                   rtl ? L"+ \x062C\x062F\x06CC\x062F" : L"+ New", hovered == -2);
+                   faText ? L"+ \x062C\x062F\x06CC\x062F" : L"+ New", hovered == -2);
         if (doneCount > 0) {
             drawRtlBtn(TodoTabLayout::ClearDoneBtnRect(contentW, rtl),
-                       rtl ? L"\x067E\x0627\x06A9 \x0634\x062F\x0647" : L"Clear", hovered == -3);
+                       faText ? L"\x067E\x0627\x06A9 \x0634\x062F\x0647" : L"Clear", hovered == -3);
         }
         if (totalCount > TodoTabLayout::kMaxVisibleRows) {
             drawRtlIconBtn(TodoTabLayout::PageUpBtnRect(contentW, rtl), UiIconKind::ArrowUp, hovered == -4);
@@ -18185,7 +18187,7 @@ class Renderer {
             if (vazirTextFormat_ && dwriteFactory_) {
                 if (g_todoUi.draft.empty()) {
                     mutedBrush_->SetOpacity(0.55f);
-                    const wchar_t* ph = rtl
+                    const wchar_t* ph = faText
                         ? L"\x06A9\x0627\x0631 \x062C\x062F\x06CC\x062F \x0631\x0627 \x0628\x0646\x0648\x06CC\x0633\x06CC\x062F..."
                         : L"Type a new task...";
                     target_->DrawTextW(ph, static_cast<UINT32>(wcslen(ph)), vazirTextFormat_.Get(),
@@ -18245,9 +18247,9 @@ class Renderer {
             if (!g_todoUi.editing && vazirTextFormat_) {
                 vazirTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
                 mutedBrush_->SetOpacity(0.75f);
-                const wchar_t* emptyMsg = rtl
-                    ? L"\x06A9\x0627\x0631\x06CC \x062B\x0628\x062A \x0646\x0634\x062F\x0647 \x2014 \x00AB+ \x062C\x062F\x06CC\x062F\x00BB \x0631\x0627 \x0628\x0632\x0646\x06CC\x062F"
-                    : L"No tasks yet \u2014 click \"+ New\"";
+                const wchar_t* emptyMsg = faText
+                    ? L"\x06A9\x0627\x0631\x06CC \x062B\x0628\x062A \x0646\x0634\x062F\x0647\x061B \x00AB+ \x062C\x062F\x06CC\x062F\x00BB \x0631\x0627 \x0628\x0632\x0646\x06CC\x062F"
+                    : L"No tasks yet. Click \"+ New\"";
                 target_->DrawTextW(emptyMsg, static_cast<UINT32>(wcslen(emptyMsg)), vazirTextFormat_.Get(),
                                    D2D1::RectF(rect.left + padX, listY, rect.right - padX, rect.bottom - 18.0f * scale),
                                    mutedBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
