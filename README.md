@@ -202,8 +202,8 @@
 
 | Host | Data Sent / Received | When It Runs | Setting to Turn Off |
 | :--- | :--- | :--- | :--- |
-| `call.tgju.org`, `api.tgju.org` | No user data / Toman Market & Crypto JSON | 3.5 s after startup, every `MarketRefreshMinutes` (10m default) + refresh button (also Crypto fallback) | `Custom > Currency & Gold Market tab` |
-| `t.me` | Public channel preview `t.me/s/<channel>` / Dollar quote HTML | Each Market cycle (or Crypto when Market is off); auto-falls back to TGJU without VPN | Clear `Telegram Dollar channel` |
+| `call.tgju.org`, `api.tgju.org` | No user data / Toman Market & Crypto JSON | 3.5 s after startup, every `MarketRefreshMinutes` (10m default) + refresh button (also Crypto fallback & Dollar rate when Market is off) | Turn off both `Currency & Gold Market tab` and `Crypto Market tab` |
+| `t.me` | Public channel preview `t.me/s/<channel>` / Dollar quote HTML | Each Market cycle (or Crypto when Market is off); auto-falls back to TGJU without VPN | Clear `Telegram Dollar channel`, or turn off both Market and Crypto |
 | `api.coingecko.com`, `api.mexc.com`, `api.gateio.ws` | Coin symbols / USD prices & 24h charts | 4.2 s after startup, every `CryptoRefreshMinutes` (5m default) + refresh button | `Custom > Crypto Market tab` |
 | `wttr.in` | `WeatherCity` (`Tehran` default, or IP if blank) / weather JSON | 3 s after startup, every 15 min | `Modules > Weather module` |
 | `amp.shazam.com` (+ cover URL) | Audio fingerprint peaks & random UUIDs / track info | Only on Song recognition hotkey (`Ctrl+Alt+R`) or menu item | `Modules > Song recognition (Shazam)` |
