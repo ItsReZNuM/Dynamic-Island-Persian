@@ -1,10 +1,11 @@
 // ==WindhawkMod==
 // @id              dynamic-island-for-windows
-// @name            Dynamic Island for Windows
-// @description     A living, breathing pill overlay inspired by iPhone's Dynamic Island. Reacts to media, downloads, clipboard, battery, and more.
+// @name            Dynamic Island Persian (for Windows)
+// @description     Persian & Iranian edition of Dynamic Island for Windows — Jalali calendar, live Toman Dollar/Gold & Crypto ticker, customizable Focus Timer, RTL To-Do list, and full per-module customization.
 // @version         1.4.0
-// @author          Himanshu
-// @github          https://github.com/devcode90
+// @author          ItsReZNuM (forked from Himanshu / devcode90)
+// @github          https://github.com/ItsReZNuM
+// @homepage        https://reznum.ir
 // @include         windhawk.exe
 // @compilerOptions -lole32 -loleaut32 -lshcore -ld2d1 -ldwrite -ldwmapi -lgdi32 -luser32 -lshell32 -lruntimeobject -lwindowscodecs -lsetupapi -lwinhttp -lpdh -lwinmm
 // @license         MIT
@@ -12,105 +13,63 @@
 
 // ==WindhawkModReadme==
 /*
-# Dynamic Island for Windows
+# Dynamic Island Persian (for Windows)
 
-A fluid, living overlay inspired by Apple's Dynamic Island, bringing a beautiful, highly-responsive UI to your Windows desktop. Built natively with hardware-accelerated Direct2D rendering for a buttery-smooth 60 FPS experience.
+A Persian & Iranian edition of **Dynamic Island for Windows** — crafted with love for Persian speakers and Iranians worldwide. Includes a Jalali (Shamsi) calendar, live Dollar/Gold/Coin prices in Toman (TGJU + `@DO_L4` or any public Telegram channel), Crypto prices in USD & Toman, an interactive Focus Timer with rotary dial & alarm sounds, an RTL Persian To-Do List (`Vazir`), and granular toggles so every single module, tab, and alert can be enabled or turned off completely.
 
-![Dynamic Island running on the desktop](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/793cf954d51aa9748c39d544187fab6e25ecd0fb/previews/desktop.png)
+![Dynamic Island running on the desktop](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/main/previews/desktop.png)
 
-![Dynamic Island surfaces](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/793cf954d51aa9748c39d544187fab6e25ecd0fb/previews/Full-preview-v2.png)
+![Dynamic Island surfaces](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/main/previews/Full-preview-v2.png)
 
 ---
 
-## 🚀 Modules & Dashboards
+## 🇮🇷 Persian & Custom Features
 
-The Dynamic Island intelligently expands to display context-aware dashboards. You can easily navigate between different views using your mouse scroll wheel.
+| Feature | Description | Preview |
+| :--- | :--- | :--- |
+| **Jalali (Shamsi) Calendar** | Full Jalali calendar grid with Finglish month names, optional Friday-only weekend highlight, and optional day+month above the collapsed clock. | ![Jalali Calendar](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/main/previews/jalali-calendar.jpg) |
+| **Interactive Focus Timer** | Draggable rotary clock dial (plus scroll wheel), customizable Focus/Break presets, Windows alarm chimes, and toggleable dial/presets/collapsed indicator. | ![Focus Timer](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/main/previews/focus-timer.png) |
+| **Currency & Gold Market (Toman)** | Live Dollar (`@DO_L4` or custom Telegram channel / TGJU), 18k Gold, Bahar Azadi, Half, Quarter, and 100-soot coins with % change and sparklines. | ![Market Toman](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/main/previews/market-toman.png) |
+| **Crypto Market (USD & Toman)** | Live crypto prices (default `BTC,GRAM,TRX,ETH,SOL,BNB`, customizable in Windhawk settings) shown in both USD and live-converted Toman. | ![Crypto Market](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/main/previews/crypto-market.png) |
+| **Persian RTL To-Do List** | Compact To-Do list with Persian `Vazir` font, full RTL (or LTR) layout, inline add/edit/check/delete, and disk persistence. | ![To-Do RTL](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/main/previews/todo-rtl.png) |
+
+---
+
+## 🚀 Core Modules & Dashboards
+
+The Dynamic Island intelligently expands to display context-aware dashboards. Scroll with your mouse wheel to switch between active tabs — every tab and alert can be turned off individually in Windhawk Settings.
 
 | Module | Description | Preview |
 | :--- | :--- | :--- |
-| **Media Player** | Shows live album art, track details, audio waveforms, and full playback controls. | ![Media](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/793cf954d51aa9748c39d544187fab6e25ecd0fb/previews/media-v2.png) |
-| **Live Lyrics** | Real-time synchronized lyrics with inline collapsed view and full lyrics tab. | ![Live Lyrics](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/lyrics.png) |
-| **Blur & Acrylic** | Genuine Windows DWM blur and acrylic backdrop effects for modern depth. | ![Blur & Acrylic](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/blur-acrylic.png) |
-| **Calendar** | A monthly grid that always fits its rows, with today marked in the accent colour. | ![Calendar](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/793cf954d51aa9748c39d544187fab6e25ecd0fb/previews/calendar.png) |
-| **Weather** | Real-time weather stats powered by wttr.in, including wind speed, humidity, and "feels like" temperature. | ![Weather](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/793cf954d51aa9748c39d544187fab6e25ecd0fb/previews/weather-v2.png) |
-| **Hardware Monitor** | CPU, RAM, GPU, disk and live network throughput, with load bars that turn amber past 75% and red past 90%. | ![Hardware Monitor](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/793cf954d51aa9748c39d544187fab6e25ecd0fb/previews/hardware-monitor.png) |
-| **Game Overlay** | Real-time FPS, CPU, GPU, RAM and disk, sized to whichever metrics you enable. | ![Gamebar](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/793cf954d51aa9748c39d544187fab6e25ecd0fb/previews/gamebar-v2.png) |
-| **Idle View** | A minimal dashboard with your battery status, digital clock, and sleek pagination dots. | ![Idle](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/793cf954d51aa9748c39d544187fab6e25ecd0fb/previews/idle-v2.png) |
-| **Camera Privacy** | Shows a green dot when an app is actively using your webcam. | ![Camera](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/793cf954d51aa9748c39d544187fab6e25ecd0fb/previews/camera-detected-v2.png) |
-| **Mic Privacy** | Shows an orange dot when an app is actively using your microphone. | ![Mic](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/793cf954d51aa9748c39d544187fab6e25ecd0fb/previews/mic-detected-v2.png) |
+| **Media Player** | Shows live album art, track details, audio waveforms, and full playback controls. | ![Media](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/main/previews/media-v2.png) |
+| **Live Lyrics** | Real-time synchronized lyrics with inline collapsed view and full lyrics tab. | ![Live Lyrics](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/main/previews/lyrics.png) |
+| **Blur & Acrylic** | Genuine Windows DWM blur and acrylic backdrop effects for modern depth. | ![Blur & Acrylic](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/main/previews/blur-acrylic.png) |
+| **Weather** | Real-time weather stats powered by wttr.in. **Default city is hardcoded to `Tehran`** — change it in Settings or leave blank for IP auto-detection (⚠️ VPNs change your detected IP city). | ![Weather](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/main/previews/weather-v2.png) |
+| **Hardware Monitor** | CPU, RAM, GPU, disk and live network throughput with per-metric toggles. | ![Hardware Monitor](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/main/previews/hardware-monitor.png) |
+| **Game Overlay** | Real-time FPS, CPU, GPU, RAM and disk, sized to whichever metrics you enable. | ![Gamebar](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/main/previews/gamebar-v2.png) |
+| **Idle View** | Minimal dashboard with your battery status, digital clock, and pagination dots. | ![Idle](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/main/previews/idle-v2.png) |
+| **Camera & Mic Privacy** | Green dot when webcam is active; orange dot when microphone is active. | ![Camera](https://raw.githubusercontent.com/ItsReZNuM/Dynamic-Island-Persian/main/previews/camera-detected-v2.png) |
 
 ---
 
-## ✨ Core Features
+## ⚙️ Full Customization & Weather Note
 
-- **Hardware Privacy Indicators:** A pulsing orange dot appears when your microphone is active, and a green dot when your camera is in use. Rate-limited polling ensures absolutely no CPU drain.
-- **High-Res Clipboard & Notifications:** Instantly see what you copied or your latest Windows notifications, featuring crisp, high-fidelity 64px app icons extracted directly from system executables.
-- **360Hz+ Dynamic Fluid Animations:** Ultra-smooth resizing and splitting with native support for high refresh rate monitors (up to 360Hz/500Hz+) and zero idle CPU drain.
-- **Eight Curated Themes:** Obsidian, Graphite, Slate, Nord, Evergreen, Espresso, Plum and a light Porcelain, all switchable from the right-click menu's Theme submenu — or dial in your exact hex colors.
-- **Clean Flat Material:** Surfaces are built from soft downward depth shading, a drop shadow, and an accent wash tinted live from your album art. No rim lighting, no glass highlights, no outlined cards — nothing traces a bright line along an edge.
-- **Real Blur & Acrylic Backdrop:** Optionally paint genuine Windows blur or frosted acrylic behind the island so your desktop shows through it, exactly like the system's own surfaces. Requires Windows' **Transparency effects** to be turned on (see Usage & Settings below).
-- **Translucent Backgrounds:** Hex colors accept an alpha channel (`#RRGGBBAA`), so you can make the island see-through while keeping text and icons perfectly crisp.
-- **Your Language:** The island's own labels follow your Windows display language across 12 languages, or you can pick one explicitly.
-- **File Tray:** Drag any file onto the island to park it on a shelf, then click to open it. You can now drag files back out into any folder or app, and remove them one by one. The island itself only references files, it never copies or moves them.
-- **Lyrics on the Collapsed Island:** Switch on "Show lyrics on collapsed island" from the right-click menu and the pill widens to show the current line as it's sung, sliding in with every new line. When there are no synced lyrics it shows the song title instead.
-- **Song Recognition (Shazam):** Identify any track playing on your desktop in seconds — the island listens to your system audio and displays the song title, artist, and cover art with zero API keys required.
-- **Quick Lookup:** Once enabled under Modules, press **Ctrl+Alt+Space** to open a search box right on the island. Type a word or phrase, press Enter, and get a definition or a short summary. Your clipboard text and recent searches are one click away.
-- **Lyrics Sync Offset:** Nudge lyric timing in milliseconds when lyrics feel early or late, with a separate value for Bluetooth audio output that is picked automatically from your default audio device. Set it in Mod Settings or from the right-click menu's "Lyrics sync" submenu.
-- **Typography & Clock Control:** Scale all island text independently of the island's size, choose 12- or 24-hour time, show seconds, and set a custom date pattern — including CJK forms like `yyyy年MM月dd日`.
+- **Every Section Toggleable:** Turn off any dashboard tab (Clock, Calendar, Weather, Hardware Monitor, File Tray, Focus Timer, Currency Market, Crypto Market, To-Do, Lyrics), any collapsed element (Collapsed Clock, Collapsed Date, Collapsed Weather, Media Pill Clock), any popup alert (Notifications, USB/Device, Clipboard, Volume, Brightness, Caps Lock, Battery, Bluetooth, Do Not Disturb, Progress, Song Recognition, Quick Lookup), or even the side pagination dots.
+- **Weather City (`Tehran` Default):** `Weather City` defaults to **`Tehran`**. Replace it with your own city (e.g., `Mashhad`, `Shiraz`, `London`), or leave it blank to auto-detect by IP. **⚠️ Warning:** If you use a **VPN**, your IP changes continuously and IP-based geolocation may show weather from another country.
+- **Blur & Acrylic need Transparency effects:** Turn on **Settings > Personalization > Colors > Transparency effects** (and keep **Battery saver** off), then choose **Blur** or **Acrylic** under **Colors & Theming > Backdrop material**.
+- **Notifications:** Turn on **Settings > Privacy & security > Notifications > "Let apps access your notifications"**, or turn off `Modules > Notifications module` if you prefer not to show toasts on the island.
+- **⚠️ Right-click choices are per-session:** **Theme**, **shape style** and **pin open** reset to your Windhawk Mod Settings on restart — configure persistent preferences in **Mod Settings**.
 
 ---
 
-## ⚙️ Usage & Settings
+## 📬 Contact & Credits
 
-- **Hover & Scroll:** Hover over the island to seamlessly expand it. Use your mouse scroll wheel to swipe between the Media, Calendar, Weather, Hardware Monitor, File Tray, and Lyrics tabs.
-- **File Tray:** Enable the File Tray module, then drag files onto the island. It jumps to the shelf to confirm the drop. Click a row to open that file, drag a row out to drop the file into any folder or app, or press the small ✕ on a row to remove just that file. The bin button in the header clears the whole shelf.
-- **Lyrics on the Collapsed Island:** Right-click the island and tick "Show lyrics on collapsed island". This choice is remembered across restarts. Long lines pan across as they are sung.
-- **Cross-Source Media Switching:** If multiple apps are playing media at the same time, you can smoothly swap between their active playback controls directly from the island without opening the apps.
-- **Quick Lookup:** Enable "Quick Lookup (hotkey)" under Modules, then press the hotkey (default **Ctrl+Alt+Space**, changeable in the **Shortcuts** tab) to open the search box. Type a word or phrase and press Enter. Up/Down picks a row and Esc closes it. With an empty box it suggests your clipboard text and your recent lookups. Results come from Wiktionary and Wikipedia, with dictionaryapi.dev as a backup. Nothing is sent anywhere until you press Enter, and recent lookups are kept in memory only.
-- **Right-Click Menu:** Right-click the island to access Theme presets, Transparency settings, collapsed-island lyrics, and to pin the island open.
-- **⚠️ Right-click choices are per-session:** The right-click menu is a quick way to try things out, not a place to configure the mod. **Theme**, **shape style** (Pill / Notch / Windows 11) and **pin open** are all re-applied from your Windhawk settings whenever the mod restarts — so a reboot, a mod update, or toggling the mod off and on will discard them. Anything you want to keep, set in the **Mod Settings** tab instead. (Transparency and Expand-on-hover do persist, but the settings tab is still the reliable place for them.)
-- **Windhawk Settings:** Visit the Mod Settings tab to change the island's Position, Size Scale, Refresh Rate (Target FPS), Animation Style (Smooth/Default/Bouncy/Snappy), Animation Speed, and toggle specific modules. You can also perfectly align the island using the `Offset X` and `Offset Y` settings, and select exactly which monitor the island should appear on (including a "Follow Mouse" mode!).
-- **Blur & Acrylic need Transparency effects:** Windows does not enable this by default on every PC, and the Blur and Acrylic backdrop will not show without it (you will only see a flat tint instead). Turn it on in **Settings > Personalization > Colors > Transparency effects** (on Windows 11 you can also find it under **Settings > Accessibility > Visual effects > Transparency effects**). Also make sure **Battery saver** is off, because it disables these effects too. Then pick a material under **Mod Settings > Themes > Backdrop material**; the change applies live, no restart needed.
-- **Notifications:** Windows must allow apps to read notifications: turn on **Settings > Privacy & security > Notifications > "Let apps access your notifications"**. Without that permission Windows denies the listener and the module stays silent. Nothing needs to be added to the process inclusion list; the island runs in its own process and reads notifications from there. Note: notifications from command-line consoles and terminal hosts (PowerShell, cmd.exe, conhost) are filtered out by default to avoid toast spam from terminal scripts and build jobs.
-- **Quick Hide/Show:** Right-click the island and choose "Hide Island" to collapse it completely — CPU usage drops to ~0% while hidden since the mod fully parks its render thread. Bring it back instantly with the configurable hotkey (default **Ctrl+Alt+D**, changeable in the **Shortcuts** settings tab). Because a hidden island can't be right-clicked, the hotkey is the *only* way back once hidden — if you turn the hotkey off while hidden, re-enable it (or disable the mod) from Windhawk's settings.
+- **Telegram:** [@ItsReZNuM](https://t.me/ItsReZNuM)
+- **Website:** [https://reznum.ir](https://reznum.ir)
+- **Repository:** [ItsReZNuM/Dynamic-Island-Persian](https://github.com/ItsReZNuM/Dynamic-Island-Persian)
 
----
-
-## 💾 Lyrics Cache
-
-**Why it matters:** instant lyrics, less load on the free LRCLIB server, tiny disk footprint, and you can wipe it anytime.
-
-- **Source:** lyrics come from [LRCLIB](https://lrclib.net), a free open-source lyrics database.
-- **Where:** inside the mod's storage folder (`lyrics` subfolder), one small file per song.
-- **What's inside:** when fetching lyrics, the title, artist, album, and duration of the track being shown are sent to LRCLIB to look up matching lyrics. The retrieved lyrics and track metadata are then saved locally in the cache on your PC.
-- **Size & expiry:** capped at 25 MB by default (10 / 25 / 100 MB or Off in settings); the least recently used files are deleted first. Only songs that have lyrics are cached (refreshed after 90 days). Songs without lyrics, and failed requests, are never saved, so they are simply looked up again each time they play.
-- **Turn it off:** Mod Settings > Modules > "Lyrics cache (disk)", or set the size limit to Off. Lyrics are then not read from or written to disk at all.
-- **Clear it:** right-click the island > "Clear lyrics cache" (shows how many songs and how much space it uses).
-- **By hand:** you can clear or delete the cache at any time. It is stored in Windhawk's mod storage and is automatically cleaned up if the mod is uninstalled.
-
----
-
-## 📝 Feedback & Credits
-
-### Feedback / Support / Bug Reports
-- Please use [Windhawk Mods Issues](https://github.com/ramensoftware/windhawk-mods/issues) or [dynamic-island-for-windows issues](https://github.com/devcode90/dynamic-island-for-windows/issues) to report bugs, request features, or share feedback.
-- Clear descriptions, screenshots, or steps to reproduce help improve fixes and updates.
-- Suggestions for UI/UX or new integrations are always welcome.
-
-### Credits
-- **[Sarthak Singh (sarthakaksh) @GitHub](https://github.com/sarthakaksh)**: Major feature overhaul including smoothing animations, right-click focus timer, strip mode, lyrics for songs, song recognition (Shazam) , quick lookup, Cross-Source Media Switching, hover clock, robust media controls, zero-CPU instant hide shortcut, Bluetooth battery integration, image clipboard thumbnails, and full-screen autohide fixes.
-- **[ciizerr @GitHub](https://github.com/ciizerr)**: Improved the UI by refining layout alignment, fixing dashboard scaling, and enhancing calendar and weather module integration.
-- **[ChrisSch-dev @GitHub](https://github.com/ChrisSch-dev)**: Added album title support, word wrapping for weather descriptions, sleep resume fixes, and various performance/movement stability improvements.
-- **[thevioletto @GitHub](https://github.com/thevioletto)**: Added custom font support, Windows Do Not Disturb integration and status alerts, improved album art color sampling, reorganized settings, and addressed various UI/media edge cases.
-- **[David Ravelo (DavidRaveloU) @GitHub](https://github.com/DavidRaveloU)**: Added selectable audio spectrum styles with a live frequency analyzer, new progress bar styles, optional track-change animations for the title, cover flip, playback controls and pill cover spin, an optional clock in the collapsed media pill, and a brightness slider flyout.
-- **[Retr0dev-jpg @GitHub](https://github.com/Retr0dev-jpg)**: Event-driven volume flyout with animated bar and default device switching, plus a calendar that follows the Windows locale for weekday initials and first day of the week (with a Monday/Sunday override).
-
-### 🤝 Contributing
-We love community contributions! To ensure high-quality updates, please follow these rules:
-1. **Fork & Branch:** Fork the repository and apply your feature or fix.
-2. **Respect Existing Features:** Do not outright remove or break other people's features unless fully explained why in your PR. You are highly encouraged to refine and improve existing features!
-3. **Credit Yourself:** After completing your feature, add your name and a short summary of your contribution to the **Credits** section in both the Mod UI here and the GitHub `README.md`!
-
+### Upstream Credits
+Forked from **[devcode90/Dynamic-Island-for-Windows](https://github.com/devcode90/Dynamic-Island-for-Windows)** (by **Himanshu**) with major contributions from **Sarthak Singh (sarthakaksh)**, **ciizerr**, **ChrisSch-dev**, **thevioletto**, **David Ravelo (DavidRaveloU)**, and **Retr0dev-jpg**.
 */
 // ==/WindhawkModReadme==
 
@@ -330,6 +289,9 @@ We love community contributions! To ensure high-quality updates, please follow t
   - ClockAccentGlow: true
     $name: Show clock background circle/glow
     $description: Display the soft accent circle/glow behind the time in the expanded clock view. Turn off for a clean, minimal clock without background glow.
+  - ShowTabPagination: true
+    $name: Show tab pagination dots
+    $description: Display the vertical pagination dots on the right edge of expanded dashboards. Turn off for a cleaner borderless look.
   - FontFamily: ""
     $name: Font family
     $description: Custom font family for island text (e.g. Segoe UI, Arial, Aptos, Consolas). Leave empty for system default.
@@ -401,6 +363,12 @@ We love community contributions! To ensure high-quality updates, please follow t
   - Progress: true
     $name: Progress module
     $description: Shows a progress ring around the island for downloads or file copies.
+  - Notifications: true
+    $name: Notifications module
+    $description: Shows Windows toast notifications on the island. Turn off to disable all Windows notification popups on the island.
+  - UsbIndicator: true
+    $name: USB / Device connect indicator
+    $description: Shows a status card when a USB drive or COM/external device connects or disconnects.
   - TimerModule: true
     $name: Focus Timer module
     $description: Enables a Pomodoro-style focus/break timer, startable from the island's right-click menu.
@@ -419,6 +387,30 @@ We love community contributions! To ensure high-quality updates, please follow t
   - HardwareMonitorModule: true
     $name: Include Hardware Monitor in scroll loop
     $description: Add CPU, GPU, RAM, FPS and Network stats card to mouse-wheel scroll loop.
+  - HardwareShowCpu: true
+    $name: Hardware Monitor - show CPU
+    $description: Include CPU card inside the Hardware Monitor dashboard.
+  - HardwareShowRam: true
+    $name: Hardware Monitor - show RAM
+    $description: Include RAM card inside the Hardware Monitor dashboard.
+  - HardwareShowGpu: true
+    $name: Hardware Monitor - show GPU
+    $description: Include GPU card inside the Hardware Monitor dashboard.
+  - HardwareShowDisk: true
+    $name: Hardware Monitor - show Disk
+    $description: Include Disk card inside the Hardware Monitor dashboard.
+  - HardwareShowNet: true
+    $name: Hardware Monitor - show Network (Up & Down)
+    $description: Include Network Upload & Download cards inside the Hardware Monitor dashboard.
+  - ClockCollapsed: true
+    $name: Show clock on collapsed idle pill
+    $description: Displays the time (and optional date) on the collapsed idle pill. Turn off to show only weather or a minimal pill.
+  - ClockTab: true
+    $name: Include Clock dashboard tab
+    $description: Include the expanded Clock/Date tab in the scroll loop. If every other idle tab is off, Clock stays as a fallback.
+  - CalendarModule: true
+    $name: Calendar dashboard tab
+    $description: Include the monthly Calendar tab in the scroll loop. Turn off to hide the Calendar tab completely.
   - GameOverlay: false
     $name: Enable game overlay mode
     $description: Replaces the clock with live stats like FPS, CPU, and RAM usage.
@@ -427,10 +419,16 @@ We love community contributions! To ensure high-quality updates, please follow t
     $description: Adds text labels (like "CPU") inside the game overlay bars.
   - Weather: true
     $name: Weather module
-    $description: Shows the weather on the right side of the pill. Turn off to only show the clock.
-  - WeatherCity: ""
+    $description: Master toggle for Weather fetching and display. Turn off to disable weather completely.
+  - WeatherCollapsed: true
+    $name: Show weather on collapsed idle pill
+    $description: Shows current temperature and weather icon beside the collapsed clock. Turn off to keep Weather in the expanded tab only.
+  - WeatherTab: true
+    $name: Include Weather dashboard tab
+    $description: Include the detailed Weather dashboard tab in the expanded scroll loop.
+  - WeatherCity: "Tehran"
     $name: Weather City (Optional)
-    $description: Enter your city (e.g. London). Leave blank to use auto IP geolocation.
+    $description: 'Default is hardcoded to Tehran. Replace with your own city (e.g. Mashhad, Shiraz, London), or leave blank for auto IP geolocation. Note: using a VPN changes your IP and may show weather from another country.'
   - WeatherFahrenheit: false
     $name: Use Fahrenheit
     $description: Display weather temperature and wind speed in imperial units.
@@ -607,6 +605,144 @@ We love community contributions! To ensure high-quality updates, please follow t
     $name: Song recognition hotkey key
     $description: 'A single A-Z or 0-9 key, Space, or F1-F12. Falls back to R if blank or invalid. Press the hotkey again while listening to cancel.'
   $name: Shortcuts & Hotkeys
+- Custom:
+  - JalaliCalendar: true
+    $name: Jalali (Persian) calendar
+    $description: Converts the calendar tab and date strings to Jalali with Finglish month names. Turn off for Gregorian.
+  - JalaliWeekendFridayOnly: true
+    $name: Weekend on Friday only
+    $description: Dims only Friday in the calendar grid. Turn off to dim standard Saturday and Sunday weekends.
+  - CollapsedPillDate: true
+    $name: Show date above collapsed clock
+    $description: Displays the day and month above the clock in the collapsed idle pill.
+  - CollapsedPillDateFormat: "d MMMM"
+    $name: Collapsed pill date format
+    $description: Pattern for the date above the collapsed clock (e.g. d MMMM for 12 Azar, MMMM d for Azar 12, yyyy/MM/dd).
+  - TimerTab: true
+    $name: Include Focus Timer tab
+    $description: Adds an interactive Focus Timer tab to start, pause, stop, and pick presets inside the island.
+  - TimerShowDial: true
+    $name: Show interactive rotary dial
+    $description: Shows the draggable/scrollable circular dial on the Focus Timer tab. Turn off for a clean digital countdown.
+  - TimerShowPresets: true
+    $name: Show Focus/Break preset buttons
+    $description: Shows the 6 quick preset buttons beside the timer card. Turn off to center a minimal single-card timer.
+  - TimerShowCollapsed: true
+    $name: Show active timer in collapsed pill
+    $description: Displays the running focus countdown as a compact pill when collapsed. Turn off to keep the idle pill until the timer finishes.
+  - TimerFocusMinutes: 25
+    $name: Default focus duration (minutes)
+    $description: Minutes for the main Start button and dial default on the Focus Timer tab (1 to 180).
+  - TimerBreakMinutes: 5
+    $name: Default break duration (minutes)
+    $description: Minutes for the primary Break preset on the Focus Timer tab (1 to 60).
+  - TimerFocusPresets: "5,15,25,50"
+    $name: Focus preset buttons (minutes, up to 4)
+    $description: 'Comma-separated Focus durations in minutes (e.g. 5,15,25,50 or 10,20,45,90).'
+  - TimerBreakPresets: "5,15"
+    $name: Break preset buttons (minutes, up to 2)
+    $description: 'Comma-separated Break durations in minutes (e.g. 5,15 or 3,10).'
+  - TimerAlarmSound: true
+    $name: Play alarm sound when timer finishes
+    $description: Plays a Windows alarm chime when a Focus or Break session completes.
+  - TimerAlarmSoundFile: Alarm01
+    $name: Timer alarm sound
+    $description: Which Windows sound plays when the Focus Timer ends.
+    $options:
+      - Alarm01: Alarm 01 (Default)
+      - Alarm02: Alarm 02
+      - Alarm03: Alarm 03
+      - Alarm04: Alarm 04
+      - Alarm05: Alarm 05
+      - Notify: Windows Notify
+      - SystemBeep: System Beep
+  - TimerFinishSeconds: "6"
+    $name: Completion banner duration
+    $description: How long the "Focus/Break Complete" banner stays visible after the timer ends.
+    $options:
+      - "3": 3 seconds
+      - "6": 6 seconds (Default)
+      - "12": 12 seconds
+      - "30": 30 seconds
+  - MarketModule: true
+    $name: Currency & Gold Market tab
+    $description: Shows live Dollar, 18k Gold, and Coin prices in Toman with daily % change and mini charts.
+  - MarketTelegramChannel: "DO_L4"
+    $name: Telegram Dollar channel
+    $description: Public Telegram channel username (without @) for live Dollar quotes (e.g. DO_L4). Leave blank for TGJU only.
+  - MarketRefreshMinutes: "10"
+    $name: Market refresh interval
+    $description: How often to fetch updated prices from TGJU and Telegram.
+    $options:
+      - "1": Every 1 minute
+      - "5": Every 5 minutes
+      - "10": Every 10 minutes (Default)
+      - "15": Every 15 minutes
+      - "30": Every 30 minutes
+  - MarketShowDollar: true
+    $name: Show Dollar
+    $description: Include Dollar (@DO_L4 / TGJU) in the Market tab.
+  - MarketShowGold18: true
+    $name: Show 18k Gold
+    $description: Include 18k Gold gram price (TGJU) in the Market tab.
+  - MarketShowBaharCoin: true
+    $name: Show Bahar Azadi Coin
+    $description: Include Full Bahar Azadi Coin (TGJU) in the Market tab.
+  - MarketShowHalfCoin: true
+    $name: Show Half Coin
+    $description: Include Half Coin (TGJU) in the Market tab.
+  - MarketShowQuarterCoin: true
+    $name: Show Quarter Coin
+    $description: Include Quarter Coin (TGJU) in the Market tab.
+  - MarketShowSoot100: true
+    $name: Show 100-soot Gold Coin
+    $description: Include 100-soot Gold Coin (0.1g 18k gold) in the Market tab.
+  - MarketShowChangePct: true
+    $name: Show % change vs yesterday
+    $description: Display the percentage change badge on each Market card.
+  - MarketShowSparkline: true
+    $name: Show mini price chart
+    $description: Draw the mini price trend chart inside each Market card.
+  - CryptoModule: true
+    $name: Crypto Market tab
+    $description: Shows live Crypto prices in USD and Toman with 24h % change and mini charts.
+  - CryptoCoins: "BTC,GRAM,TRX,ETH,SOL,BNB"
+    $name: Crypto coins (comma-separated, up to 6)
+    $description: 'Coin symbols to show (e.g. BTC,GRAM,TRX,ETH,SOL,BNB,DOGE,XRP,ADA). Up to 6 coins are displayed.'
+  - CryptoRefreshMinutes: "5"
+    $name: Crypto refresh interval
+    $description: How often to fetch updated crypto prices.
+    $options:
+      - "1": Every 1 minute
+      - "5": Every 5 minutes (Default)
+      - "10": Every 10 minutes
+      - "15": Every 15 minutes
+      - "30": Every 30 minutes
+  - CryptoShowUsd: true
+    $name: Show Crypto price in USD
+    $description: Display the USD price on each Crypto card.
+  - CryptoShowToman: true
+    $name: Show Crypto price in Toman
+    $description: Converts Crypto USD prices to Toman using the live Dollar rate.
+  - CryptoShowChangePct: true
+    $name: Show Crypto 24h % change
+    $description: Display the 24-hour percentage change badge on each Crypto card.
+  - CryptoShowSparkline: true
+    $name: Show Crypto 24h mini chart
+    $description: Draw the past 24h mini trend chart inside each Crypto card.
+  - TodoModule: true
+    $name: Persian To-Do List tab
+    $description: Adds a compact To-Do List tab with checkmarks, add, edit, and delete.
+  - TodoFont: "Vazir"
+    $name: Persian UI font (To-Do & Market)
+    $description: Font family used for Persian text in the To-Do List and Market cards (e.g. Vazir, Tahoma).
+  - TodoRtl: true
+    $name: Right-to-left (RTL) To-Do layout
+    $description: Aligns To-Do text, title, and checkboxes right-to-left with Persian UI labels. Turn off for English left-to-right layout.
+  - TodoPersist: true
+    $name: Remember To-Do items (disk)
+    $description: Saves your To-Do list in Windhawk mod storage across restarts.
+  $name: Jalali, Focus Timer, Market & To-Do
 */
 // ==/WindhawkModSettings==
 
@@ -861,6 +997,137 @@ namespace FileTrayLayout {
         return capacity < 1 ? 1 : capacity;
     }
 }
+
+namespace TimerTabLayout {
+    struct Preset {
+        int minutes;
+        bool isBreak;
+        const wchar_t* label;
+    };
+    inline constexpr Preset kPresets[6] = {
+        {5, false, L"5m Focus"},
+        {15, false, L"15m Focus"},
+        {25, false, L"25m Focus"},
+        {50, false, L"50m Focus"},
+        {5, true, L"5m Break"},
+        {15, true, L"15m Break"},
+    };
+    constexpr float kPadX = 20.0f;
+    constexpr float kTopY = 16.0f;
+    constexpr float kBottomInset = 20.0f;
+    constexpr float kLeftWidth = 164.0f;
+    constexpr float kSoloWidth = 216.0f;
+    constexpr float kColGap = 12.0f;
+    constexpr float kPresetBtnH = 34.0f;
+    constexpr float kPresetGap = 7.0f;
+    constexpr float kPresetTopOffset = 24.0f;
+
+    inline float CardWidth(bool showPresets) {
+        return showPresets ? kLeftWidth : kSoloWidth;
+    }
+
+    inline float LeftCardX(float contentW, bool showPresets) {
+        return showPresets ? kPadX : (contentW - CardWidth(false)) * 0.5f;
+    }
+
+    inline D2D1_RECT_F ActionBtnRect(float x0, float y1, int idx, bool active, float cardW = kLeftWidth) {
+        const float top = y1 - 30.0f;
+        const float bottom = y1 - 6.0f;
+        if (!active) {
+            return D2D1::RectF(x0 + 10.0f, top, x0 + cardW - 10.0f, bottom);
+        }
+        const float half = (cardW - 26.0f) * 0.5f;
+        return idx == 0 ? D2D1::RectF(x0 + 10.0f, top, x0 + 10.0f + half, bottom)
+                        : D2D1::RectF(x0 + cardW - 10.0f - half, top, x0 + cardW - 10.0f, bottom);
+    }
+
+    inline D2D1_RECT_F PresetBtnRect(float contentW, int index) {
+        const float rightLeft = kPadX + kLeftWidth + kColGap;
+        const float rightW = contentW - kPadX - rightLeft;
+        const float btnW = (rightW - kPresetGap) * 0.5f;
+        const int row = index / 2;
+        const int col = index % 2;
+        const float bx = rightLeft + col * (btnW + kPresetGap);
+        const float by = kTopY + kPresetTopOffset + row * (kPresetBtnH + kPresetGap);
+        return D2D1::RectF(bx, by, bx + btnW, by + kPresetBtnH);
+    }
+
+    inline D2D1_POINT_2F DialCenter(float contentW = 380.0f, bool showPresets = true) {
+        const float lx = LeftCardX(contentW, showPresets);
+        return D2D1::Point2F(lx + CardWidth(showPresets) * 0.5f, kTopY + 48.0f);
+    }
+    constexpr float kDialRadius = 32.0f;
+}
+// -1 = none, 0 = Pause/Resume or Start, 1 = Stop, 10..15 = preset index 0..5
+std::atomic<int> g_hoveredTimerAction{-1};
+std::atomic<int> g_timerDialSeconds{0};  // 0 = use Settings::timerFocusMinutes * 60
+std::atomic<bool> g_hoveredTimerDial{false};
+std::atomic<bool> g_timerDialDragging{false};
+float g_timerDialDragPrevAngle = 0.0f;
+float g_timerDialDragAccumSec = 0.0f;
+
+namespace MarketTabLayout {
+    constexpr float kPadX = 18.0f;
+    constexpr float kHeaderTop = 10.0f;
+    constexpr float kGridTop = 32.0f;
+    constexpr float kColGap = 8.0f;
+    constexpr float kRowGap = 5.0f;
+    constexpr float kCardH = 42.0f;
+    constexpr float kRefreshBtnSize = 20.0f;
+
+    inline D2D1_RECT_F RefreshBtnRect(float contentW) {
+        return D2D1::RectF(contentW - kPadX - kRefreshBtnSize, kHeaderTop,
+                           contentW - kPadX, kHeaderTop + kRefreshBtnSize);
+    }
+
+    inline D2D1_RECT_F CardRect(float contentW, int index) {
+        const float cardW = (contentW - kPadX * 2.0f - kColGap) * 0.5f;
+        const int row = index / 2;
+        const int col = index % 2;
+        const float cx = kPadX + col * (cardW + kColGap);
+        const float cy = kGridTop + row * (kCardH + kRowGap);
+        return D2D1::RectF(cx, cy, cx + cardW, cy + kCardH);
+    }
+}
+std::atomic<bool> g_hoveredMarketRefresh{false};
+
+namespace TodoTabLayout {
+    constexpr float kPadX = 20.0f;
+    constexpr float kHeaderTop = 11.0f;
+    constexpr float kHeaderH = 22.0f;
+    constexpr float kListTop = 38.0f;
+    constexpr float kRowH = 29.0f;
+    constexpr float kRowGap = 4.0f;
+    constexpr int kMaxVisibleRows = 4;
+    constexpr float kInputH = 28.0f;
+    constexpr size_t kMaxDraftChars = 90;
+
+    inline D2D1_RECT_F MirrorX(D2D1_RECT_F rtlRect, float contentW, bool rtl) {
+        if (rtl) return rtlRect;
+        return D2D1::RectF(contentW - rtlRect.right, rtlRect.top, contentW - rtlRect.left, rtlRect.bottom);
+    }
+    inline D2D1_RECT_F AddBtnRect(float contentW = 380.0f, bool rtl = true) {
+        return MirrorX(D2D1::RectF(kPadX, kHeaderTop, kPadX + 58.0f, kHeaderTop + kHeaderH), contentW, rtl);
+    }
+    inline D2D1_RECT_F ClearDoneBtnRect(float contentW = 380.0f, bool rtl = true) {
+        return MirrorX(D2D1::RectF(kPadX + 64.0f, kHeaderTop, kPadX + 118.0f, kHeaderTop + kHeaderH), contentW, rtl);
+    }
+    inline D2D1_RECT_F PageUpBtnRect(float contentW = 380.0f, bool rtl = true) {
+        return MirrorX(D2D1::RectF(kPadX + 124.0f, kHeaderTop, kPadX + 144.0f, kHeaderTop + kHeaderH), contentW, rtl);
+    }
+    inline D2D1_RECT_F PageDownBtnRect(float contentW = 380.0f, bool rtl = true) {
+        return MirrorX(D2D1::RectF(kPadX + 148.0f, kHeaderTop, kPadX + 168.0f, kHeaderTop + kHeaderH), contentW, rtl);
+    }
+    inline D2D1_RECT_F InputSaveBtnRect(float contentW = 380.0f, bool rtl = true) {
+        return MirrorX(D2D1::RectF(kPadX + 4.0f, kListTop + 3.0f, kPadX + 26.0f, kListTop + kInputH - 3.0f), contentW, rtl);
+    }
+    inline D2D1_RECT_F InputCancelBtnRect(float contentW = 380.0f, bool rtl = true) {
+        return MirrorX(D2D1::RectF(kPadX + 30.0f, kListTop + 3.0f, kPadX + 52.0f, kListTop + kInputH - 3.0f), contentW, rtl);
+    }
+}
+// -1 = none, -2 = Add, -3 = ClearDone, -4 = PageUp, -5 = PageDown, -6 = Save, -7 = Cancel
+// >= 0: encoded (row * 10 + kind) where kind 0=toggle, 1=edit, 2=delete
+std::atomic<int> g_hoveredTodoAction{-1};
 
 // Layout for the collapsed idle strip (the clock, and optionally a weather
 // reading beside it).
@@ -1329,7 +1596,23 @@ struct Settings {
     std::wstring dateFormat;        // empty = locale default
     bool mediaPillClock = false;    // show the clock inside the collapsed media pill
     bool dateFirst = false;
+    bool collapsedPillDate = true;  // show day + month above clock in collapsed idle pill
     int firstDayOfWeek = -1;        // 0 = Sunday .. 6 = Saturday, -1 = follow Windows
+
+    // ── Granular per-section & per-metric visibility ─────────────────────────
+    bool notificationsModule = true;
+    bool usbIndicator = true;
+    bool calendarModule = true;
+    bool clockTab = true;
+    bool clockCollapsed = true;
+    bool weatherCollapsed = true;
+    bool weatherTab = true;
+    bool showTabPagination = true;
+    bool hardwareShowCpu = true;
+    bool hardwareShowRam = true;
+    bool hardwareShowGpu = true;
+    bool hardwareShowDisk = true;
+    bool hardwareShowNet = true;
 
     // ── Localization (#35) ───────────────────────────────────────────────────
     std::wstring language = L"auto";
@@ -1351,6 +1634,44 @@ struct Settings {
     bool gameOverlayShowRam = true;
     bool gameOverlayShowDisk = true;
     bool gameOverlayCompact = false;
+
+    // ── Jalali, Timer tab, Market ticker & RTL To-Do ─────────────────────────
+    bool jalaliCalendar = true;
+    bool jalaliWeekendFridayOnly = true;
+    std::wstring collapsedPillDateFormat = L"d MMMM";
+    bool timerTab = true;
+    bool timerShowDial = true;
+    bool timerShowPresets = true;
+    bool timerShowCollapsed = true;
+    bool timerAlarmSound = true;
+    std::wstring timerAlarmSoundFile = L"Alarm01";
+    int timerFocusMinutes = 25;
+    int timerBreakMinutes = 5;
+    std::array<int, 4> timerFocusPresets = {5, 15, 25, 50};
+    std::array<int, 2> timerBreakPresets = {5, 15};
+    int timerFinishSeconds = 6;
+    bool marketModule = true;
+    std::wstring marketTelegramChannel = L"DO_L4";
+    int marketRefreshMinutes = 10;
+    bool marketShowDollar = true;
+    bool marketShowGold18 = true;
+    bool marketShowBaharCoin = true;
+    bool marketShowHalfCoin = true;
+    bool marketShowQuarterCoin = true;
+    bool marketShowSoot100 = true;
+    bool marketShowChangePct = true;
+    bool marketShowSparkline = true;
+    bool cryptoModule = true;
+    std::wstring cryptoCoins = L"BTC,GRAM,TRX,ETH,SOL,BNB";
+    int cryptoRefreshMinutes = 5;
+    bool cryptoShowUsd = true;
+    bool cryptoShowToman = true;
+    bool cryptoShowChangePct = true;
+    bool cryptoShowSparkline = true;
+    bool todoModule = true;
+    std::wstring todoFont = L"Vazir";
+    bool todoRtl = true;
+    bool todoPersist = true;
 };
 
 struct BitmapPixels {
@@ -1697,6 +2018,59 @@ struct SongIdSnapshot {
     PixelsRef cover;
 };
 
+struct TodoItem {
+    std::wstring text;
+    bool done = false;
+};
+
+struct TodoUiState {
+    bool editing = false;
+    int editIndex = -1;            // -1 = adding new item, >= 0 = editing item index
+    std::wstring draft;
+    size_t caret = 0;
+    bool selectAll = false;
+    double caretResetAt = 0.0;
+    int scrollOffset = 0;
+    HWND prevForeground = nullptr;
+};
+TodoUiState g_todoUi;
+
+struct MarketAsset {
+    std::wstring id;
+    std::wstring label;
+    long long priceToman = 0;
+    float changePct = 0.0f;
+    bool hasChange = false;
+    std::vector<float> history;
+    std::wstring source;
+};
+
+struct MarketSnapshot {
+    bool hasData = false;
+    bool fetching = false;
+    double lastUpdated = -1e9;
+    std::wstring updatedTimeStr;
+    std::vector<MarketAsset> assets;
+};
+
+struct CryptoAsset {
+    std::wstring symbol;
+    double priceUsd = 0.0;
+    long long priceToman = 0;
+    float changePct = 0.0f;
+    bool hasChange = false;
+    std::vector<float> history;
+};
+
+struct CryptoSnapshot {
+    bool hasData = false;
+    bool fetching = false;
+    double lastUpdated = -1e9;
+    std::wstring updatedTimeStr;
+    long long usedDollarToman = 0;
+    std::vector<CryptoAsset> assets;
+};
+
 struct SharedState {
     MediaSnapshot media;
     SongIdSnapshot songId;
@@ -1714,6 +2088,8 @@ struct SharedState {
     ProgressSnapshot progress;
     SystemSnapshot system;
     WeatherSnapshot weather;
+    MarketSnapshot market;
+    CryptoSnapshot crypto;
     LyricsSnapshot lyrics;
     LookupSnapshot lookup;
     std::vector<LookupRecent> lookupRecent;  // newest first, guarded by g_stateMutex
@@ -1722,6 +2098,7 @@ struct SharedState {
     std::array<float, kSpectrumBands> bands{};  // smoothed 0..1 magnitude per band (low -> high)
     bool muted = false;
     std::vector<FileTrayItem> fileTrayItems;
+    std::vector<TodoItem> todoItems;
 };
 
 struct SpringValue {
@@ -1786,6 +2163,11 @@ HANDLE g_renderThread = nullptr;
 HANDLE g_mediaThread = nullptr;
 HANDLE g_audioThread = nullptr;
 HANDLE g_weatherThread = nullptr;
+HANDLE g_marketThread = nullptr;
+HANDLE g_marketRefreshEvent = nullptr;
+HANDLE g_cryptoThread = nullptr;
+HANDLE g_cryptoRefreshEvent = nullptr;
+std::atomic<long long> g_liveDollarToman{0};
 HANDLE g_lyricsThread = nullptr;
 HANDLE g_notificationThread = nullptr;
 HANDLE g_bluetoothThread = nullptr;
@@ -1794,6 +2176,8 @@ std::atomic<int> g_idleTab = 0;
 // True while a media pill exists, i.e. while the Lyrics tab can be shown.
 // Set by the render loop; read by ActiveTabCount().
 std::atomic<bool> g_lyricsTabAvailable{false};
+std::atomic<bool> g_mediaTabAvailable{false};
+std::atomic<bool> g_jalaliCalendar{true};
 
 // Lyrics sync offset. Written rarely (settings load, right-click nudge, default-output
 // change) and only read by draw code, so no locks are needed.
@@ -2025,13 +2409,36 @@ std::wstring FormatWithName(const wchar_t* format, const std::wstring& name) {
 // renderer, the scroll handler and the hit tests can all share this. That
 // arithmetic used to be copy-pasted in seven places, which is exactly how they
 // drifted out of sync.
+bool HasAnyOtherIdleTab(const Settings& settings) {
+    return settings.calendarModule ||
+           (settings.weather && settings.weatherTab) ||
+           settings.hardwareMonitorModule ||
+           settings.fileTrayModule ||
+           (settings.timerEnabled && settings.timerTab) ||
+           settings.marketModule ||
+           settings.cryptoModule ||
+           settings.todoModule;
+}
+
+bool PrimaryTabPresent(const Settings& settings) {
+    return g_mediaTabAvailable.load(std::memory_order_relaxed) ||
+           settings.clockTab ||
+           !HasAnyOtherIdleTab(settings);
+}
+
 int ActiveTabCount(const Settings& settings) {
-    int count = 2;  // primary (media or clock) + calendar
-    if (settings.weather) ++count;
+    int count = 0;
+    if (PrimaryTabPresent(settings)) ++count;
+    if (settings.calendarModule) ++count;
+    if (settings.weather && settings.weatherTab) ++count;
     if (settings.hardwareMonitorModule) ++count;
     if (settings.fileTrayModule) ++count;
+    if (settings.timerEnabled && settings.timerTab) ++count;
+    if (settings.marketModule) ++count;
+    if (settings.cryptoModule) ++count;
+    if (settings.todoModule) ++count;
     if (settings.lyrics && g_lyricsTabAvailable.load(std::memory_order_relaxed)) ++count;
-    return count;
+    return std::max(1, count);
 }
 
 int NormalizedTabIndex(const Settings& settings) {
@@ -2040,32 +2447,78 @@ int NormalizedTabIndex(const Settings& settings) {
     return ((raw % total) + total) % total;
 }
 
-// Tab order is always: primary, calendar, weather?, hardware?, file tray?
+// Tab order is always: primary?, calendar?, weather?, hardware?, file tray?, timer?, market?, crypto?, todo?
 // The expensive GPU / network counters are only sampled while the hardware card
 // is actually on screen, so that check needs the card's real index rather than
 // assuming it is the last tab -- which stopped being true once the File Tray
 // was added after it.
 // With "Pin lyrics as first tab" on (and a Lyrics tab present), the media view's
-// order is: lyrics, media, calendar, ... so the media tab and every tab after it
+// order is: lyrics, media, calendar?, ... so the media tab and every tab after it
 // sit one position later. Returns the media tab's index: 0 normally, 1 when pinned.
 int MediaTabIndex(const Settings& settings) {
     return (settings.lyricsPinnedFirst && settings.lyrics &&
             g_lyricsTabAvailable.load(std::memory_order_relaxed)) ? 1 : 0;
 }
 
+int BaseAfterCalendarTabIndex(const Settings& settings) {
+    return (PrimaryTabPresent(settings) ? 1 : 0) +
+           (settings.calendarModule ? 1 : 0) +
+           MediaTabIndex(settings);
+}
+
 int HardwareMonitorTabIndex(const Settings& settings) {
     if (!settings.hardwareMonitorModule) {
         return -1;
     }
-    return 2 + (settings.weather ? 1 : 0) + MediaTabIndex(settings);
+    return BaseAfterCalendarTabIndex(settings) +
+           ((settings.weather && settings.weatherTab) ? 1 : 0);
 }
 
 int FileTrayTabIndex(const Settings& settings) {
     if (!settings.fileTrayModule) {
         return -1;
     }
-    return 2 + (settings.weather ? 1 : 0) + (settings.hardwareMonitorModule ? 1 : 0) +
-           MediaTabIndex(settings);
+    return BaseAfterCalendarTabIndex(settings) +
+           ((settings.weather && settings.weatherTab) ? 1 : 0) +
+           (settings.hardwareMonitorModule ? 1 : 0);
+}
+
+int TimerTabIndex(const Settings& settings) {
+    if (!(settings.timerEnabled && settings.timerTab)) return -1;
+    return BaseAfterCalendarTabIndex(settings) +
+           ((settings.weather && settings.weatherTab) ? 1 : 0) +
+           (settings.hardwareMonitorModule ? 1 : 0) +
+           (settings.fileTrayModule ? 1 : 0);
+}
+
+int MarketTabIndex(const Settings& settings) {
+    if (!settings.marketModule) return -1;
+    return BaseAfterCalendarTabIndex(settings) +
+           ((settings.weather && settings.weatherTab) ? 1 : 0) +
+           (settings.hardwareMonitorModule ? 1 : 0) +
+           (settings.fileTrayModule ? 1 : 0) +
+           ((settings.timerEnabled && settings.timerTab) ? 1 : 0);
+}
+
+int CryptoTabIndex(const Settings& settings) {
+    if (!settings.cryptoModule) return -1;
+    return BaseAfterCalendarTabIndex(settings) +
+           ((settings.weather && settings.weatherTab) ? 1 : 0) +
+           (settings.hardwareMonitorModule ? 1 : 0) +
+           (settings.fileTrayModule ? 1 : 0) +
+           ((settings.timerEnabled && settings.timerTab) ? 1 : 0) +
+           (settings.marketModule ? 1 : 0);
+}
+
+int TodoTabIndex(const Settings& settings) {
+    if (!settings.todoModule) return -1;
+    return BaseAfterCalendarTabIndex(settings) +
+           ((settings.weather && settings.weatherTab) ? 1 : 0) +
+           (settings.hardwareMonitorModule ? 1 : 0) +
+           (settings.fileTrayModule ? 1 : 0) +
+           ((settings.timerEnabled && settings.timerTab) ? 1 : 0) +
+           (settings.marketModule ? 1 : 0) +
+           (settings.cryptoModule ? 1 : 0);
 }
 
 // Moves the dashboard one tab (+1 = next, -1 = previous). Clamped at both ends:
@@ -2164,27 +2617,149 @@ std::wstring FormatIslandTime(const SYSTEMTIME& local, bool followSystem, bool u
     return L"--:--";
 }
 
-// Formats the date. A custom pattern is passed straight to Windows, which
-// already supports yyyy / MM / dd / MMM / MMMM / ddd / dddd and prints anything
-// else literally -- so CJK patterns such as yyyy年MM月dd日 work as typed.
+struct JalaliDate {
+    int year;
+    int month;  // 1..12
+    int day;    // 1..31
+};
+
+inline int GetGregorianDayOfWeek(int year, int month, int day) {
+    if (month < 3) {
+        month += 12;
+        year -= 1;
+    }
+    const int k = year % 100;
+    const int j = year / 100;
+    const int h = (day + 13 * (month + 1) / 5 + k + k / 4 + j / 4 + 5 * j) % 7;
+    return (h + 6) % 7;  // 0 = Sunday .. 6 = Saturday
+}
+
+inline JalaliDate GregorianToJalali(int gy, int gm, int gd) {
+    static constexpr int kGregMonthDays[12] = {0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334};
+    const int gy2 = (gm > 2) ? (gy + 1) : gy;
+    int days = 355666 + (365 * gy) + ((gy2 + 3) / 4) - ((gy2 + 99) / 100) +
+               ((gy2 + 399) / 400) + gd + kGregMonthDays[gm - 1];
+    int jy = -1595 + (33 * (days / 12053));
+    days %= 12053;
+    jy += 4 * (days / 1461);
+    days %= 1461;
+    if (days > 365) {
+        jy += (days - 1) / 365;
+        days = (days - 1) % 365;
+    }
+    const int jm = (days < 186) ? (1 + days / 31) : (7 + (days - 186) / 30);
+    const int jd = (days < 186) ? (1 + days % 31) : (1 + (days - 186) % 30);
+    return {jy, jm, jd};
+}
+
+inline int GetJalaliDaysInMonth(int jy, int jm) {
+    if (jm <= 6) return 31;
+    if (jm <= 11) return 30;
+    // shortcut: 33-year cycle matches Iranian astronomical calendar through 1430+, revisit for far-future centuries
+    const int r = jy % 33;
+    const bool leap = (r == 1 || r == 5 || r == 9 || r == 13 || r == 17 || r == 22 || r == 26 || r == 30);
+    return leap ? 30 : 29;
+}
+
+inline const wchar_t* GetJalaliMonthName(int jm) {
+    static constexpr const wchar_t* kMonths[12] = {
+        L"Farvardin", L"Ordibehesht", L"Khordad", L"Tir", L"Mordad", L"Shahrivar",
+        L"Mehr", L"Aban", L"Azar", L"Dey", L"Bahman", L"Esfand"
+    };
+    return (jm >= 1 && jm <= 12) ? kMonths[jm - 1] : L"";
+}
+
+inline const wchar_t* GetEnglishWeekdayName(int dow) {
+    static constexpr const wchar_t* kWeekdays[7] = {
+        L"Sunday", L"Monday", L"Tuesday", L"Wednesday", L"Thursday", L"Friday", L"Saturday"
+    };
+    return (dow >= 0 && dow < 7) ? kWeekdays[dow] : L"";
+}
+
+inline int GetGregorianDaysInMonth(int year, int month) {
+    if (month == 2) {
+        const bool leap = (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
+        return leap ? 29 : 28;
+    }
+    if (month == 4 || month == 6 || month == 9 || month == 11) return 30;
+    return 31;
+}
+
+// Formats the date as Jalali (Finglish months) with English weekday names when
+// JalaliCalendar is enabled, or delegates to Windows GetDateFormatEx otherwise.
 std::wstring FormatIslandDate(const SYSTEMTIME& local, const std::wstring& customFormat,
                               const wchar_t* fallbackPattern) {
-    wchar_t buffer[128] = {};
-
-    if (!customFormat.empty()) {
-        if (GetDateFormatEx(LOCALE_NAME_USER_DEFAULT, 0, &local, customFormat.c_str(), buffer,
+    if (!g_jalaliCalendar.load(std::memory_order_relaxed)) {
+        wchar_t buffer[128] = {};
+        if (!customFormat.empty() &&
+            GetDateFormatEx(LOCALE_NAME_USER_DEFAULT, 0, &local, customFormat.c_str(), buffer,
                             ARRAYSIZE(buffer), nullptr) > 0) {
             return buffer;
         }
-        // An invalid pattern falls through to the default rather than showing
-        // nothing at all.
+        if (GetDateFormatEx(LOCALE_NAME_USER_DEFAULT, 0, &local, fallbackPattern, buffer,
+                            ARRAYSIZE(buffer), nullptr) > 0) {
+            return buffer;
+        }
+        return std::wstring();
     }
+    const JalaliDate j = GregorianToJalali(local.wYear, local.wMonth, local.wDay);
+    const int dow = GetGregorianDayOfWeek(local.wYear, local.wMonth, local.wDay);
+    const std::wstring pat = !customFormat.empty() ? customFormat : std::wstring(fallbackPattern ? fallbackPattern : L"");
 
-    if (GetDateFormatEx(LOCALE_NAME_USER_DEFAULT, 0, &local, fallbackPattern, buffer,
-                        ARRAYSIZE(buffer), nullptr) > 0) {
-        return buffer;
+    std::wstring out;
+    out.reserve(pat.size() + 16);
+    for (size_t i = 0; i < pat.size();) {
+        if (pat[i] == L'\'') {
+            ++i;
+            while (i < pat.size() && pat[i] != L'\'') {
+                out.push_back(pat[i++]);
+            }
+            if (i < pat.size()) ++i;
+            continue;
+        }
+        const wchar_t ch = pat[i];
+        if (ch == L'y' || ch == L'M' || ch == L'd') {
+            size_t run = 1;
+            while (i + run < pat.size() && pat[i + run] == ch) ++run;
+            wchar_t numBuf[16] = {};
+            if (ch == L'y') {
+                if (run >= 4) {
+                    swprintf_s(numBuf, L"%04d", j.year);
+                    out += numBuf;
+                } else if (run >= 2) {
+                    swprintf_s(numBuf, L"%02d", j.year % 100);
+                    out += numBuf;
+                } else {
+                    out.push_back(L'y');
+                }
+            } else if (ch == L'M') {
+                const wchar_t* mName = GetJalaliMonthName(j.month);
+                if (run >= 4) {
+                    out += mName;
+                } else if (run == 3) {
+                    out.append(mName, wcsnlen(mName, 3));
+                } else {
+                    swprintf_s(numBuf, run == 2 ? L"%02d" : L"%d", j.month);
+                    out += numBuf;
+                }
+            } else {
+                const wchar_t* wName = GetEnglishWeekdayName(dow);
+                if (run >= 4) {
+                    out += wName;
+                } else if (run == 3) {
+                    out.append(wName, wcsnlen(wName, 3));
+                } else {
+                    swprintf_s(numBuf, run == 2 ? L"%02d" : L"%d", j.day);
+                    out += numBuf;
+                }
+            }
+            i += run;
+            continue;
+        }
+        out.push_back(ch);
+        ++i;
     }
-    return std::wstring();
+    return out;
 }
 
 const wchar_t* Loc(const wchar_t* english) {
@@ -2681,6 +3256,48 @@ std::wstring GetStringSettingWithFallback(PCWSTR primary, PCWSTR fallback, PCWST
     return L"";
 }
 
+// Tracks a Windhawk UI setting in persistent mod storage so restarts don't
+// look like a settings change and overwrite right-click menu overrides.
+bool DidSettingChangeSinceLastRun(PCWSTR storageKey, const std::wstring& current) {
+    if (current.empty()) {
+        return false;
+    }
+    wchar_t prevBuf[128] = {};
+    const size_t prevLen = Wh_GetStringValue(storageKey, prevBuf, ARRAYSIZE(prevBuf));
+    if (prevLen == 0) {
+        Wh_SetStringValue(storageKey, current.c_str());
+        return false;
+    }
+    if (current != prevBuf) {
+        Wh_SetStringValue(storageKey, current.c_str());
+        return true;
+    }
+    return false;
+}
+
+template <size_t N>
+void ParseTimerPresetMinutes(const std::wstring& csv, int minVal, int maxVal,
+                             const std::array<int, N>& defaults, std::array<int, N>& out) {
+    out = defaults;
+    std::vector<int> parsed;
+    parsed.reserve(N);
+    size_t start = 0;
+    while (start <= csv.size() && parsed.size() < N) {
+        const size_t comma = csv.find(L',', start);
+        const size_t end = (comma == std::wstring::npos) ? csv.size() : comma;
+        const std::wstring token = csv.substr(start, end - start);
+        const int val = _wtoi(token.c_str());
+        if (val >= minVal && val <= maxVal) {
+            parsed.push_back(val);
+        }
+        if (comma == std::wstring::npos) break;
+        start = comma + 1;
+    }
+    for (size_t i = 0; i < parsed.size() && i < N; ++i) {
+        out[i] = parsed[i];
+    }
+}
+
 
 
 D2D1_COLOR_F ColorFromHex(std::wstring text, D2D1_COLOR_F fallback) {
@@ -3168,8 +3785,77 @@ void LoadSettings() {
 
     next.battery = Wh_GetIntSetting(L"Modules.Battery") != 0;
     next.progress = Wh_GetIntSetting(L"Modules.Progress") != 0;
+    next.notificationsModule = Wh_GetIntSetting(L"Modules.Notifications") != 0;
+    next.usbIndicator = Wh_GetIntSetting(L"Modules.UsbIndicator") != 0;
     next.capsLock = Wh_GetIntSetting(L"Modules.CapsLock") != 0;
     next.timerEnabled = Wh_GetIntSetting(L"Modules.TimerModule") != 0;
+    next.calendarModule = Wh_GetIntSetting(L"Modules.CalendarModule") != 0;
+    next.clockTab = Wh_GetIntSetting(L"Modules.ClockTab") != 0;
+    next.clockCollapsed = Wh_GetIntSetting(L"Modules.ClockCollapsed") != 0;
+    next.weatherCollapsed = Wh_GetIntSetting(L"Modules.WeatherCollapsed") != 0;
+    next.weatherTab = Wh_GetIntSetting(L"Modules.WeatherTab") != 0;
+    next.showTabPagination = Wh_GetIntSetting(L"Themes.ShowTabPagination") != 0;
+    next.hardwareShowCpu = Wh_GetIntSetting(L"Modules.HardwareShowCpu") != 0;
+    next.hardwareShowRam = Wh_GetIntSetting(L"Modules.HardwareShowRam") != 0;
+    next.hardwareShowGpu = Wh_GetIntSetting(L"Modules.HardwareShowGpu") != 0;
+    next.hardwareShowDisk = Wh_GetIntSetting(L"Modules.HardwareShowDisk") != 0;
+    next.hardwareShowNet = Wh_GetIntSetting(L"Modules.HardwareShowNet") != 0;
+
+    next.jalaliCalendar = Wh_GetIntSetting(L"Custom.JalaliCalendar") != 0;
+    g_jalaliCalendar.store(next.jalaliCalendar, std::memory_order_relaxed);
+    next.jalaliWeekendFridayOnly = Wh_GetIntSetting(L"Custom.JalaliWeekendFridayOnly") != 0;
+    next.collapsedPillDate = Wh_GetIntSetting(L"Custom.CollapsedPillDate") != 0;
+    next.collapsedPillDateFormat = GetStringSettingCopy(L"Custom.CollapsedPillDateFormat");
+    if (next.collapsedPillDateFormat.empty()) next.collapsedPillDateFormat = L"d MMMM";
+    next.timerTab = Wh_GetIntSetting(L"Custom.TimerTab") != 0;
+    next.timerShowDial = Wh_GetIntSetting(L"Custom.TimerShowDial") != 0;
+    next.timerShowPresets = Wh_GetIntSetting(L"Custom.TimerShowPresets") != 0;
+    next.timerShowCollapsed = Wh_GetIntSetting(L"Custom.TimerShowCollapsed") != 0;
+    next.timerAlarmSound = Wh_GetIntSetting(L"Custom.TimerAlarmSound") != 0;
+    next.timerAlarmSoundFile = GetStringSettingCopy(L"Custom.TimerAlarmSoundFile");
+    if (next.timerAlarmSoundFile.empty()) next.timerAlarmSoundFile = L"Alarm01";
+    next.timerFocusMinutes = ClampInt(Wh_GetIntSetting(L"Custom.TimerFocusMinutes"), 1, 180);
+    next.timerBreakMinutes = ClampInt(Wh_GetIntSetting(L"Custom.TimerBreakMinutes"), 1, 60);
+    {
+        const std::wstring fp = GetStringSettingCopy(L"Custom.TimerFocusPresets");
+        ParseTimerPresetMinutes(fp, 1, 180, {5, 15, 25, 50}, next.timerFocusPresets);
+        if ((fp.empty() || fp == L"5,15,25,50") && next.timerFocusMinutes != 25) {
+            next.timerFocusPresets[2] = next.timerFocusMinutes;
+        }
+        const std::wstring bp = GetStringSettingCopy(L"Custom.TimerBreakPresets");
+        ParseTimerPresetMinutes(bp, 1, 60, {5, 15}, next.timerBreakPresets);
+        if ((bp.empty() || bp == L"5,15") && next.timerBreakMinutes != 5) {
+            next.timerBreakPresets[0] = next.timerBreakMinutes;
+        }
+        const int finSec = _wtoi(GetStringSettingCopy(L"Custom.TimerFinishSeconds").c_str());
+        next.timerFinishSeconds = finSec > 0 ? ClampInt(finSec, 1, 120) : 6;
+    }
+    next.marketModule = Wh_GetIntSetting(L"Custom.MarketModule") != 0;
+    next.marketTelegramChannel = GetStringSettingCopy(L"Custom.MarketTelegramChannel");
+    next.marketRefreshMinutes = ClampInt(_wtoi(GetStringSettingCopy(L"Custom.MarketRefreshMinutes").c_str()), 1, 120);
+    next.marketShowDollar = Wh_GetIntSetting(L"Custom.MarketShowDollar") != 0;
+    next.marketShowGold18 = Wh_GetIntSetting(L"Custom.MarketShowGold18") != 0;
+    next.marketShowBaharCoin = Wh_GetIntSetting(L"Custom.MarketShowBaharCoin") != 0;
+    next.marketShowHalfCoin = Wh_GetIntSetting(L"Custom.MarketShowHalfCoin") != 0;
+    next.marketShowQuarterCoin = Wh_GetIntSetting(L"Custom.MarketShowQuarterCoin") != 0;
+    next.marketShowSoot100 = Wh_GetIntSetting(L"Custom.MarketShowSoot100") != 0;
+    next.marketShowChangePct = Wh_GetIntSetting(L"Custom.MarketShowChangePct") != 0;
+    next.marketShowSparkline = Wh_GetIntSetting(L"Custom.MarketShowSparkline") != 0;
+    next.cryptoModule = Wh_GetIntSetting(L"Custom.CryptoModule") != 0;
+    next.cryptoCoins = GetStringSettingCopy(L"Custom.CryptoCoins");
+    if (next.cryptoCoins.empty()) next.cryptoCoins = L"BTC,GRAM,TRX,ETH,SOL,BNB";
+    next.cryptoRefreshMinutes = ClampInt(_wtoi(GetStringSettingCopy(L"Custom.CryptoRefreshMinutes").c_str()), 1, 120);
+    next.cryptoShowUsd = Wh_GetIntSetting(L"Custom.CryptoShowUsd") != 0;
+    next.cryptoShowToman = Wh_GetIntSetting(L"Custom.CryptoShowToman") != 0;
+    next.cryptoShowChangePct = Wh_GetIntSetting(L"Custom.CryptoShowChangePct") != 0;
+    next.cryptoShowSparkline = Wh_GetIntSetting(L"Custom.CryptoShowSparkline") != 0;
+    next.todoModule = Wh_GetIntSetting(L"Custom.TodoModule") != 0;
+    next.todoFont = GetStringSettingWithFallback(L"Custom.TodoFont", L"Modules.TodoFont");
+    if (next.todoFont.empty()) {
+        next.todoFont = L"Vazir";
+    }
+    next.todoRtl = Wh_GetIntSetting(L"Custom.TodoRtl") != 0;
+    next.todoPersist = Wh_GetIntSetting(L"Custom.TodoPersist") != 0;
 
     next.hideShowHotkeyEnabled = Wh_GetIntSetting(L"Shortcuts.HideShowHotkeyEnabled") != 0;
 
@@ -3428,9 +4114,7 @@ void LoadSettings() {
 
 
     std::wstring shapeStr = GetStringSettingCopy(L"Appearance.ShapeStyle");
-    static std::wstring s_lastConfiguredShape = L"";
-    if (!shapeStr.empty() && shapeStr != s_lastConfiguredShape) {
-        s_lastConfiguredShape = shapeStr;
+    if (DidSettingChangeSinceLastRun(L"LastConfiguredShape", shapeStr)) {
         Wh_SetIntValue(L"W11StyleOverride", -1);
         Wh_SetIntValue(L"NotchStyleOverride", -1);
     }
@@ -3555,9 +4239,8 @@ void LoadSettings() {
         }
     }
 
-    static std::wstring s_lastConfiguredPreset = L"";
-    if (!themePresetStr.empty() && themePresetStr != s_lastConfiguredPreset) {
-        s_lastConfiguredPreset = themePresetStr;
+    if (DidSettingChangeSinceLastRun(L"LastConfiguredPreset", themePresetStr) ||
+        Wh_GetIntValue(kThemeValueName, -1) < 0) {
         const int fromSettings = ThemeIndexFromId(themePresetStr);
         if (fromSettings >= 0) {
             Wh_SetIntValue(kThemeValueName, fromSettings);
@@ -3661,12 +4344,18 @@ void LoadSettings() {
     // this, both could read the same "old" values and each decide a hotkey
     // re-registration was needed, or neither would.
     bool cityChanged = false;
+    bool feedConfigChanged = false;
     bool hotkeySettingChanged = false;
     bool backdropChanged = false;
     bool capsLockChanged = false;
     {
         std::lock_guard lock(g_settingsMutex);
         cityChanged = next.weatherCity != g_settings.weatherCity;
+        feedConfigChanged =
+            next.marketModule != g_settings.marketModule ||
+            next.marketTelegramChannel != g_settings.marketTelegramChannel ||
+            next.cryptoModule != g_settings.cryptoModule ||
+            next.cryptoCoins != g_settings.cryptoCoins;
         capsLockChanged = next.capsLock != g_settings.capsLock;
         hotkeySettingChanged =
             next.hideShowHotkeyEnabled != g_settings.hideShowHotkeyEnabled ||
@@ -3686,7 +4375,7 @@ void LoadSettings() {
         g_settings = std::move(next);
     }
     g_layoutDirty = true;
-    if (cityChanged && g_settingsChangedEvent) {
+    if ((cityChanged || feedConfigChanged) && g_settingsChangedEvent) {
         SetEvent(g_settingsChangedEvent);
     }
     // Installs or removes WH_KEYBOARD_LL to match. The keyboard thread would pick
@@ -6083,7 +6772,14 @@ DWORD WINAPI NotificationThreadProc(void*) {
                             // Immediately mark as seen so we don't process it again
                             seenIds.insert(id);
 
-                            if (g_settings.notificationRespectDnD && g_isDnDActive.load()) {
+                            bool notifOn = true;
+                            bool respectDnD = true;
+                            {
+                                std::lock_guard lock(g_settingsMutex);
+                                notifOn = g_settings.notificationsModule;
+                                respectDnD = g_settings.notificationRespectDnD;
+                            }
+                            if (!notifOn || (respectDnD && g_isDnDActive.load())) {
                                 continue;
                             }
 
@@ -7298,6 +7994,735 @@ DWORD WINAPI WeatherThreadProc(void*) {
             // The city changed, so retry immediately at full speed.
             backoffIndex = 0;
         }
+    }
+    return 0;
+}
+
+// ── Market Ticker (TGJU + Telegram @DO_L4) ───────────────────────────────────
+namespace MarketParser {
+    inline void NormalizeDigitsUtf8(std::string& s) {
+        std::string out;
+        out.reserve(s.size());
+        for (size_t i = 0; i < s.size();) {
+            const unsigned char c0 = static_cast<unsigned char>(s[i]);
+            if (i + 1 < s.size()) {
+                const unsigned char c1 = static_cast<unsigned char>(s[i + 1]);
+                // Persian digits U+06F0..U+06F9 => UTF-8 DB B0..DB B9
+                if (c0 == 0xDB && c1 >= 0xB0 && c1 <= 0xB9) {
+                    out.push_back(static_cast<char>('0' + (c1 - 0xB0)));
+                    i += 2;
+                    continue;
+                }
+                // Arabic-Indic digits U+0660..U+0669 => UTF-8 D9 A0..D9 A9
+                if (c0 == 0xD9 && c1 >= 0xA0 && c1 <= 0xA9) {
+                    out.push_back(static_cast<char>('0' + (c1 - 0xA0)));
+                    i += 2;
+                    continue;
+                }
+            }
+            out.push_back(s[i++]);
+        }
+        s.swap(out);
+    }
+
+    inline long long ParseFormattedInt(const std::string& raw) {
+        long long val = 0;
+        bool any = false;
+        for (char ch : raw) {
+            if (ch >= '0' && ch <= '9') {
+                any = true;
+                if (val > 900000000000LL) break;
+                val = val * 10 + (ch - '0');
+            } else if (ch == '.' && any) {
+                break;  // ignore fractional part when parsing Rial/Toman integers
+            }
+        }
+        return any ? val : 0;
+    }
+
+    inline std::string StripHtmlTags(const std::string& html) {
+        std::string out;
+        out.reserve(html.size());
+        bool inTag = false;
+        for (char ch : html) {
+            if (ch == '<') { inTag = true; out.push_back(' '); }
+            else if (ch == '>') { inTag = false; }
+            else if (!inTag) { out.push_back(ch); }
+        }
+        return out;
+    }
+
+    inline std::wstring FormatWithCommas(long long value) {
+        std::wstring digits = std::to_wstring(value < 0 ? -value : value);
+        std::wstring out;
+        int count = 0;
+        for (auto it = digits.rbegin(); it != digits.rend(); ++it) {
+            if (count > 0 && (count % 3) == 0) out.push_back(L',');
+            out.push_back(*it);
+            ++count;
+        }
+        if (value < 0) out.push_back(L'-');
+        std::reverse(out.begin(), out.end());
+        return out;
+    }
+
+    // Extracts `"<slug>":{"p":"...","ts":"YYYY-MM-DD ..."}` from call.tgju.org/ajax.json.
+    inline bool ParseTgjuAjaxItem(const std::string& json, const char* slug,
+                                  long long& outRial, std::string& outDateDash) {
+        outRial = 0;
+        outDateDash.clear();
+        const std::string needle = std::string("\"") + slug + "\":{";
+        const size_t pos = json.find(needle);
+        if (pos == std::string::npos) return false;
+        const size_t endBrace = json.find('}', pos);
+        const std::string block = json.substr(pos, (endBrace == std::string::npos ? json.size() : endBrace) - pos);
+
+        auto extractStr = [&](const char* key) -> std::string {
+            const std::string k = std::string("\"") + key + "\":\"";
+            const size_t kp = block.find(k);
+            if (kp == std::string::npos) return {};
+            const size_t vs = kp + k.size();
+            const size_t ve = block.find('"', vs);
+            if (ve == std::string::npos) return {};
+            return block.substr(vs, ve - vs);
+        };
+
+        outRial = ParseFormattedInt(extractStr("p"));
+        const std::string ts = extractStr("ts");
+        if (ts.size() >= 10) outDateDash = ts.substr(0, 10);
+        return outRial > 0;
+    }
+
+    struct TgjuSummaryRow {
+        long long closeRial = 0;
+        float pct = 0.0f;
+        bool hasPct = false;
+        std::string dateDash;  // normalized YYYY-MM-DD
+    };
+
+    inline std::vector<std::string> ParseJsonStringArrayCells(const std::string& arrBody) {
+        std::vector<std::string> cells;
+        for (size_t i = 0; i < arrBody.size(); ++i) {
+            if (arrBody[i] != '"') continue;
+            std::string cell;
+            ++i;
+            while (i < arrBody.size()) {
+                if (arrBody[i] == '\\' && i + 1 < arrBody.size()) {
+                    cell.push_back(arrBody[i + 1]);
+                    i += 2;
+                    continue;
+                }
+                if (arrBody[i] == '"') break;
+                cell.push_back(arrBody[i++]);
+            }
+            cells.push_back(std::move(cell));
+        }
+        return cells;
+    }
+
+    // Parses TGJU summary-table-data JSON rows (newest first).
+    inline std::vector<TgjuSummaryRow> ParseTgjuSummary(const std::string& json) {
+        std::vector<TgjuSummaryRow> rows;
+        const size_t dataPos = json.find("\"data\":[");
+        if (dataPos == std::string::npos) return rows;
+        size_t cur = dataPos + 8;
+        while (cur < json.size()) {
+            const size_t rs = json.find('[', cur);
+            if (rs == std::string::npos) break;
+            const size_t re = json.find(']', rs);
+            if (re == std::string::npos) break;
+            const auto cells = ParseJsonStringArrayCells(json.substr(rs + 1, re - rs - 1));
+            if (cells.size() >= 7) {
+                TgjuSummaryRow r;
+                r.closeRial = ParseFormattedInt(cells[3]);
+                std::string pctClean = StripHtmlTags(cells[5]);
+                for (char ch : pctClean) {
+                    if ((ch >= '0' && ch <= '9') || ch == '.') {
+                        r.hasPct = true;
+                        break;
+                    }
+                }
+                if (r.hasPct) {
+                    r.pct = static_cast<float>(strtod(pctClean.c_str(), nullptr));
+                    if (cells[5].find("low") != std::string::npos) r.pct = -std::fabs(r.pct);
+                }
+                r.dateDash = cells[6];
+                for (char& ch : r.dateDash) if (ch == '/') ch = '-';
+                if (r.closeRial > 0) rows.push_back(std::move(r));
+            }
+            cur = re + 1;
+        }
+        return rows;
+    }
+
+    // Parses TGJU today-table-data JSON prices (returned newest-first; reversed to chronological).
+    inline std::vector<float> ParseTgjuTodayToman(const std::string& json) {
+        std::vector<float> pts;
+        const size_t dataPos = json.find("\"data\":[");
+        if (dataPos == std::string::npos) return pts;
+        size_t cur = dataPos + 8;
+        while (cur < json.size() && pts.size() < 24) {
+            const size_t rs = json.find('[', cur);
+            if (rs == std::string::npos) break;
+            const size_t re = json.find(']', rs);
+            if (re == std::string::npos) break;
+            const auto cells = ParseJsonStringArrayCells(json.substr(rs + 1, re - rs - 1));
+            if (!cells.empty()) {
+                const long long rial = ParseFormattedInt(cells[0]);
+                if (rial > 0) pts.push_back(static_cast<float>(rial / 10.0));
+            }
+            cur = re + 1;
+        }
+        std::reverse(pts.begin(), pts.end());
+        return pts;
+    }
+
+    // Parses Telegram public web preview (https://t.me/s/DO_L4) for Dollar quotes in Toman.
+    inline std::vector<long long> ParseDoL4PricesToman(const std::string& html) {
+        std::vector<long long> prices;
+        size_t cur = 0;
+        while (cur < html.size()) {
+            const size_t cls = html.find("tgme_widget_message_text", cur);
+            if (cls == std::string::npos) break;
+            const size_t gt = html.find('>', cls);
+            if (gt == std::string::npos) break;
+            const size_t divEnd = html.find("</div>", gt);
+            if (divEnd == std::string::npos) break;
+            std::string txt = StripHtmlTags(html.substr(gt + 1, divEnd - gt - 1));
+            NormalizeDigitsUtf8(txt);
+            cur = divEnd + 6;
+
+            // Only accept messages about Dollar ("دلار" UTF-8: D8 AF D9 84 D8 A7 D8 B1).
+            if (txt.find("\xD8\xAF\xD9\x84\xD8\xA7\xD8\xB1") == std::string::npos) continue;
+
+            // Prefer quote near "فروش" (sell), otherwise last realistic Dollar Toman number.
+            const size_t sellPos = txt.find("\xD9\x81\xD8\xB1\xD9\x88\xD8\xB4");
+            const std::string slice = (sellPos != std::string::npos && sellPos > 0)
+                ? txt.substr(sellPos > 32 ? sellPos - 32 : 0, std::min<size_t>(32, sellPos))
+                : txt;
+
+            long long picked = 0;
+            for (size_t i = 0; i < slice.size(); ++i) {
+                if (slice[i] >= '0' && slice[i] <= '9') {
+                    size_t j = i;
+                    while (j < slice.size() && ((slice[j] >= '0' && slice[j] <= '9') || slice[j] == ',')) ++j;
+                    const long long v = ParseFormattedInt(slice.substr(i, j - i));
+                    if (v >= 50000 && v <= 5000000) picked = v;
+                    i = j;
+                }
+            }
+            if (picked > 0) prices.push_back(picked);
+        }
+        return prices;
+    }
+}  // namespace MarketParser
+
+DWORD WINAPI MarketThreadProc(void*) {
+    WaitForSingleObject(g_stopEvent, 3500);
+
+    while (WaitForSingleObject(g_stopEvent, 0) == WAIT_TIMEOUT) {
+        bool enabled = true;
+        bool cryptoOn = true;
+        std::wstring tgChannel = L"DO_L4";
+        int refreshMin = 10;
+        bool needDollar = true, needGold = true, needBahar = true, needNim = true, needRob = true;
+        {
+            std::lock_guard lock(g_settingsMutex);
+            enabled = g_settings.marketModule;
+            cryptoOn = g_settings.cryptoModule;
+            tgChannel = g_settings.marketTelegramChannel;
+            refreshMin = std::max(1, g_settings.marketRefreshMinutes);
+            needDollar = g_settings.marketShowDollar;
+            needGold = g_settings.marketShowGold18 || g_settings.marketShowSoot100;
+            needBahar = g_settings.marketShowBaharCoin;
+            needNim = g_settings.marketShowHalfCoin;
+            needRob = g_settings.marketShowQuarterCoin;
+        }
+        if (!enabled) {
+            HANDLE evs[] = {g_stopEvent, g_settingsChangedEvent};
+            if (WaitForMultipleObjects(2, evs, FALSE, 2500) == WAIT_OBJECT_0) break;
+            continue;
+        }
+
+        std::wstring cleanChan;
+        for (wchar_t ch : tgChannel) {
+            if ((ch >= L'A' && ch <= L'Z') || (ch >= L'a' && ch <= L'z') ||
+                (ch >= L'0' && ch <= L'9') || ch == L'_') {
+                cleanChan.push_back(ch);
+            }
+        }
+
+        {
+            std::lock_guard lock(g_stateMutex);
+            g_state.market.fetching = true;
+        }
+
+        const std::string ajaxJson = HttpGet(L"call.tgju.org", L"/ajax.json", true);
+        std::string tgHtml;
+        if ((needDollar || cryptoOn) && !cleanChan.empty()) {
+            const std::wstring tgPath = L"/s/" + cleanChan;
+            tgHtml = HttpGet(L"t.me", tgPath.c_str(), true);
+        }
+
+        auto buildTgjuAsset = [&](const wchar_t* id, const wchar_t* label, const char* slug) -> MarketAsset {
+            MarketAsset a;
+            a.id = id;
+            a.label = label;
+            a.source = L"TGJU";
+
+            long long ajaxRial = 0;
+            std::string ajaxDate;
+            MarketParser::ParseTgjuAjaxItem(ajaxJson, slug, ajaxRial, ajaxDate);
+
+            wchar_t sumPath[160] = {};
+            swprintf_s(sumPath, L"/v1/market/indicator/summary-table-data/%S?length=10&start=0&order_dir=desc", slug);
+            const auto summary = MarketParser::ParseTgjuSummary(HttpGet(L"api.tgju.org", sumPath, true));
+
+            long long currentRial = ajaxRial > 0 ? ajaxRial : (!summary.empty() ? summary[0].closeRial : 0);
+            a.priceToman = currentRial / 10;
+
+            if (!summary.empty()) {
+                if (ajaxRial > 0 && !ajaxDate.empty() && ajaxDate == summary[0].dateDash && summary.size() >= 2 && summary[1].closeRial > 0) {
+                    a.changePct = static_cast<float>((static_cast<double>(currentRial) - summary[1].closeRial) / summary[1].closeRial * 100.0);
+                    a.hasChange = true;
+                } else if (ajaxRial > 0 && !ajaxDate.empty() && ajaxDate != summary[0].dateDash && summary[0].closeRial > 0) {
+                    a.changePct = static_cast<float>((static_cast<double>(currentRial) - summary[0].closeRial) / summary[0].closeRial * 100.0);
+                    a.hasChange = true;
+                } else if (summary[0].hasPct) {
+                    a.changePct = summary[0].pct;
+                    a.hasChange = true;
+                }
+            }
+
+            wchar_t todayPath[160] = {};
+            swprintf_s(todayPath, L"/v1/market/indicator/today-table-data/%S?length=24&start=0", slug);
+            a.history = MarketParser::ParseTgjuTodayToman(HttpGet(L"api.tgju.org", todayPath, true));
+            if (a.history.size() < 3 && !summary.empty()) {
+                a.history.clear();
+                for (auto it = summary.rbegin(); it != summary.rend(); ++it) {
+                    a.history.push_back(static_cast<float>(it->closeRial / 10.0));
+                }
+                if (a.priceToman > 0 && (a.history.empty() || static_cast<long long>(a.history.back()) != a.priceToman)) {
+                    a.history.push_back(static_cast<float>(a.priceToman));
+                }
+            }
+            return a;
+        };
+
+        std::vector<MarketAsset> assets;
+
+        // 1. Dollar: prefer configured Telegram channel, backup from TGJU price_dollar_rl / price_dollar_dt / usdt-irr.
+        if (needDollar || cryptoOn) {
+            MarketAsset dollar = buildTgjuAsset(L"dollar", L"\x062F\x0644\x0627\x0631", "price_dollar_rl");
+            if (dollar.priceToman <= 0) {
+                long long rialDt = 0;
+                std::string dtDate;
+                if (MarketParser::ParseTgjuAjaxItem(ajaxJson, "price_dollar_dt", rialDt, dtDate) && rialDt > 0) {
+                    dollar.priceToman = rialDt / 10;
+                } else if (MarketParser::ParseTgjuAjaxItem(ajaxJson, "usdt-irr", rialDt, dtDate) && rialDt > 0) {
+                    dollar.priceToman = rialDt / 10;
+                }
+            }
+            const auto doL4 = MarketParser::ParseDoL4PricesToman(tgHtml);
+            if (!doL4.empty()) {
+                dollar.priceToman = doL4.back();
+                dollar.source = cleanChan.empty() ? L"TGJU" : (L"@" + cleanChan);
+                if (doL4.size() >= 3) {
+                    dollar.history.clear();
+                    for (long long p : doL4) dollar.history.push_back(static_cast<float>(p));
+                    const long long base = doL4.front();
+                    if (base > 0) {
+                        dollar.changePct = static_cast<float>((static_cast<double>(dollar.priceToman) - base) / base * 100.0);
+                        dollar.hasChange = true;
+                    }
+                }
+            }
+            if (dollar.priceToman > 0) {
+                g_liveDollarToman.store(dollar.priceToman, std::memory_order_relaxed);
+            }
+            if (needDollar) {
+                assets.push_back(std::move(dollar));
+            }
+        }
+
+        MarketAsset gold18;
+        if (needGold) {
+            gold18 = buildTgjuAsset(L"geram18", L"\x0637\x0644\x0627\x06CC \x06F1\x06F8 \x0639\x06CC\x0627\x0631", "geram18");
+            assets.push_back(gold18);
+        }
+        if (needBahar) {
+            assets.push_back(buildTgjuAsset(L"sekeb", L"\x0633\x06A9\x0647 \x062A\x0645\x0627\x0645 \x0628\x0647\x0627\x0631", "sekeb"));
+        }
+        if (needNim) {
+            assets.push_back(buildTgjuAsset(L"nim", L"\x0646\x06CC\x0645 \x0633\x06A9\x0647", "nim"));
+        }
+        if (needRob) {
+            assets.push_back(buildTgjuAsset(L"rob", L"\x0631\x0628\x0639 \x0633\x06A9\x0647", "rob"));
+        }
+        if (needGold) {
+            MarketAsset soot100;
+            soot100.id = L"soot100";
+            soot100.label = L"\x0633\x06A9\x0647 \x06F1\x06F0\x06F0 \x0633\x0648\x062A\x06CC";
+            soot100.source = L"TGJU";
+            soot100.priceToman = gold18.priceToman / 10;
+            soot100.changePct = gold18.changePct;
+            soot100.hasChange = gold18.hasChange;
+            soot100.history.reserve(gold18.history.size());
+            for (float v : gold18.history) soot100.history.push_back(v * 0.1f);
+            assets.push_back(std::move(soot100));
+        }
+
+        bool anyValid = false;
+        for (const auto& a : assets) {
+            if (a.priceToman > 0) { anyValid = true; break; }
+        }
+
+        {
+            std::lock_guard lock(g_stateMutex);
+            g_state.market.fetching = false;
+            if (anyValid) {
+                g_state.market.hasData = true;
+                g_state.market.lastUpdated = NowSeconds();
+                SYSTEMTIME st = {};
+                GetLocalTime(&st);
+                wchar_t tbuf[16] = {};
+                swprintf_s(tbuf, L"%02d:%02d", st.wHour, st.wMinute);
+                g_state.market.updatedTimeStr = tbuf;
+                g_state.market.assets = std::move(assets);
+            }
+        }
+        g_layoutDirty = true;
+
+        const DWORD waitMs = anyValid ? static_cast<DWORD>(refreshMin) * 60 * 1000 : (60 * 1000);
+        HANDLE events[] = {g_stopEvent, g_settingsChangedEvent, g_marketRefreshEvent};
+        const DWORD res = WaitForMultipleObjects(3, events, FALSE, waitMs);
+        if (res == WAIT_OBJECT_0) break;
+    }
+    return 0;
+}
+
+// ── Crypto Market (CoinGecko + MEXC/Gate fallback, USD + Toman) ─────────────
+namespace CryptoParser {
+    inline std::vector<std::wstring> ParseCoinSymbols(const std::wstring& csv) {
+        std::vector<std::wstring> out;
+        std::wstring cur;
+        auto flush = [&]() {
+            if (!cur.empty() && out.size() < 6) {
+                bool dup = false;
+                for (const auto& s : out) {
+                    if (s == cur) { dup = true; break; }
+                }
+                if (!dup) out.push_back(cur);
+            }
+            cur.clear();
+        };
+        for (wchar_t ch : csv) {
+            if ((ch >= L'a' && ch <= L'z')) ch = static_cast<wchar_t>(ch - L'a' + L'A');
+            if ((ch >= L'A' && ch <= L'Z') || (ch >= L'0' && ch <= L'9')) {
+                if (cur.size() < 12) cur.push_back(ch);
+            } else {
+                flush();
+            }
+        }
+        flush();
+        if (out.empty()) {
+            out = {L"BTC", L"GRAM", L"TRX", L"ETH", L"SOL", L"BNB"};
+        }
+        return out;
+    }
+
+    inline std::string AsciiLower(const std::wstring& w) {
+        std::string out;
+        out.reserve(w.size());
+        for (wchar_t ch : w) {
+            if (ch >= L'A' && ch <= L'Z') out.push_back(static_cast<char>(ch - L'A' + 'a'));
+            else if ((ch >= L'a' && ch <= L'z') || (ch >= L'0' && ch <= L'9')) out.push_back(static_cast<char>(ch));
+        }
+        return out;
+    }
+
+    inline bool ExtractJsonStringValue(const std::string& obj, const char* key, std::string& out) {
+        const std::string pat = std::string("\"") + key + "\":";
+        const size_t p = obj.find(pat);
+        if (p == std::string::npos) return false;
+        size_t q = p + pat.size();
+        while (q < obj.size() && (obj[q] == ' ' || obj[q] == '\t')) ++q;
+        if (q >= obj.size() || obj[q] != '"') return false;
+        const size_t s = q + 1;
+        const size_t e = obj.find('"', s);
+        if (e == std::string::npos) return false;
+        out = obj.substr(s, e - s);
+        return true;
+    }
+
+    inline bool ExtractJsonNumberValue(const std::string& obj, const char* key, double& out) {
+        const std::string pat = std::string("\"") + key + "\":";
+        const size_t p = obj.find(pat);
+        if (p == std::string::npos) return false;
+        size_t s = p + pat.size();
+        while (s < obj.size() && (obj[s] == ' ' || obj[s] == '"')) ++s;
+        if (s >= obj.size() || obj[s] == 'n' || obj[s] == 'N') return false;
+        char* endPtr = nullptr;
+        const double val = strtod(obj.c_str() + s, &endPtr);
+        if (endPtr == obj.c_str() + s) return false;
+        out = val;
+        return true;
+    }
+
+    inline std::vector<float> ExtractSparklineLast24(const std::string& obj) {
+        std::vector<float> pts;
+        const size_t sp = obj.find("\"sparkline_in_7d\"");
+        if (sp == std::string::npos) return pts;
+        const size_t arr = obj.find("\"price\":[", sp);
+        if (arr == std::string::npos) return pts;
+        const size_t s = arr + 9;
+        const size_t e = obj.find(']', s);
+        if (e == std::string::npos) return pts;
+        size_t i = s;
+        while (i < e) {
+            while (i < e && (obj[i] == ',' || obj[i] == ' ')) ++i;
+            if (i >= e) break;
+            char* endPtr = nullptr;
+            const double v = strtod(obj.c_str() + i, &endPtr);
+            if (endPtr == obj.c_str() + i) { ++i; continue; }
+            if (v > 0.0) pts.push_back(static_cast<float>(v));
+            i = static_cast<size_t>(endPtr - obj.c_str());
+        }
+        if (pts.size() > 24) {
+            pts.erase(pts.begin(), pts.end() - 24);
+        }
+        return pts;
+    }
+
+    inline std::vector<CryptoAsset> ParseCoinGeckoMarkets(const std::string& json,
+                                                          const std::vector<std::wstring>& symbols) {
+        std::vector<CryptoAsset> result(symbols.size());
+        std::vector<std::string> wantedLower(symbols.size());
+        for (size_t i = 0; i < symbols.size(); ++i) {
+            result[i].symbol = symbols[i];
+            wantedLower[i] = AsciiLower(symbols[i]);
+        }
+
+        // Split top-level JSON objects inside `[ ... ]`, ignoring braces inside strings.
+        size_t pos = json.find('[');
+        if (pos == std::string::npos) return result;
+        int depth = 0;
+        bool inStr = false;
+        bool esc = false;
+        size_t objStart = std::string::npos;
+        for (size_t i = pos; i < json.size(); ++i) {
+            const char ch = json[i];
+            if (esc) { esc = false; continue; }
+            if (ch == '\\' && inStr) { esc = true; continue; }
+            if (ch == '"') { inStr = !inStr; continue; }
+            if (inStr) continue;
+            if (ch == '{') {
+                if (depth == 0) objStart = i;
+                ++depth;
+            } else if (ch == '}' && depth > 0) {
+                --depth;
+                if (depth == 0 && objStart != std::string::npos) {
+                    const std::string obj = json.substr(objStart, i - objStart + 1);
+                    objStart = std::string::npos;
+                    std::string sym;
+                    if (!ExtractJsonStringValue(obj, "symbol", sym)) continue;
+                    for (char& c : sym) {
+                        if (c >= 'A' && c <= 'Z') c = static_cast<char>(c - 'A' + 'a');
+                    }
+                    double usd = 0.0;
+                    if (!ExtractJsonNumberValue(obj, "current_price", usd) || usd <= 0.0) continue;
+                    double pct = 0.0;
+                    const bool hasPct = ExtractJsonNumberValue(obj, "price_change_percentage_24h", pct);
+                    for (size_t idx = 0; idx < symbols.size(); ++idx) {
+                        if (result[idx].priceUsd <= 0.0 && sym == wantedLower[idx]) {
+                            result[idx].priceUsd = usd;
+                            result[idx].changePct = static_cast<float>(pct);
+                            result[idx].hasChange = hasPct;
+                            result[idx].history = ExtractSparklineLast24(obj);
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+        return result;
+    }
+
+    inline bool ParseMexcTicker(const std::string& json, double& usd, float& pct, bool& hasPct) {
+        double p = 0.0;
+        if (!ExtractJsonNumberValue(json, "lastPrice", p) || p <= 0.0) return false;
+        usd = p;
+        double ch = 0.0;
+        if (ExtractJsonNumberValue(json, "priceChangePercent", ch)) {
+            pct = static_cast<float>(ch * 100.0);
+            hasPct = true;
+        }
+        return true;
+    }
+
+    inline std::vector<float> ParseMexcKlines(const std::string& json) {
+        std::vector<float> pts;
+        size_t cur = json.find("[[");
+        if (cur == std::string::npos) return pts;
+        ++cur;
+        while (cur < json.size() && pts.size() < 24) {
+            const size_t rs = json.find('[', cur);
+            if (rs == std::string::npos) break;
+            const size_t re = json.find(']', rs);
+            if (re == std::string::npos) break;
+            const auto cells = MarketParser::ParseJsonStringArrayCells(json.substr(rs + 1, re - rs - 1));
+            if (cells.size() >= 5) {
+                const double closeV = strtod(cells[4].c_str(), nullptr);
+                if (closeV > 0.0) pts.push_back(static_cast<float>(closeV));
+            }
+            cur = re + 1;
+        }
+        return pts;
+    }
+
+    inline bool ParseGateTicker(const std::string& json, double& usd, float& pct, bool& hasPct) {
+        double p = 0.0;
+        if (!ExtractJsonNumberValue(json, "last", p) || p <= 0.0) return false;
+        usd = p;
+        double ch = 0.0;
+        hasPct = ExtractJsonNumberValue(json, "change_percentage", ch);
+        pct = static_cast<float>(ch);
+        return true;
+    }
+
+    inline std::wstring FormatUsdPrice(double usd) {
+        if (usd <= 0.0) return L"--";
+        if (usd >= 1000.0) {
+            return L"$" + MarketParser::FormatWithCommas(static_cast<long long>(std::llround(usd)));
+        }
+        wchar_t buf[48] = {};
+        if (usd >= 1.0) {
+            const long long whole = static_cast<long long>(usd);
+            const int cents = static_cast<int>(std::llround((usd - whole) * 100.0)) % 100;
+            return L"$" + MarketParser::FormatWithCommas(whole) + L"." +
+                   (cents < 10 ? L"0" : L"") + std::to_wstring(cents);
+        }
+        if (usd >= 0.01) {
+            swprintf_s(buf, L"$%.3f", usd);
+            return buf;
+        }
+        swprintf_s(buf, L"$%.5f", usd);
+        std::wstring s(buf);
+        while (s.size() > 4 && s.back() == L'0') s.pop_back();
+        if (s.back() == L'.') s.push_back(L'0');
+        return s;
+    }
+}  // namespace CryptoParser
+
+DWORD WINAPI CryptoThreadProc(void*) {
+    WaitForSingleObject(g_stopEvent, 4200);
+
+    while (WaitForSingleObject(g_stopEvent, 0) == WAIT_TIMEOUT) {
+        bool enabled = true;
+        std::wstring coinsCsv = L"BTC,GRAM,TRX,ETH,SOL,BNB";
+        std::wstring tgChannel = L"DO_L4";
+        int refreshMin = 5;
+        {
+            std::lock_guard lock(g_settingsMutex);
+            enabled = g_settings.cryptoModule;
+            coinsCsv = g_settings.cryptoCoins;
+            tgChannel = g_settings.marketTelegramChannel;
+            refreshMin = std::max(1, g_settings.cryptoRefreshMinutes);
+        }
+        if (!enabled) {
+            HANDLE evs[] = {g_stopEvent, g_settingsChangedEvent};
+            if (WaitForMultipleObjects(2, evs, FALSE, 2500) == WAIT_OBJECT_0) break;
+            continue;
+        }
+
+        {
+            std::lock_guard lock(g_stateMutex);
+            g_state.crypto.fetching = true;
+        }
+
+        long long dollarToman = g_liveDollarToman.load(std::memory_order_relaxed);
+        if (dollarToman <= 0) {
+            std::wstring cleanChan;
+            for (wchar_t ch : tgChannel) {
+                if ((ch >= L'A' && ch <= L'Z') || (ch >= L'a' && ch <= L'z') ||
+                    (ch >= L'0' && ch <= L'9') || ch == L'_') {
+                    cleanChan.push_back(ch);
+                }
+            }
+            if (!cleanChan.empty()) {
+                const std::wstring tgPath = L"/s/" + cleanChan;
+                const auto doL4 = MarketParser::ParseDoL4PricesToman(HttpGet(L"t.me", tgPath.c_str(), true));
+                if (!doL4.empty()) dollarToman = doL4.back();
+            }
+            if (dollarToman <= 0) {
+                const std::string ajaxJson = HttpGet(L"call.tgju.org", L"/ajax.json", true);
+                long long rial = 0;
+                std::string dt;
+                if (MarketParser::ParseTgjuAjaxItem(ajaxJson, "price_dollar_rl", rial, dt) && rial > 0) {
+                    dollarToman = rial / 10;
+                } else if (MarketParser::ParseTgjuAjaxItem(ajaxJson, "price_dollar_dt", rial, dt) && rial > 0) {
+                    dollarToman = rial / 10;
+                }
+            }
+            if (dollarToman > 0) {
+                g_liveDollarToman.store(dollarToman, std::memory_order_relaxed);
+            }
+        }
+
+        const auto symbols = CryptoParser::ParseCoinSymbols(coinsCsv);
+        std::wstring path = L"/api/v3/coins/markets?vs_currency=usd&sparkline=true&symbols=";
+        for (size_t i = 0; i < symbols.size(); ++i) {
+            if (i > 0) path.push_back(L',');
+            for (wchar_t ch : symbols[i]) {
+                path.push_back((ch >= L'A' && ch <= L'Z') ? static_cast<wchar_t>(ch - L'A' + L'a') : ch);
+            }
+        }
+
+        auto assets = CryptoParser::ParseCoinGeckoMarkets(HttpGet(L"api.coingecko.com", path.c_str(), true), symbols);
+        for (CryptoAsset& a : assets) {
+            if (a.priceUsd <= 0.0) {
+                const std::wstring mexcTicker = L"/api/v3/ticker/24hr?symbol=" + a.symbol + L"USDT";
+                if (CryptoParser::ParseMexcTicker(HttpGet(L"api.mexc.com", mexcTicker.c_str(), true),
+                                                  a.priceUsd, a.changePct, a.hasChange)) {
+                    const std::wstring mexcKline = L"/api/v3/klines?symbol=" + a.symbol + L"USDT&interval=1h&limit=24";
+                    a.history = CryptoParser::ParseMexcKlines(HttpGet(L"api.mexc.com", mexcKline.c_str(), true));
+                } else {
+                    const std::wstring gateTicker = L"/api/v4/spot/tickers?currency_pair=" + a.symbol + L"_USDT";
+                    CryptoParser::ParseGateTicker(HttpGet(L"api.gateio.ws", gateTicker.c_str(), true),
+                                                  a.priceUsd, a.changePct, a.hasChange);
+                }
+            }
+            if (a.priceUsd > 0.0 && dollarToman > 0) {
+                a.priceToman = static_cast<long long>(std::llround(a.priceUsd * static_cast<double>(dollarToman)));
+            }
+        }
+
+        bool anyValid = false;
+        for (const auto& a : assets) {
+            if (a.priceUsd > 0.0) { anyValid = true; break; }
+        }
+
+        {
+            std::lock_guard lock(g_stateMutex);
+            g_state.crypto.fetching = false;
+            if (anyValid) {
+                g_state.crypto.hasData = true;
+                g_state.crypto.lastUpdated = NowSeconds();
+                g_state.crypto.usedDollarToman = dollarToman;
+                SYSTEMTIME st = {};
+                GetLocalTime(&st);
+                wchar_t tbuf[16] = {};
+                swprintf_s(tbuf, L"%02d:%02d", st.wHour, st.wMinute);
+                g_state.crypto.updatedTimeStr = tbuf;
+                g_state.crypto.assets = std::move(assets);
+            }
+        }
+        g_layoutDirty = true;
+
+        const DWORD waitMs = anyValid ? static_cast<DWORD>(refreshMin) * 60 * 1000 : (60 * 1000);
+        HANDLE events[] = {g_stopEvent, g_settingsChangedEvent, g_cryptoRefreshEvent};
+        const DWORD res = WaitForMultipleObjects(3, events, FALSE, waitMs);
+        if (res == WAIT_OBJECT_0) break;
     }
     return 0;
 }
@@ -12005,26 +13430,287 @@ void SeekMediaToTicks(int64_t targetTicks);
 void PasteIntoFileTray(HWND hwnd);
 void SaveFileTray();
 void LoadFileTray();
+void SaveTodos();
+void LoadTodos();
+
+void BeginTodoInputSession(HWND hwnd, int editIndex, const std::wstring& initialText) {
+    HWND previous = GetForegroundWindow();
+    g_todoUi.prevForeground = (previous && previous != hwnd) ? previous : nullptr;
+    g_todoUi.editing = true;
+    g_todoUi.editIndex = editIndex;
+    g_todoUi.draft = initialText;
+    g_todoUi.caret = initialText.size();
+    g_todoUi.selectAll = !initialText.empty();
+    g_todoUi.caretResetAt = NowSeconds();
+
+    const LONG_PTR ex = GetWindowLongPtrW(hwnd, GWL_EXSTYLE);
+    if (ex & WS_EX_NOACTIVATE) {
+        SetWindowLongPtrW(hwnd, GWL_EXSTYLE, ex & ~static_cast<LONG_PTR>(WS_EX_NOACTIVATE));
+    }
+    if (!IsWindowVisible(hwnd)) {
+        ShowWindow(hwnd, SW_SHOWNOACTIVATE);
+    }
+    SetForegroundWindow(hwnd);
+    SetFocus(hwnd);
+    g_layoutDirty = true;
+}
+
+void EndTodoInputSession(HWND hwnd) {
+    if (!g_todoUi.editing) return;
+    HWND restore = g_todoUi.prevForeground;
+    g_todoUi.editing = false;
+    g_todoUi.editIndex = -1;
+    g_todoUi.draft.clear();
+    g_todoUi.caret = 0;
+    g_todoUi.selectAll = false;
+    g_todoUi.prevForeground = nullptr;
+
+    const LONG_PTR ex = GetWindowLongPtrW(hwnd, GWL_EXSTYLE);
+    if ((ex & WS_EX_NOACTIVATE) == 0) {
+        SetWindowLongPtrW(hwnd, GWL_EXSTYLE, ex | WS_EX_NOACTIVATE);
+    }
+    if (restore && restore != hwnd && IsWindow(restore)) {
+        SetForegroundWindow(restore);
+    }
+    g_layoutDirty = true;
+}
+
+void CommitTodoInput(HWND hwnd) {
+    std::wstring text = g_todoUi.draft;
+    const size_t first = text.find_first_not_of(L" \t\r\n");
+    if (first != std::wstring::npos) {
+        text = text.substr(first, text.find_last_not_of(L" \t\r\n") - first + 1);
+    } else {
+        text.clear();
+    }
+    const int editIdx = g_todoUi.editIndex;
+    EndTodoInputSession(hwnd);
+    if (text.empty()) return;
+
+    {
+        std::lock_guard lock(g_stateMutex);
+        if (editIdx >= 0 && editIdx < static_cast<int>(g_state.todoItems.size())) {
+            g_state.todoItems[static_cast<size_t>(editIdx)].text = text;
+        } else {
+            g_state.todoItems.insert(g_state.todoItems.begin(), TodoItem{text, false});
+            g_todoUi.scrollOffset = 0;
+        }
+    }
+    SaveTodos();
+    g_layoutDirty = true;
+}
+
+void InsertIntoTodoDraft(std::wstring s) {
+    for (wchar_t& ch : s) {
+        if (ch == L'\r' || ch == L'\n' || ch == L'\t') ch = L' ';
+    }
+    if (s.empty()) return;
+    if (g_todoUi.selectAll) {
+        g_todoUi.draft.clear();
+        g_todoUi.caret = 0;
+        g_todoUi.selectAll = false;
+    }
+    g_todoUi.caret = std::min(g_todoUi.caret, g_todoUi.draft.size());
+    const size_t room = TodoTabLayout::kMaxDraftChars > g_todoUi.draft.size()
+                            ? TodoTabLayout::kMaxDraftChars - g_todoUi.draft.size()
+                            : 0;
+    if (room == 0) return;
+    if (s.size() > room) {
+        s.resize(room);
+        if (!s.empty() && IS_HIGH_SURROGATE(s.back())) s.pop_back();
+    }
+    g_todoUi.draft.insert(g_todoUi.caret, s);
+    g_todoUi.caret += s.size();
+    g_todoUi.caretResetAt = NowSeconds();
+    g_layoutDirty = true;
+}
+
+bool HandleTodoKeyDown(HWND hwnd, WPARAM vk) {
+    if (!g_todoUi.editing) return false;
+    const bool ctrl = (GetKeyState(VK_CONTROL) & 0x8000) != 0;
+    switch (vk) {
+        case VK_ESCAPE:
+            EndTodoInputSession(hwnd);
+            return true;
+        case VK_RETURN:
+            CommitTodoInput(hwnd);
+            return true;
+        case VK_LEFT:
+            g_todoUi.caret = g_todoUi.selectAll ? 0 : LookupStepBack(g_todoUi.draft, g_todoUi.caret);
+            g_todoUi.selectAll = false;
+            break;
+        case VK_RIGHT:
+            g_todoUi.caret = g_todoUi.selectAll ? g_todoUi.draft.size() : LookupStepForward(g_todoUi.draft, g_todoUi.caret);
+            g_todoUi.selectAll = false;
+            break;
+        case VK_HOME:
+            g_todoUi.caret = 0;
+            g_todoUi.selectAll = false;
+            break;
+        case VK_END:
+            g_todoUi.caret = g_todoUi.draft.size();
+            g_todoUi.selectAll = false;
+            break;
+        case VK_BACK:
+            if (g_todoUi.selectAll) {
+                g_todoUi.draft.clear();
+                g_todoUi.caret = 0;
+                g_todoUi.selectAll = false;
+            } else if (g_todoUi.caret > 0) {
+                const size_t from = LookupStepBack(g_todoUi.draft, g_todoUi.caret);
+                g_todoUi.draft.erase(from, g_todoUi.caret - from);
+                g_todoUi.caret = from;
+            }
+            break;
+        case VK_DELETE:
+            if (g_todoUi.selectAll) {
+                g_todoUi.draft.clear();
+                g_todoUi.caret = 0;
+                g_todoUi.selectAll = false;
+            } else if (g_todoUi.caret < g_todoUi.draft.size()) {
+                const size_t to = LookupStepForward(g_todoUi.draft, g_todoUi.caret);
+                g_todoUi.draft.erase(g_todoUi.caret, to - g_todoUi.caret);
+            }
+            break;
+        case 'A':
+            if (!ctrl) return false;
+            g_todoUi.selectAll = !g_todoUi.draft.empty();
+            break;
+        case 'V':
+            if (!ctrl) return false;
+            InsertIntoTodoDraft(ReadClipboardText(hwnd));
+            return true;
+        default:
+            return false;
+    }
+    g_todoUi.caretResetAt = NowSeconds();
+    g_layoutDirty = true;
+    return true;
+}
+
+bool HandleTodoChar(wchar_t ch) {
+    if (!g_todoUi.editing) return false;
+    if (ch < 0x20 || ch == 0x7F) return true;
+    InsertIntoTodoDraft(std::wstring(1, ch));
+    return true;
+}
+
+inline bool HitContentRect(const MediaContentPoint& cp, D2D1_RECT_F r) {
+    return cp.valid && cp.x >= r.left && cp.x <= r.right && cp.y >= r.top && cp.y <= r.bottom;
+}
+
+int ResolveTimerTabAction(const MediaContentPoint& cp, bool timerActive, bool showPresets) {
+    if (!cp.valid) return -1;
+    const float cardBottom = cp.height - TimerTabLayout::kBottomInset;
+    const float leftX = TimerTabLayout::LeftCardX(cp.width, showPresets);
+    const float cardW = TimerTabLayout::CardWidth(showPresets);
+    if (HitContentRect(cp, TimerTabLayout::ActionBtnRect(leftX, cardBottom, 0, timerActive, cardW))) {
+        return 0;
+    }
+    if (timerActive && HitContentRect(cp, TimerTabLayout::ActionBtnRect(leftX, cardBottom, 1, true, cardW))) {
+        return 1;
+    }
+    if (showPresets) {
+        for (int i = 0; i < 6; ++i) {
+            if (HitContentRect(cp, TimerTabLayout::PresetBtnRect(cp.width, i))) {
+                return 10 + i;
+            }
+        }
+    }
+    return -1;
+}
+
+bool ResolveMarketTabRefresh(const MediaContentPoint& cp) {
+    return HitContentRect(cp, MarketTabLayout::RefreshBtnRect(cp.width));
+}
+
+int ResolveTimerDialSeconds(const Settings& s) {
+    const int custom = g_timerDialSeconds.load(std::memory_order_relaxed);
+    return custom >= 10 ? custom : ClampInt(s.timerFocusMinutes * 60, 10, 180 * 60);
+}
+
+bool HitTimerDial(const MediaContentPoint& cp, bool showPresets) {
+    if (!cp.valid) return false;
+    const D2D1_POINT_2F c = TimerTabLayout::DialCenter(cp.width, showPresets);
+    const float dx = cp.x - c.x;
+    const float dy = cp.y - c.y;
+    const float maxR = TimerTabLayout::kDialRadius + 10.0f;
+    return (dx * dx + dy * dy) <= (maxR * maxR);
+}
+
+float ComputeTimerDialAngle(const MediaContentPoint& cp, bool showPresets) {
+    const D2D1_POINT_2F c = TimerTabLayout::DialCenter(cp.width, showPresets);
+    constexpr float kTwoPi = 2.0f * 3.14159265f;
+    float a = std::atan2(cp.y - c.y, cp.x - c.x) + 3.14159265f * 0.5f;
+    while (a < 0.0f) a += kTwoPi;
+    while (a >= kTwoPi) a -= kTwoPi;
+    return a;
+}
+
+int ResolveTodoTabAction(const MediaContentPoint& cp, int totalCount, int doneCount, bool rtl) {
+    if (!cp.valid) return -1;
+    if (HitContentRect(cp, TodoTabLayout::AddBtnRect(cp.width, rtl))) return -2;
+    if (doneCount > 0 && HitContentRect(cp, TodoTabLayout::ClearDoneBtnRect(cp.width, rtl))) return -3;
+    if (totalCount > TodoTabLayout::kMaxVisibleRows) {
+        if (HitContentRect(cp, TodoTabLayout::PageUpBtnRect(cp.width, rtl))) return -4;
+        if (HitContentRect(cp, TodoTabLayout::PageDownBtnRect(cp.width, rtl))) return -5;
+    }
+
+    float listY = TodoTabLayout::kListTop;
+    int visibleCap = TodoTabLayout::kMaxVisibleRows;
+    if (g_todoUi.editing) {
+        if (HitContentRect(cp, TodoTabLayout::InputSaveBtnRect(cp.width, rtl))) return -6;
+        if (HitContentRect(cp, TodoTabLayout::InputCancelBtnRect(cp.width, rtl))) return -7;
+        listY += TodoTabLayout::kInputH + TodoTabLayout::kRowGap;
+        visibleCap = 3;
+    }
+
+    const int maxOffset = std::max(0, totalCount - visibleCap);
+    const int offset = ClampInt(g_todoUi.scrollOffset, 0, maxOffset);
+    for (int vis = 0; vis < visibleCap && (offset + vis) < totalCount; ++vis) {
+        const float ry = listY + vis * (TodoTabLayout::kRowH + TodoTabLayout::kRowGap);
+        const D2D1_RECT_F row = D2D1::RectF(TodoTabLayout::kPadX, ry,
+                                            cp.width - TodoTabLayout::kPadX, ry + TodoTabLayout::kRowH);
+        if (!HitContentRect(cp, row)) continue;
+        const D2D1_RECT_F delR = rtl
+            ? D2D1::RectF(row.left + 4.0f, row.top, row.left + 26.0f, row.bottom)
+            : D2D1::RectF(row.right - 26.0f, row.top, row.right - 4.0f, row.bottom);
+        const D2D1_RECT_F editR = rtl
+            ? D2D1::RectF(row.left + 26.0f, row.top, row.left + 48.0f, row.bottom)
+            : D2D1::RectF(row.right - 48.0f, row.top, row.right - 26.0f, row.bottom);
+        if (HitContentRect(cp, delR)) return vis * 10 + 2;
+        if (HitContentRect(cp, editR)) return vis * 10 + 1;
+        return vis * 10 + 0;
+    }
+    return -1;
+}
 
 void HandleStatusClickAtPoint(HWND hwnd, LPARAM lParam) {
     return;
 }
 
-void StartFocusTimer(int minutes, bool isBreak) {
+void StartFocusTimerSeconds(int totalSeconds, bool isBreak) {
+    const int clamped = ClampInt(totalSeconds, 10, 180 * 60);
+    PlaySoundW(nullptr, nullptr, 0);
     {
         std::lock_guard lock(g_stateMutex);
         g_state.timer.active = true;
         g_state.timer.running = true;
         g_state.timer.isBreak = isBreak;
-        g_state.timer.totalSeconds = minutes * 60;
-        g_state.timer.endsAt = NowSeconds() + minutes * 60;
+        g_state.timer.totalSeconds = clamped;
+        g_state.timer.endsAt = NowSeconds() + clamped;
         g_state.timer.remainingAtPause = 0.0;
         g_state.timer.justFinished = false;
     }
     TriggerNudge();
 }
 
+void StartFocusTimer(int minutes, bool isBreak) {
+    StartFocusTimerSeconds(minutes * 60, isBreak);
+}
+
 void ToggleTimerPause() {
+    PlaySoundW(nullptr, nullptr, 0);
     {
         std::lock_guard lock(g_stateMutex);
         if (!g_state.timer.active) {
@@ -12043,6 +13729,7 @@ void ToggleTimerPause() {
 }
 
 void StopFocusTimer() {
+    PlaySoundW(nullptr, nullptr, 0);
     {
         std::lock_guard lock(g_stateMutex);
         g_state.timer.active = false;
@@ -13225,6 +14912,11 @@ class Renderer {
         mediaPlayIconFormat_.Reset();
         mediaNavIconFormat_.Reset();
         idleTextFormat_.Reset();
+        idleDateFormat_.Reset();
+        vazirTextFormat_.Reset();
+        vazirSmallFormat_.Reset();
+        vazirBoldFormat_.Reset();
+        lastVazirFamily_.clear();
         calDayLargeFormat_.Reset();
         calGridFormat_.Reset();
         dwriteFactory_.Reset();
@@ -13274,27 +14966,40 @@ class Renderer {
 
         SYSTEMTIME local = {};
         GetLocalTime(&local);
-        const std::wstring clock = FormatIslandTime(local, settings.clockFollowSystem,
-                                                    settings.use24HourClock, settings.showSeconds);
-        metrics.clockWidth =
-            MeasureTextWidthCached(WidestDigitForm(clock), fmt, idleClockWidthCache_);
-
-        metrics.hasWeather = settings.weather;
-        if (metrics.hasWeather) {
-            // Mirrors the label DrawIdleDashboard builds, including the no-data
-            // placeholder, so the reserved slot matches what gets drawn.
-            const bool hasData = state.weather.hasData && (now - state.weather.lastUpdated < 3600.0);
-            wchar_t label[32] = {};
-            if (hasData) {
-                std::wstring icon = L"\U0001F321\uFE0F";
-                std::wstring desc = state.weather.weatherDesc;
-                GetWeatherIconAndText(state.weather.weatherCode, icon, desc);
-                swprintf_s(label, L"%s %.0f\x00B0", icon.c_str(), state.weather.temperature);
-            } else {
-                wcscpy_s(label, ARRAYSIZE(label), L"\U0001F321\uFE0F --\x00B0");
+        if (settings.clockCollapsed) {
+            const std::wstring clock = FormatIslandTime(local, settings.clockFollowSystem,
+                                                        settings.use24HourClock, settings.showSeconds);
+            metrics.clockWidth =
+                MeasureTextWidthCached(WidestDigitForm(clock), fmt, idleClockWidthCache_);
+            if (settings.collapsedPillDate) {
+                IDWriteTextFormat* dateFmt =
+                    idleDateFormat_ ? idleDateFormat_.Get() : smallTextFormat_.Get();
+                const wchar_t* pat = settings.collapsedPillDateFormat.empty()
+                                         ? L"d MMMM"
+                                         : settings.collapsedPillDateFormat.c_str();
+                const std::wstring collapsedDate = FormatIslandDate(local, L"", pat);
+                const float dateWidth = MeasureTextWidthCached(
+                    WidestDigitForm(collapsedDate), dateFmt, idleDateWidthCache_);
+                metrics.clockWidth = std::max(metrics.clockWidth, dateWidth);
             }
-            metrics.weatherWidth =
-                MeasureTextWidthCached(WidestDigitForm(label), fmt, idleWeatherWidthCache_);
+        } else {
+            metrics.clockWidth = 0.0f;
+        }
+
+        metrics.hasWeather = settings.weather && settings.weatherCollapsed;
+        if (metrics.hasWeather) {
+            // Mirrors the label DrawIdleDashboard builds (vector icon + temp),
+            // including the no-data placeholder, so the reserved slot matches.
+            const bool hasData = state.weather.hasData && (now - state.weather.lastUpdated < 3600.0);
+            wchar_t tempBuf[16] = {};
+            if (hasData) {
+                swprintf_s(tempBuf, L"%.0f\x00B0", state.weather.temperature);
+            } else {
+                wcscpy_s(tempBuf, ARRAYSIZE(tempBuf), L"--\x00B0");
+            }
+            constexpr float kWeatherIconReserve = 17.0f;  // 13px vector icon + 4px gap
+            metrics.weatherWidth = kWeatherIconReserve +
+                MeasureTextWidthCached(WidestDigitForm(tempBuf), fmt, idleWeatherWidthCache_);
         }
 
         metrics.hasPrivacy =
@@ -13303,8 +15008,10 @@ class Renderer {
 
         float total = IdleStripLayout::kPadX * 2.0f + metrics.clockWidth;
         if (metrics.hasWeather) {
-            total += IdleStripLayout::kSlotGap * 2.0f + IdleStripLayout::kDividerWidth +
-                     metrics.weatherWidth;
+            if (settings.clockCollapsed) {
+                total += IdleStripLayout::kSlotGap * 2.0f + IdleStripLayout::kDividerWidth;
+            }
+            total += metrics.weatherWidth;
         }
         if (metrics.hasPrivacy) {
             total += IdleStripLayout::kPrivacyReserve;
@@ -13355,6 +15062,7 @@ class Renderer {
         bool valid = false;
     };
     TextWidthCache idleClockWidthCache_;
+    TextWidthCache idleDateWidthCache_;
     TextWidthCache idleWeatherWidthCache_;
 
     float MeasureTextWidthCached(const std::wstring& text, IDWriteTextFormat* fmt,
@@ -13458,6 +15166,7 @@ class Renderer {
         // Every format below is about to be recreated at a new size, so any
         // width measured against the old ones is stale.
         idleClockWidthCache_.valid = false;
+        idleDateWidthCache_.valid = false;
         idleWeatherWidthCache_.valid = false;
 
         textFormat_ = nullptr;
@@ -13469,6 +15178,7 @@ class Renderer {
         mediaPlayIconFormat_ = nullptr;
         mediaNavIconFormat_ = nullptr;
         idleTextFormat_ = nullptr;
+        idleDateFormat_ = nullptr;
         calDayLargeFormat_ = nullptr;
         calGridFormat_ = nullptr;
         timeDashboardFormat_ = nullptr;
@@ -13515,6 +15225,9 @@ class Renderer {
         createFormat(mainFamily, defaultDisplay,
                      DWRITE_FONT_WEIGHT_SEMI_BOLD, DWRITE_FONT_STYLE_NORMAL,
                      DWRITE_FONT_STRETCH_NORMAL, 13.0f * ts, idleTextFormat_);
+        createFormat(smallFamily, defaultSmall,
+                     DWRITE_FONT_WEIGHT_SEMI_BOLD, DWRITE_FONT_STYLE_NORMAL,
+                     DWRITE_FONT_STRETCH_NORMAL, 9.5f * ts, idleDateFormat_);
         createFormat(mainFamily, defaultDisplay,
                      DWRITE_FONT_WEIGHT_BOLD, DWRITE_FONT_STYLE_NORMAL,
                      DWRITE_FONT_STRETCH_NORMAL, 63.0f * ts, calDayLargeFormat_);
@@ -13602,6 +15315,11 @@ class Renderer {
             idleTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
             idleTextFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
         }
+        if (idleDateFormat_) {
+            idleDateFormat_->SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP);
+            idleDateFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
+            idleDateFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+        }
         if (calDayLargeFormat_) {
             calDayLargeFormat_->SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP);
             calDayLargeFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
@@ -13662,6 +15380,45 @@ class Renderer {
 
         lastFontScale_ = scale;
         lastFontFamily_ = fontFamily;
+    }
+
+    std::wstring lastVazirFamily_;
+    float lastVazirScale_ = 0.0f;
+    bool lastVazirRtl_ = true;
+    void EnsureVazirFormats(const std::wstring& family, float textScale, bool rtl = true) {
+        const std::wstring targetFamily = family.empty() ? L"Vazir" : family;
+        const float ts = Clamp(textScale, 0.7f, 1.6f);
+        if (vazirTextFormat_ && targetFamily == lastVazirFamily_ &&
+            std::abs(ts - lastVazirScale_) < 0.001f && rtl == lastVazirRtl_) {
+            return;
+        }
+        vazirTextFormat_.Reset();
+        vazirSmallFormat_.Reset();
+        vazirBoldFormat_.Reset();
+        auto makeFmt = [&](DWRITE_FONT_WEIGHT weight, float sz, ComPtr<IDWriteTextFormat>& out) {
+            if (!dwriteFactory_) return;
+            HRESULT hr = dwriteFactory_->CreateTextFormat(
+                targetFamily.c_str(), nullptr, weight, DWRITE_FONT_STYLE_NORMAL,
+                DWRITE_FONT_STRETCH_NORMAL, sz, rtl ? L"fa-IR" : L"", &out);
+            if (FAILED(hr) || !out) {
+                dwriteFactory_->CreateTextFormat(
+                    L"Tahoma", nullptr, weight, DWRITE_FONT_STYLE_NORMAL,
+                    DWRITE_FONT_STRETCH_NORMAL, sz, rtl ? L"fa-IR" : L"", &out);
+            }
+            if (out) {
+                out->SetReadingDirection(rtl ? DWRITE_READING_DIRECTION_RIGHT_TO_LEFT
+                                             : DWRITE_READING_DIRECTION_LEFT_TO_RIGHT);
+                out->SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP);
+                out->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+                out->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+            }
+        };
+        makeFmt(DWRITE_FONT_WEIGHT_NORMAL, 11.5f * ts, vazirTextFormat_);
+        makeFmt(DWRITE_FONT_WEIGHT_NORMAL, 9.2f * ts, vazirSmallFormat_);
+        makeFmt(DWRITE_FONT_WEIGHT_BOLD, 12.0f * ts, vazirBoldFormat_);
+        lastVazirFamily_ = targetFamily;
+        lastVazirScale_ = ts;
+        lastVazirRtl_ = rtl;
     }
 
     void EnsureBrushes(const Settings& settings, const SharedState& state, double now) {
@@ -14453,6 +16210,12 @@ class Renderer {
         (void)state;
         (void)now;
 
+        const bool useJalali = settings.jalaliCalendar;
+        const JalaliDate jalali = GregorianToJalali(local.wYear, local.wMonth, local.wDay);
+        const int todayDow = GetGregorianDayOfWeek(local.wYear, local.wMonth, local.wDay);
+        const int dispYear = useJalali ? jalali.year : local.wYear;
+        const int dispDay = useJalali ? jalali.day : local.wDay;
+
         // ── Hero column ──────────────────────────────────────────────────────
         // Today's date as an editorial block: month over a large day figure over
         // the weekday. Uses the shared DrawCard so it matches every other panel
@@ -14475,51 +16238,52 @@ class Renderer {
 
         if (calendarCachedDate_.wYear != local.wYear || calendarCachedDate_.wMonth != local.wMonth ||
             calendarCachedDate_.wDay != local.wDay ||
-            calendarCachedFirstDaySetting_ != settings.firstDayOfWeek) {
-            wchar_t monthNameBuf[32] = {};
-            GetDateFormatEx(LOCALE_NAME_USER_DEFAULT, 0, &local, L"MMMM", monthNameBuf, ARRAYSIZE(monthNameBuf), nullptr);
-            // No longer uppercased. towupper is per-character and locale-blind:
-            // it turns Turkish "i" into "I" rather than "İ", and does nothing at
-            // all for CJK month names, so the effect was inconsistent by locale.
-            calendarCachedMonthName_ = monthNameBuf;
+            calendarCachedFirstDaySetting_ != settings.firstDayOfWeek ||
+            calendarCachedJalali_ != useJalali) {
+            if (useJalali) {
+                calendarCachedMonthName_ = GetJalaliMonthName(jalali.month);
+                calendarCachedWeekdayName_ = GetEnglishWeekdayName(todayDow);
+                calendarCachedFirstDay_ = (settings.firstDayOfWeek < 0) ? 6 : settings.firstDayOfWeek;
+                static const wchar_t* const kEnglishInitials[] = {L"S", L"M", L"T", L"W", L"T", L"F", L"S"};
+                for (int weekday = 0; weekday < 7; ++weekday) {
+                    calendarCachedInitials_[weekday] = kEnglishInitials[weekday];
+                }
+            } else {
+                wchar_t monthNameBuf[32] = {};
+                GetDateFormatEx(LOCALE_NAME_USER_DEFAULT, 0, &local, L"MMMM", monthNameBuf, ARRAYSIZE(monthNameBuf), nullptr);
+                calendarCachedMonthName_ = monthNameBuf;
 
-            wchar_t weekdayNameBuf[32] = {};
-            GetDateFormatEx(LOCALE_NAME_USER_DEFAULT, 0, &local, L"dddd", weekdayNameBuf, ARRAYSIZE(weekdayNameBuf), nullptr);
-            calendarCachedWeekdayName_ = weekdayNameBuf;
+                wchar_t weekdayNameBuf[32] = {};
+                GetDateFormatEx(LOCALE_NAME_USER_DEFAULT, 0, &local, L"dddd", weekdayNameBuf, ARRAYSIZE(weekdayNameBuf), nullptr);
+                calendarCachedWeekdayName_ = weekdayNameBuf;
 
-            calendarCachedFirstDay_ = settings.firstDayOfWeek;
-            if (calendarCachedFirstDay_ < 0) {
-                DWORD localeFirstDay = 0;  // locale counts 0 = Monday
-                calendarCachedFirstDay_ =
-                    GetLocaleInfoEx(LOCALE_NAME_USER_DEFAULT, LOCALE_IFIRSTDAYOFWEEK | LOCALE_RETURN_NUMBER,
-                                    reinterpret_cast<LPWSTR>(&localeFirstDay),
-                                    sizeof(localeFirstDay) / sizeof(wchar_t)) > 0
-                        ? static_cast<int>((localeFirstDay + 1) % 7)
-                        : 0;
-            }
+                calendarCachedFirstDay_ = settings.firstDayOfWeek;
+                if (calendarCachedFirstDay_ < 0) {
+                    DWORD localeFirstDay = 0;  // locale counts 0 = Monday
+                    calendarCachedFirstDay_ =
+                        GetLocaleInfoEx(LOCALE_NAME_USER_DEFAULT, LOCALE_IFIRSTDAYOFWEEK | LOCALE_RETURN_NUMBER,
+                                        reinterpret_cast<LPWSTR>(&localeFirstDay),
+                                        sizeof(localeFirstDay) / sizeof(wchar_t)) > 0
+                            ? static_cast<int>((localeFirstDay + 1) % 7)
+                            : 0;
+                }
 
-            // Same locale as the month and weekday names above, so the grid
-            // headers can't end up in a different language from the hero.
-            static const wchar_t* const kFallbackInitials[] = {L"S", L"M", L"T", L"W", L"T", L"F", L"S"};
-            for (int weekday = 0; weekday < 7; ++weekday) {
-                wchar_t initialBuf[16] = {};
-                // CAL_SSHORTESTDAYNAME1 is Monday; weekday 0 here is Sunday.
-                const CALTYPE calType = CAL_SSHORTESTDAYNAME1 + static_cast<CALTYPE>((weekday + 6) % 7);
-                calendarCachedInitials_[weekday] =
-                    GetCalendarInfoEx(LOCALE_NAME_USER_DEFAULT, CAL_GREGORIAN, nullptr, calType,
-                                      initialBuf, ARRAYSIZE(initialBuf), nullptr) > 0
-                        ? initialBuf
-                        : kFallbackInitials[weekday];
+                static const wchar_t* const kFallbackInitials[] = {L"S", L"M", L"T", L"W", L"T", L"F", L"S"};
+                for (int weekday = 0; weekday < 7; ++weekday) {
+                    wchar_t initialBuf[16] = {};
+                    const CALTYPE calType = CAL_SSHORTESTDAYNAME1 + static_cast<CALTYPE>((weekday + 6) % 7);
+                    calendarCachedInitials_[weekday] =
+                        GetCalendarInfoEx(LOCALE_NAME_USER_DEFAULT, CAL_GREGORIAN, nullptr, calType,
+                                          initialBuf, ARRAYSIZE(initialBuf), nullptr) > 0
+                            ? initialBuf
+                            : kFallbackInitials[weekday];
+                }
             }
             calendarCachedFirstDaySetting_ = settings.firstDayOfWeek;
-
+            calendarCachedJalali_ = useJalali;
             calendarCachedDate_ = local;
         }
 
-        // Month and year stay on separate lines. Putting them on one ("September
-        // 2026") needs about 95px at 12px bold and the hero column only offers
-        // 85, so any long month name clipped -- and month names are exactly the
-        // strings that get long once localized.
         if (boldTextFormat_) {
             target_->DrawTextW(calendarCachedMonthName_.c_str(),
                                static_cast<UINT32>(calendarCachedMonthName_.size()),
@@ -14530,7 +16294,7 @@ class Renderer {
         }
 
         wchar_t yearStr[16] = {};
-        swprintf_s(yearStr, L"%d", local.wYear);
+        swprintf_s(yearStr, L"%d", dispYear);
         mutedBrush_->SetOpacity(0.62f);
         if (smallTextFormat_) {
             smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
@@ -14544,7 +16308,7 @@ class Renderer {
         }
 
         wchar_t dayStr[16] = {};
-        swprintf_s(dayStr, L"%d", local.wDay);
+        swprintf_s(dayStr, L"%d", dispDay);
         textBrush_->SetOpacity(0.97f);
         target_->DrawTextW(dayStr, static_cast<UINT32>(wcslen(dayStr)),
                            calDayLargeFormat_ ? calDayLargeFormat_.Get() : hugeTextFormat_.Get(),
@@ -14569,23 +16333,21 @@ class Renderer {
         const float headerH = 18.0f * scale;
         const int firstDay = calendarCachedFirstDay_;
 
-        const int startDayIdx = (GetDayOfWeek(local.wYear, local.wMonth, 1) - firstDay + 7) % 7;
-        const int monthDays = GetDaysInMonth(local.wYear, local.wMonth);
+        const int firstOfMonthDow = useJalali
+            ? (((todayDow - (jalali.day - 1)) % 7 + 7) % 7)
+            : GetGregorianDayOfWeek(local.wYear, local.wMonth, 1);
+        const int startDayIdx = (firstOfMonthDow - firstDay + 7) % 7;
+        const int monthDays = useJalali
+            ? GetJalaliDaysInMonth(jalali.year, jalali.month)
+            : GetGregorianDaysInMonth(local.wYear, local.wMonth);
         const int rowCount = (startDayIdx + monthDays + 6) / 7;  // 5 or 6
 
-        // Row height is derived from the space actually available rather than
-        // fixed at 26px. At 26 a six-row month ran to y=197 inside a 184px
-        // island, so the last row was silently clipped by the island mask --
-        // visible every month that starts late in the week.
         const float datesTop = gridTop + headerH + 7.0f * scale;
         const float gridBottom = rect.bottom - 14.0f * scale;
         const float rowH = (gridBottom - datesTop) / static_cast<float>(rowCount > 0 ? rowCount : 1);
 
         IDWriteTextFormat* gridFmt = calGridFormat_ ? calGridFormat_.Get() : boldTextFormat_.Get();
 
-        // Weekday initials are uniformly quiet. They used to paint S and S in the
-        // accent, which put three competing accent marks in the grid (both
-        // weekend headers plus today) and made the headers look selected.
         mutedBrush_->SetOpacity(0.55f);
         for (int i = 0; i < 7; ++i) {
             const D2D1_RECT_F cell = D2D1::RectF(gridStart + i * colW, gridTop,
@@ -14605,9 +16367,6 @@ class Renderer {
                               hrBrush.Get(), 1.0f * scale);
         }
 
-        // Today's marker is sized from the cell it has to live in, so it stays a
-        // circle around the figure instead of a fixed 12px disc that swallowed
-        // the digits once the rows got shorter.
         const float markerR = std::min(colW, rowH) * 0.5f - 1.5f * scale;
 
         int row = 0;
@@ -14617,21 +16376,18 @@ class Renderer {
                                                  gridStart + (col + 1) * colW, datesTop + (row + 1) * rowH);
             const std::wstring dayText = std::to_wstring(d);
             const int weekday = (firstDay + col) % 7;
+            const bool isWeekend = settings.jalaliWeekendFridayOnly ? (weekday == 5)
+                                                                    : (weekday == 0 || weekday == 6);
 
-            if (d == local.wDay) {
+            if (d == dispDay) {
                 target_->FillEllipse(
                     D2D1::Ellipse(D2D1::Point2F(cell.left + colW * 0.5f, cell.top + rowH * 0.5f),
                                   markerR, markerR),
                     accent.Get());
-                // Today's figure is drawn against the accent fill, so it needs the
-                // primary text colour at full strength rather than the 0.85 the
-                // other days use.
                 textBrush_->SetOpacity(1.0f);
                 target_->DrawTextW(dayText.c_str(), static_cast<UINT32>(dayText.size()), gridFmt,
                                    cell, textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
-            } else if (weekday == 0 || weekday == 6) {
-                // Weekends recede instead of taking the accent, leaving today as
-                // the only accented thing in the grid.
+            } else if (isWeekend) {
                 mutedBrush_->SetOpacity(0.62f);
                 target_->DrawTextW(dayText.c_str(), static_cast<UINT32>(dayText.size()), gridFmt,
                                    cell, mutedBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
@@ -15543,6 +17299,887 @@ class Renderer {
         mutedBrush_->SetOpacity(0.75f);
     }
 
+    enum class UiIconKind {
+        Clock,
+        Chart,
+        Crypto,
+        Refresh,
+        Check,
+        Close,
+        Pencil,
+        ArrowUp,
+        ArrowDown
+    };
+
+    void DrawTabVectorIcon(D2D1_POINT_2F c, float s, UiIconKind kind, ID2D1Brush* brush) {
+        if (!target_ || !d2dFactory_ || !brush) return;
+        const float stroke = std::max(1.2f, 0.11f * s);
+        ComPtr<ID2D1StrokeStyle> round;
+        d2dFactory_->CreateStrokeStyle(
+            D2D1::StrokeStyleProperties(D2D1_CAP_STYLE_ROUND, D2D1_CAP_STYLE_ROUND,
+                                        D2D1_CAP_STYLE_ROUND, D2D1_LINE_JOIN_ROUND),
+            nullptr, 0, &round);
+
+        switch (kind) {
+            case UiIconKind::Clock: {
+                target_->DrawEllipse(D2D1::Ellipse(c, 0.38f * s, 0.38f * s), brush, stroke);
+                target_->DrawLine(D2D1::Point2F(c.x - 0.11f * s, c.y - 0.46f * s),
+                                  D2D1::Point2F(c.x + 0.11f * s, c.y - 0.46f * s), brush, stroke, round.Get());
+                target_->DrawLine(c, D2D1::Point2F(c.x, c.y - 0.21f * s), brush, stroke, round.Get());
+                target_->DrawLine(c, D2D1::Point2F(c.x + 0.16f * s, c.y + 0.06f * s), brush, stroke, round.Get());
+                break;
+            }
+            case UiIconKind::Chart: {
+                target_->DrawLine(D2D1::Point2F(c.x - 0.38f * s, c.y + 0.34f * s),
+                                  D2D1::Point2F(c.x + 0.38f * s, c.y + 0.34f * s), brush, stroke * 0.75f, round.Get());
+                const D2D1_POINT_2F pts[4] = {
+                    D2D1::Point2F(c.x - 0.36f * s, c.y + 0.18f * s),
+                    D2D1::Point2F(c.x - 0.12f * s, c.y - 0.04f * s),
+                    D2D1::Point2F(c.x + 0.06f * s, c.y + 0.10f * s),
+                    D2D1::Point2F(c.x + 0.34f * s, c.y - 0.24f * s)
+                };
+                for (int i = 0; i < 3; ++i) {
+                    target_->DrawLine(pts[i], pts[i + 1], brush, stroke, round.Get());
+                }
+                target_->DrawLine(pts[3], D2D1::Point2F(c.x + 0.17f * s, c.y - 0.24f * s), brush, stroke, round.Get());
+                target_->DrawLine(pts[3], D2D1::Point2F(c.x + 0.34f * s, c.y - 0.07f * s), brush, stroke, round.Get());
+                break;
+            }
+            case UiIconKind::Crypto: {
+                target_->DrawEllipse(D2D1::Ellipse(c, 0.39f * s, 0.39f * s), brush, stroke);
+                ComPtr<ID2D1PathGeometry> dia;
+                if (SUCCEEDED(d2dFactory_->CreatePathGeometry(&dia)) && dia) {
+                    ComPtr<ID2D1GeometrySink> sink;
+                    if (SUCCEEDED(dia->Open(&sink)) && sink) {
+                        sink->BeginFigure(D2D1::Point2F(c.x, c.y - 0.22f * s), D2D1_FIGURE_BEGIN_HOLLOW);
+                        sink->AddLine(D2D1::Point2F(c.x + 0.19f * s, c.y));
+                        sink->AddLine(D2D1::Point2F(c.x, c.y + 0.22f * s));
+                        sink->AddLine(D2D1::Point2F(c.x - 0.19f * s, c.y));
+                        sink->EndFigure(D2D1_FIGURE_END_CLOSED);
+                        sink->Close();
+                        target_->DrawGeometry(dia.Get(), brush, stroke * 0.9f, round.Get());
+                    }
+                }
+                break;
+            }
+            case UiIconKind::Refresh: {
+                const float r = 0.33f * s;
+                const float a0 = 0.96f;
+                const float a1 = 5.497787f;
+                constexpr int kSegs = 14;
+                ComPtr<ID2D1PathGeometry> arc;
+                if (SUCCEEDED(d2dFactory_->CreatePathGeometry(&arc)) && arc) {
+                    ComPtr<ID2D1GeometrySink> sink;
+                    if (SUCCEEDED(arc->Open(&sink)) && sink) {
+                        sink->BeginFigure(D2D1::Point2F(c.x + std::cos(a0) * r, c.y + std::sin(a0) * r),
+                                          D2D1_FIGURE_BEGIN_HOLLOW);
+                        for (int i = 1; i <= kSegs; ++i) {
+                            const float a = a0 + (a1 - a0) * static_cast<float>(i) / static_cast<float>(kSegs);
+                            sink->AddLine(D2D1::Point2F(c.x + std::cos(a) * r, c.y + std::sin(a) * r));
+                        }
+                        sink->EndFigure(D2D1_FIGURE_END_OPEN);
+                        sink->Close();
+                        target_->DrawGeometry(arc.Get(), brush, stroke, round.Get());
+                    }
+                }
+                const D2D1_POINT_2F tip = D2D1::Point2F(c.x + std::cos(a1) * r, c.y + std::sin(a1) * r);
+                target_->DrawLine(tip, D2D1::Point2F(tip.x - 0.22f * s, tip.y + 0.01f * s), brush, stroke, round.Get());
+                target_->DrawLine(tip, D2D1::Point2F(tip.x - 0.01f * s, tip.y - 0.22f * s), brush, stroke, round.Get());
+                break;
+            }
+            case UiIconKind::Check: {
+                const D2D1_POINT_2F mid = D2D1::Point2F(c.x - 0.07f * s, c.y + 0.24f * s);
+                target_->DrawLine(D2D1::Point2F(c.x - 0.30f * s, c.y + 0.02f * s), mid, brush, stroke, round.Get());
+                target_->DrawLine(mid, D2D1::Point2F(c.x + 0.32f * s, c.y - 0.24f * s), brush, stroke, round.Get());
+                break;
+            }
+            case UiIconKind::Close: {
+                const float d = 0.24f * s;
+                target_->DrawLine(D2D1::Point2F(c.x - d, c.y - d), D2D1::Point2F(c.x + d, c.y + d), brush, stroke, round.Get());
+                target_->DrawLine(D2D1::Point2F(c.x + d, c.y - d), D2D1::Point2F(c.x - d, c.y + d), brush, stroke, round.Get());
+                break;
+            }
+            case UiIconKind::Pencil: {
+                ComPtr<ID2D1PathGeometry> body;
+                if (SUCCEEDED(d2dFactory_->CreatePathGeometry(&body)) && body) {
+                    ComPtr<ID2D1GeometrySink> sink;
+                    if (SUCCEEDED(body->Open(&sink)) && sink) {
+                        sink->BeginFigure(D2D1::Point2F(c.x - 0.32f * s, c.y + 0.32f * s), D2D1_FIGURE_BEGIN_HOLLOW);
+                        sink->AddLine(D2D1::Point2F(c.x - 0.11f * s, c.y + 0.28f * s));
+                        sink->AddLine(D2D1::Point2F(c.x + 0.30f * s, c.y - 0.13f * s));
+                        sink->AddLine(D2D1::Point2F(c.x + 0.13f * s, c.y - 0.30f * s));
+                        sink->AddLine(D2D1::Point2F(c.x - 0.28f * s, c.y + 0.11f * s));
+                        sink->EndFigure(D2D1_FIGURE_END_CLOSED);
+                        sink->Close();
+                        target_->DrawGeometry(body.Get(), brush, stroke * 0.9f, round.Get());
+                    }
+                }
+                target_->DrawLine(D2D1::Point2F(c.x + 0.05f * s, c.y - 0.22f * s),
+                                  D2D1::Point2F(c.x + 0.22f * s, c.y - 0.05f * s), brush, stroke * 0.85f, round.Get());
+                break;
+            }
+            case UiIconKind::ArrowUp: {
+                const D2D1_POINT_2F apex = D2D1::Point2F(c.x, c.y - 0.15f * s);
+                target_->DrawLine(D2D1::Point2F(c.x - 0.24f * s, c.y + 0.13f * s), apex, brush, stroke, round.Get());
+                target_->DrawLine(apex, D2D1::Point2F(c.x + 0.24f * s, c.y + 0.13f * s), brush, stroke, round.Get());
+                break;
+            }
+            case UiIconKind::ArrowDown: {
+                const D2D1_POINT_2F apex = D2D1::Point2F(c.x, c.y + 0.15f * s);
+                target_->DrawLine(D2D1::Point2F(c.x - 0.24f * s, c.y - 0.13f * s), apex, brush, stroke, round.Get());
+                target_->DrawLine(apex, D2D1::Point2F(c.x + 0.24f * s, c.y - 0.13f * s), brush, stroke, round.Get());
+                break;
+            }
+        }
+    }
+
+    void DrawTimerDashboard(const SharedState& state, D2D1_RECT_F rect,
+                            const Settings& settings, double now, float scale) {
+        const float contentW = rect.right - rect.left;
+        const bool showPresets = settings.timerShowPresets;
+        const float leftX = rect.left + TimerTabLayout::LeftCardX(contentW / scale, showPresets) * scale;
+        const float topY = rect.top + TimerTabLayout::kTopY * scale;
+        const float bottomY = rect.bottom - TimerTabLayout::kBottomInset * scale;
+        const float cardW = TimerTabLayout::CardWidth(showPresets) * scale;
+        const D2D1_RECT_F leftCard = D2D1::RectF(leftX, topY, leftX + cardW, bottomY);
+        DrawCard(leftCard, 12.0f * scale);
+
+        const bool isActive = state.timer.active;
+        const bool isFinished = state.timer.justFinished;
+        const int dialSeconds = ResolveTimerDialSeconds(settings);
+        double remaining = 0.0;
+        if (isFinished) {
+            remaining = 0.0;
+        } else if (isActive) {
+            remaining = state.timer.running ? std::max(0.0, state.timer.endsAt - now)
+                                            : state.timer.remainingAtPause;
+        } else {
+            remaining = dialSeconds;
+        }
+        const int totalSec = (isActive && state.timer.totalSeconds > 0) ? state.timer.totalSeconds : dialSeconds;
+        const int dialMod = dialSeconds % 600;
+        const float dialFrac = (dialSeconds > 0 && dialMod == 0) ? 1.0f : (static_cast<float>(dialMod) / 600.0f);
+        const float progress = isFinished ? 1.0f
+            : (isActive ? Clamp(1.0f - static_cast<float>(remaining / totalSec), 0.0f, 1.0f) : dialFrac);
+
+        const float ringR = TimerTabLayout::kDialRadius * scale;
+        const D2D1_POINT_2F center = D2D1::Point2F(leftCard.left + cardW * 0.5f, leftCard.top + 48.0f * scale);
+        const bool showDial = settings.timerShowDial;
+        const bool dialHover = showDial && !isActive && (g_hoveredTimerDial.load(std::memory_order_relaxed) ||
+                                                         g_timerDialDragging.load(std::memory_order_relaxed));
+
+        if (showDial) {
+            ComPtr<ID2D1SolidColorBrush> trackBrush;
+            if (SUCCEEDED(target_->CreateSolidColorBrush(
+                    WithAlpha(material_.hairline, (dialHover ? 0.80f : 0.55f) * settingsOpacity_), &trackBrush)) && trackBrush) {
+                target_->DrawEllipse(D2D1::Ellipse(center, ringR, ringR), trackBrush.Get(), 3.2f * scale);
+            }
+
+            ComPtr<ID2D1SolidColorBrush> tickBrush;
+            if (SUCCEEDED(target_->CreateSolidColorBrush(
+                    WithAlpha(material_.textSecondary, 0.36f * settingsOpacity_), &tickBrush)) && tickBrush) {
+                for (int t = 0; t < 12; ++t) {
+                    const float ta = -3.14159265f * 0.5f + static_cast<float>(t) * (3.14159265f / 6.0f);
+                    const float rIn = ringR - ((t % 3 == 0) ? 6.0f : 4.2f) * scale;
+                    const float rOut = ringR - 1.6f * scale;
+                    target_->DrawLine(
+                        D2D1::Point2F(center.x + std::cos(ta) * rIn, center.y + std::sin(ta) * rIn),
+                        D2D1::Point2F(center.x + std::cos(ta) * rOut, center.y + std::sin(ta) * rOut),
+                        tickBrush.Get(), ((t % 3 == 0) ? 1.3f : 0.9f) * scale);
+                }
+            }
+
+            if (progress > 0.002f && d2dFactory_) {
+                ComPtr<ID2D1PathGeometry> geo;
+                ComPtr<ID2D1GeometrySink> sink;
+                if (SUCCEEDED(d2dFactory_->CreatePathGeometry(&geo)) && geo &&
+                    SUCCEEDED(geo->Open(&sink)) && sink) {
+                    const float startA = -3.14159265f * 0.5f;
+                    const float sweep = 2.0f * 3.14159265f * progress;
+                    const int segs = std::max(4, static_cast<int>(48 * progress));
+                    auto ptAt = [&](float a) {
+                        return D2D1::Point2F(center.x + std::cos(a) * ringR, center.y + std::sin(a) * ringR);
+                    };
+                    sink->BeginFigure(ptAt(startA), D2D1_FIGURE_BEGIN_HOLLOW);
+                    for (int i = 1; i <= segs; ++i) {
+                        sink->AddLine(ptAt(startA + sweep * i / segs));
+                    }
+                    sink->EndFigure(D2D1_FIGURE_END_OPEN);
+                    sink->Close();
+
+                    D2D1_COLOR_F ringColor = isFinished
+                        ? D2D1::ColorF(1.0f, 0.27f, 0.23f, 1.0f)
+                        : (isActive
+                            ? (state.timer.isBreak ? D2D1::ColorF(0.20f, 0.82f, 0.44f, 1.0f) : material_.accent)
+                            : WithAlpha(material_.accent, dialHover ? 0.95f : 0.65f));
+                    ringColor.a *= settingsOpacity_;
+                    ComPtr<ID2D1SolidColorBrush> fgBrush;
+                    if (SUCCEEDED(target_->CreateSolidColorBrush(ringColor, &fgBrush)) && fgBrush) {
+                        target_->DrawGeometry(geo.Get(), fgBrush.Get(), 3.2f * scale);
+                    }
+                }
+            }
+
+            if (!isActive && !isFinished) {
+                const float knobA = -3.14159265f * 0.5f + 2.0f * 3.14159265f * dialFrac;
+                const D2D1_POINT_2F knobPt = D2D1::Point2F(
+                    center.x + std::cos(knobA) * ringR, center.y + std::sin(knobA) * ringR);
+                const float knobR = (dialHover ? 5.6f : 4.4f) * scale;
+                if (accentBrush_) {
+                    accentBrush_->SetOpacity(dialHover ? 1.0f : 0.90f);
+                    target_->FillEllipse(D2D1::Ellipse(knobPt, knobR, knobR), accentBrush_.Get());
+                }
+                if (textBrush_) {
+                    textBrush_->SetOpacity(1.0f);
+                    target_->FillEllipse(D2D1::Ellipse(knobPt, 2.0f * scale, 2.0f * scale), textBrush_.Get());
+                }
+            }
+        }
+
+        wchar_t timeBuf[24] = {};
+        const int remSec = static_cast<int>(std::ceil(remaining));
+        swprintf_s(timeBuf, L"%02d:%02d", remSec / 60, remSec % 60);
+        textBrush_->SetOpacity(0.97f);
+        IDWriteTextFormat* mainTimeFmt = (!showDial && hugeTextFormat_) ? hugeTextFormat_.Get() : clockFormat_.Get();
+        if (mainTimeFmt) {
+            target_->DrawTextW(timeBuf, static_cast<UINT32>(wcslen(timeBuf)), mainTimeFmt,
+                               D2D1::RectF(leftCard.left, center.y - 18.0f * scale,
+                                           leftCard.right, center.y + 18.0f * scale),
+                               textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
+        }
+
+        const wchar_t* statusTxt = isFinished
+            ? L"Complete!"
+            : (isActive ? (state.timer.running ? (state.timer.isBreak ? L"Break" : L"Focus") : L"Paused")
+                        : (dialHover ? L"Rotate dial" : (showDial && g_timerDialSeconds.load(std::memory_order_relaxed) >= 10 ? L"Custom dial" : L"Focus Timer")));
+        if (smallTextFormat_) {
+            smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
+            smallTextFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+            mutedBrush_->SetOpacity(0.75f);
+            const float statusTop = showDial ? (center.y + ringR + 4.0f * scale) : (center.y + 22.0f * scale);
+            target_->DrawTextW(statusTxt, static_cast<UINT32>(wcslen(statusTxt)), smallTextFormat_.Get(),
+                               D2D1::RectF(leftCard.left, statusTop,
+                                           leftCard.right, statusTop + 16.0f * scale),
+                               mutedBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
+            smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+            smallTextFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
+        }
+
+        const int hoveredAction = g_hoveredTimerAction.load(std::memory_order_relaxed);
+        auto drawBtn = [&](D2D1_RECT_F r, const wchar_t* lbl, bool hovered) {
+            DrawCard(r, 8.0f * scale, hovered);
+            if (smallTextFormat_) {
+                smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
+                smallTextFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+                textBrush_->SetOpacity(0.95f);
+                target_->DrawTextW(lbl, static_cast<UINT32>(wcslen(lbl)), smallTextFormat_.Get(),
+                                   r, textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
+                smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+                smallTextFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
+            }
+        };
+
+        if (isActive) {
+            const D2D1_RECT_F b0 = TimerTabLayout::ActionBtnRect(leftCard.left, leftCard.bottom, 0, true, cardW);
+            const D2D1_RECT_F b1 = TimerTabLayout::ActionBtnRect(leftCard.left, leftCard.bottom, 1, true, cardW);
+            drawBtn(b0, state.timer.running ? L"Pause" : L"Resume", hoveredAction == 0);
+            drawBtn(b1, L"Stop", hoveredAction == 1);
+        } else {
+            const D2D1_RECT_F b0 = TimerTabLayout::ActionBtnRect(leftCard.left, leftCard.bottom, 0, false, cardW);
+            wchar_t startLbl[32] = {};
+            if (isFinished) {
+                wcscpy_s(startLbl, L"Dismiss");
+            } else if (dialSeconds < 60) {
+                swprintf_s(startLbl, L"Start %ds", dialSeconds);
+            } else if ((dialSeconds % 60) != 0) {
+                swprintf_s(startLbl, L"Start %d:%02d", dialSeconds / 60, dialSeconds % 60);
+            } else {
+                swprintf_s(startLbl, L"Start %dm", dialSeconds / 60);
+            }
+            drawBtn(b0, startLbl, hoveredAction == 0);
+        }
+
+        if (showPresets) {
+            const float rightLeft = leftCard.right + TimerTabLayout::kColGap * scale;
+            if (accentBrush_) {
+                accentBrush_->SetOpacity(0.9f);
+                DrawTabVectorIcon(D2D1::Point2F(rightLeft + 7.0f * scale, topY + 9.0f * scale),
+                                  14.0f * scale, UiIconKind::Clock, accentBrush_.Get());
+            }
+            if (boldTextFormat_) {
+                boldTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+                textBrush_->SetOpacity(0.92f);
+                const wchar_t* hdr = L"Focus Timer";
+                target_->DrawTextW(hdr, static_cast<UINT32>(wcslen(hdr)), boldTextFormat_.Get(),
+                                   D2D1::RectF(rightLeft + 19.0f * scale, topY, rect.right - TimerTabLayout::kPadX * scale, topY + 20.0f * scale),
+                                   textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
+                boldTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
+            }
+
+            for (int i = 0; i < 6; ++i) {
+                D2D1_RECT_F br = TimerTabLayout::PresetBtnRect(contentW / scale, i);
+                br.left = rect.left + br.left * scale;
+                br.right = rect.left + br.right * scale;
+                br.top = rect.top + br.top * scale;
+                br.bottom = rect.top + br.bottom * scale;
+                wchar_t pLbl[32] = {};
+                if (i < 4) {
+                    swprintf_s(pLbl, L"%dm Focus", settings.timerFocusPresets[static_cast<size_t>(i)]);
+                } else {
+                    swprintf_s(pLbl, L"%dm Break", settings.timerBreakPresets[static_cast<size_t>(i - 4)]);
+                }
+                drawBtn(br, pLbl, hoveredAction == (10 + i));
+            }
+        }
+
+        textBrush_->SetOpacity(0.96f);
+        mutedBrush_->SetOpacity(0.75f);
+    }
+
+    void DrawTickerHeader(D2D1_RECT_F rect, float scale, UiIconKind iconKind,
+                          const wchar_t* title, const std::wstring& updatedTimeStr,
+                          bool fetching, bool refreshHovered) {
+        const float padX = MarketTabLayout::kPadX * scale;
+        const float contentW = rect.right - rect.left;
+        if (accentBrush_) {
+            accentBrush_->SetOpacity(0.9f);
+            DrawTabVectorIcon(
+                D2D1::Point2F(rect.left + padX + 7.0f * scale,
+                              rect.top + (MarketTabLayout::kHeaderTop + 9.0f) * scale),
+                14.0f * scale, iconKind, accentBrush_.Get());
+        }
+        if (boldTextFormat_) {
+            boldTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+            textBrush_->SetOpacity(0.95f);
+            target_->DrawTextW(title, static_cast<UINT32>(wcslen(title)), boldTextFormat_.Get(),
+                               D2D1::RectF(rect.left + padX + 19.0f * scale, rect.top + MarketTabLayout::kHeaderTop * scale,
+                                           rect.right - 90.0f * scale, rect.top + 30.0f * scale),
+                               textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
+            boldTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
+        }
+
+        D2D1_RECT_F refBtn = MarketTabLayout::RefreshBtnRect(contentW / scale);
+        refBtn.left = rect.left + refBtn.left * scale;
+        refBtn.right = rect.left + refBtn.right * scale;
+        refBtn.top = rect.top + refBtn.top * scale;
+        refBtn.bottom = rect.top + refBtn.bottom * scale;
+        DrawCard(refBtn, 6.0f * scale, refreshHovered);
+        textBrush_->SetOpacity(0.9f);
+        if (fetching && smallTextFormat_) {
+            smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
+            smallTextFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+            target_->DrawTextW(L"...", 3, smallTextFormat_.Get(),
+                               refBtn, textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
+        } else {
+            DrawTabVectorIcon(
+                D2D1::Point2F((refBtn.left + refBtn.right) * 0.5f, (refBtn.top + refBtn.bottom) * 0.5f),
+                13.0f * scale, UiIconKind::Refresh, textBrush_.Get());
+        }
+        if (smallTextFormat_) {
+            if (!updatedTimeStr.empty()) {
+                smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_TRAILING);
+                smallTextFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+                mutedBrush_->SetOpacity(0.65f);
+                target_->DrawTextW(updatedTimeStr.c_str(),
+                                   static_cast<UINT32>(updatedTimeStr.size()),
+                                   smallTextFormat_.Get(),
+                                   D2D1::RectF(rect.left + 140.0f * scale, refBtn.top,
+                                               refBtn.left - 6.0f * scale, refBtn.bottom),
+                                   mutedBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
+            }
+            smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+            smallTextFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
+        }
+    }
+
+    void DrawPriceChangeBadge(D2D1_RECT_F box, float changePct, float scale, DWRITE_TEXT_ALIGNMENT align) {
+        (void)scale;
+        if (!smallTextFormat_) return;
+        wchar_t pctBuf[24] = {};
+        swprintf_s(pctBuf, L"%+.2f%%", changePct);
+        D2D1_COLOR_F pCol = (changePct > 0.005f)
+            ? D2D1::ColorF(0.22f, 0.85f, 0.45f, settingsOpacity_)
+            : (changePct < -0.005f
+                ? D2D1::ColorF(1.0f, 0.36f, 0.32f, settingsOpacity_)
+                : D2D1::ColorF(0.68f, 0.70f, 0.74f, settingsOpacity_));
+        ComPtr<ID2D1SolidColorBrush> pBrush;
+        if (SUCCEEDED(target_->CreateSolidColorBrush(pCol, &pBrush)) && pBrush) {
+            smallTextFormat_->SetTextAlignment(align);
+            smallTextFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+            target_->DrawTextW(pctBuf, static_cast<UINT32>(wcslen(pctBuf)), smallTextFormat_.Get(),
+                               box, pBrush.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
+            smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+            smallTextFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
+        }
+    }
+
+    void DrawMiniSparkline(D2D1_RECT_F box, const std::vector<float>& pts, float scale) {
+        if (pts.size() < 2 || !d2dFactory_) return;
+        float minV = pts[0], maxV = pts[0];
+        for (float v : pts) {
+            if (v < minV) minV = v;
+            if (v > maxV) maxV = v;
+        }
+        const float span = maxV - minV;
+        ComPtr<ID2D1PathGeometry> geo;
+        ComPtr<ID2D1GeometrySink> sink;
+        if (SUCCEEDED(d2dFactory_->CreatePathGeometry(&geo)) && geo &&
+            SUCCEEDED(geo->Open(&sink)) && sink) {
+            const size_t n = pts.size();
+            auto ptFor = [&](size_t idx) {
+                const float x = box.left + (box.right - box.left) * (static_cast<float>(idx) / static_cast<float>(n - 1));
+                const float norm = (span > 0.000001f) ? ((pts[idx] - minV) / span) : 0.5f;
+                const float y = box.bottom - norm * (box.bottom - box.top);
+                return D2D1::Point2F(x, y);
+            };
+            sink->BeginFigure(ptFor(0), D2D1_FIGURE_BEGIN_HOLLOW);
+            for (size_t idx = 1; idx < n; ++idx) sink->AddLine(ptFor(idx));
+            sink->EndFigure(D2D1_FIGURE_END_OPEN);
+            sink->Close();
+
+            const bool up = pts.back() >= pts.front();
+            D2D1_COLOR_F lineCol = up
+                ? D2D1::ColorF(0.22f, 0.85f, 0.45f, 0.90f * settingsOpacity_)
+                : D2D1::ColorF(1.0f, 0.36f, 0.32f, 0.90f * settingsOpacity_);
+            ComPtr<ID2D1SolidColorBrush> lBrush;
+            if (SUCCEEDED(target_->CreateSolidColorBrush(lineCol, &lBrush)) && lBrush) {
+                target_->DrawGeometry(geo.Get(), lBrush.Get(), 1.5f * scale);
+            }
+        }
+    }
+
+    void DrawMarketDashboard(const SharedState& state, D2D1_RECT_F rect,
+                             const Settings& settings, float scale) {
+        EnsureVazirFormats(settings.todoFont, settings.textScale, true);
+        const float padX = MarketTabLayout::kPadX * scale;
+        const float contentW = rect.right - rect.left;
+
+        DrawTickerHeader(rect, scale, UiIconKind::Chart, L"Market (Toman)",
+                         state.market.updatedTimeStr, state.market.fetching,
+                         g_hoveredMarketRefresh.load(std::memory_order_relaxed));
+
+        if (!state.market.hasData || state.market.assets.empty()) {
+            if (textFormat_) {
+                textFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
+                mutedBrush_->SetOpacity(0.78f);
+                const wchar_t* msg = state.market.fetching ? L"Loading market prices..." : L"Market unavailable";
+                target_->DrawTextW(msg, static_cast<UINT32>(wcslen(msg)), textFormat_.Get(),
+                                   D2D1::RectF(rect.left + padX, rect.top + 42.0f * scale,
+                                               rect.right - padX, rect.bottom - 20.0f * scale),
+                                   mutedBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
+                textFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+            }
+            return;
+        }
+
+        std::vector<const MarketAsset*> visible;
+        visible.reserve(6);
+        for (const MarketAsset& a : state.market.assets) {
+            const bool show =
+                (a.id == L"dollar" && settings.marketShowDollar) ||
+                (a.id == L"geram18" && settings.marketShowGold18) ||
+                (a.id == L"sekeb" && settings.marketShowBaharCoin) ||
+                (a.id == L"nim" && settings.marketShowHalfCoin) ||
+                (a.id == L"rob" && settings.marketShowQuarterCoin) ||
+                (a.id == L"soot100" && settings.marketShowSoot100);
+            if (show && visible.size() < 6) visible.push_back(&a);
+        }
+
+        const int count = static_cast<int>(visible.size());
+        for (int i = 0; i < count; ++i) {
+            const MarketAsset& a = *visible[static_cast<size_t>(i)];
+            D2D1_RECT_F card = MarketTabLayout::CardRect(contentW / scale, i);
+            card.left = rect.left + card.left * scale;
+            card.right = rect.left + card.right * scale;
+            card.top = rect.top + card.top * scale;
+            card.bottom = rect.top + card.bottom * scale;
+            DrawCard(card, 9.0f * scale);
+
+            if (vazirSmallFormat_) {
+                mutedBrush_->SetOpacity(0.84f);
+                target_->DrawTextW(a.label.c_str(), static_cast<UINT32>(a.label.size()),
+                                   vazirSmallFormat_.Get(),
+                                   D2D1::RectF(card.left + 50.0f * scale, card.top + 3.0f * scale,
+                                               card.right - 7.0f * scale, card.top + 19.0f * scale),
+                                   mutedBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
+            }
+
+            if (settings.marketShowChangePct && a.hasChange) {
+                DrawPriceChangeBadge(D2D1::RectF(card.left + 7.0f * scale, card.top + 3.0f * scale,
+                                                 card.left + 58.0f * scale, card.top + 19.0f * scale),
+                                     a.changePct, scale, DWRITE_TEXT_ALIGNMENT_LEADING);
+            }
+
+            if (settings.marketShowSparkline) {
+                DrawMiniSparkline(D2D1::RectF(card.left + 7.0f * scale, card.top + 22.0f * scale,
+                                              card.left + 55.0f * scale, card.bottom - 5.0f * scale),
+                                  a.history, scale);
+            }
+
+            const std::wstring priceStr = (a.priceToman > 0) ? MarketParser::FormatWithCommas(a.priceToman) : L"--";
+            if (smallTextFormat_) {
+                smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_TRAILING);
+                smallTextFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+                textBrush_->SetOpacity(0.96f);
+                target_->DrawTextW(priceStr.c_str(), static_cast<UINT32>(priceStr.size()),
+                                   smallTextFormat_.Get(),
+                                   D2D1::RectF(card.left + 58.0f * scale, card.top + 20.0f * scale,
+                                               card.right - 7.0f * scale, card.bottom - 4.0f * scale),
+                                   textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
+                smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+                smallTextFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
+            }
+        }
+
+        textBrush_->SetOpacity(0.96f);
+        mutedBrush_->SetOpacity(0.75f);
+    }
+
+    void DrawCryptoDashboard(const SharedState& state, D2D1_RECT_F rect,
+                             const Settings& settings, float scale) {
+        const float padX = MarketTabLayout::kPadX * scale;
+        const float contentW = rect.right - rect.left;
+
+        DrawTickerHeader(rect, scale, UiIconKind::Crypto, L"Crypto Market",
+                         state.crypto.updatedTimeStr, state.crypto.fetching,
+                         g_hoveredMarketRefresh.load(std::memory_order_relaxed));
+
+        if (!state.crypto.hasData || state.crypto.assets.empty()) {
+            if (textFormat_) {
+                textFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
+                mutedBrush_->SetOpacity(0.78f);
+                const wchar_t* msg = state.crypto.fetching ? L"Loading crypto prices..." : L"Crypto unavailable";
+                target_->DrawTextW(msg, static_cast<UINT32>(wcslen(msg)), textFormat_.Get(),
+                                   D2D1::RectF(rect.left + padX, rect.top + 42.0f * scale,
+                                               rect.right - padX, rect.bottom - 20.0f * scale),
+                                   mutedBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
+                textFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+            }
+            return;
+        }
+
+        const int count = std::min<int>(6, static_cast<int>(state.crypto.assets.size()));
+        for (int i = 0; i < count; ++i) {
+            const CryptoAsset& a = state.crypto.assets[static_cast<size_t>(i)];
+            D2D1_RECT_F card = MarketTabLayout::CardRect(contentW / scale, i);
+            card.left = rect.left + card.left * scale;
+            card.right = rect.left + card.right * scale;
+            card.top = rect.top + card.top * scale;
+            card.bottom = rect.top + card.bottom * scale;
+            DrawCard(card, 9.0f * scale);
+
+            if (smallTextFormat_) {
+                smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+                smallTextFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+                textBrush_->SetOpacity(0.96f);
+                target_->DrawTextW(a.symbol.c_str(), static_cast<UINT32>(a.symbol.size()),
+                                   smallTextFormat_.Get(),
+                                   D2D1::RectF(card.left + 7.0f * scale, card.top + 2.0f * scale,
+                                               card.left + 68.0f * scale, card.top + 16.0f * scale),
+                                   textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
+                smallTextFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
+            }
+
+            if (settings.cryptoShowChangePct && a.hasChange) {
+                DrawPriceChangeBadge(D2D1::RectF(card.right - 68.0f * scale, card.top + 2.0f * scale,
+                                                 card.right - 7.0f * scale, card.top + 16.0f * scale),
+                                     a.changePct, scale, DWRITE_TEXT_ALIGNMENT_TRAILING);
+            }
+
+            if (settings.cryptoShowSparkline) {
+                DrawMiniSparkline(D2D1::RectF(card.left + 7.0f * scale, card.top + 21.0f * scale,
+                                              card.left + 48.0f * scale, card.bottom - 5.0f * scale),
+                                  a.history, scale);
+            }
+
+            if (smallTextFormat_) {
+                smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_TRAILING);
+                smallTextFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+                const float xL = card.left + 50.0f * scale;
+                const float xR = card.right - 7.0f * scale;
+                const bool showUsd = settings.cryptoShowUsd;
+                const bool showToman = settings.cryptoShowToman;
+                const std::wstring usdStr = CryptoParser::FormatUsdPrice(a.priceUsd);
+                const std::wstring tomanStr = (a.priceToman > 0)
+                    ? (MarketParser::FormatWithCommas(a.priceToman) + L" T")
+                    : L"--";
+
+                if (showUsd && showToman) {
+                    textBrush_->SetOpacity(0.96f);
+                    target_->DrawTextW(usdStr.c_str(), static_cast<UINT32>(usdStr.size()),
+                                       smallTextFormat_.Get(),
+                                       D2D1::RectF(xL, card.top + 14.0f * scale, xR, card.top + 27.0f * scale),
+                                       textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
+                    mutedBrush_->SetOpacity(0.80f);
+                    target_->DrawTextW(tomanStr.c_str(), static_cast<UINT32>(tomanStr.size()),
+                                       smallTextFormat_.Get(),
+                                       D2D1::RectF(xL, card.top + 26.0f * scale, xR, card.bottom - 2.0f * scale),
+                                       mutedBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
+                } else if (showUsd || showToman) {
+                    const std::wstring& singleStr = showUsd ? usdStr : tomanStr;
+                    textBrush_->SetOpacity(0.96f);
+                    target_->DrawTextW(singleStr.c_str(), static_cast<UINT32>(singleStr.size()),
+                                       smallTextFormat_.Get(),
+                                       D2D1::RectF(xL, card.top + 18.0f * scale, xR, card.bottom - 4.0f * scale),
+                                       textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
+                }
+                smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+                smallTextFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
+            }
+        }
+
+        textBrush_->SetOpacity(0.96f);
+        mutedBrush_->SetOpacity(0.75f);
+    }
+
+    void DrawTodoDashboard(const SharedState& state, D2D1_RECT_F rect,
+                           const Settings& settings, double now, float scale) {
+        const bool rtl = settings.todoRtl;
+        EnsureVazirFormats(settings.todoFont, settings.textScale, rtl);
+        const float padX = TodoTabLayout::kPadX * scale;
+        const float contentW = (rect.right - rect.left) / scale;
+        const int hovered = g_hoveredTodoAction.load(std::memory_order_relaxed);
+        const int totalCount = static_cast<int>(state.todoItems.size());
+        int doneCount = 0;
+        for (const auto& t : state.todoItems) if (t.done) ++doneCount;
+
+        if (vazirBoldFormat_) {
+            wchar_t hdrBuf[64] = {};
+            if (rtl) {
+                if (totalCount > 0) {
+                    swprintf_s(hdrBuf, L"\x0644\x06CC\x0633\x062A \x06A9\x0627\x0631\x0647\x0627 (%d/%d)", doneCount, totalCount);
+                } else {
+                    wcscpy_s(hdrBuf, L"\x0644\x06CC\x0633\x062A \x06A9\x0627\x0631\x0647\x0627");
+                }
+            } else {
+                if (totalCount > 0) {
+                    swprintf_s(hdrBuf, L"To-Do List (%d/%d)", doneCount, totalCount);
+                } else {
+                    wcscpy_s(hdrBuf, L"To-Do List");
+                }
+            }
+            const D2D1_RECT_F titleR = rtl
+                ? D2D1::RectF(rect.left + 174.0f * scale, rect.top + TodoTabLayout::kHeaderTop * scale,
+                              rect.right - padX, rect.top + (TodoTabLayout::kHeaderTop + TodoTabLayout::kHeaderH) * scale)
+                : D2D1::RectF(rect.left + padX, rect.top + TodoTabLayout::kHeaderTop * scale,
+                              rect.right - 174.0f * scale, rect.top + (TodoTabLayout::kHeaderTop + TodoTabLayout::kHeaderH) * scale);
+            textBrush_->SetOpacity(0.95f);
+            target_->DrawTextW(hdrBuf, static_cast<UINT32>(wcslen(hdrBuf)), vazirBoldFormat_.Get(),
+                               titleR, textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
+        }
+
+        auto scaleBtnRect = [&](D2D1_RECT_F r) {
+            return D2D1::RectF(rect.left + r.left * scale, rect.top + r.top * scale,
+                               rect.left + r.right * scale, rect.top + r.bottom * scale);
+        };
+        auto drawRtlBtn = [&](D2D1_RECT_F r, const wchar_t* lbl, bool isHover) {
+            r = scaleBtnRect(r);
+            DrawCard(r, 7.0f * scale, isHover);
+            if (vazirSmallFormat_) {
+                vazirSmallFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
+                vazirSmallFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+                textBrush_->SetOpacity(0.94f);
+                target_->DrawTextW(lbl, static_cast<UINT32>(wcslen(lbl)), vazirSmallFormat_.Get(),
+                                   r, textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
+                vazirSmallFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+            }
+        };
+        auto drawRtlIconBtn = [&](D2D1_RECT_F r, UiIconKind kind, bool isHover) {
+            r = scaleBtnRect(r);
+            DrawCard(r, 7.0f * scale, isHover);
+            textBrush_->SetOpacity(0.94f);
+            DrawTabVectorIcon(D2D1::Point2F((r.left + r.right) * 0.5f, (r.top + r.bottom) * 0.5f),
+                              std::min(r.right - r.left, r.bottom - r.top) * 0.62f, kind, textBrush_.Get());
+        };
+
+        drawRtlBtn(TodoTabLayout::AddBtnRect(contentW, rtl),
+                   rtl ? L"+ \x062C\x062F\x06CC\x062F" : L"+ New", hovered == -2);
+        if (doneCount > 0) {
+            drawRtlBtn(TodoTabLayout::ClearDoneBtnRect(contentW, rtl),
+                       rtl ? L"\x067E\x0627\x06A9 \x0634\x062F\x0647" : L"Clear", hovered == -3);
+        }
+        if (totalCount > TodoTabLayout::kMaxVisibleRows) {
+            drawRtlIconBtn(TodoTabLayout::PageUpBtnRect(contentW, rtl), UiIconKind::ArrowUp, hovered == -4);
+            drawRtlIconBtn(TodoTabLayout::PageDownBtnRect(contentW, rtl), UiIconKind::ArrowDown, hovered == -5);
+        }
+
+        float listY = rect.top + TodoTabLayout::kListTop * scale;
+        int visibleCap = TodoTabLayout::kMaxVisibleRows;
+
+        if (g_todoUi.editing) {
+            const D2D1_RECT_F box = D2D1::RectF(rect.left + padX, listY,
+                                                rect.right - padX, listY + TodoTabLayout::kInputH * scale);
+            DrawCard(box, 8.0f * scale, true);
+            ComPtr<ID2D1SolidColorBrush> border;
+            if (SUCCEEDED(target_->CreateSolidColorBrush(
+                    WithAlpha(material_.accent, 0.78f * settingsOpacity_), &border)) && border) {
+                target_->DrawRoundedRectangle(D2D1::RoundedRect(box, 8.0f * scale, 8.0f * scale),
+                                              border.Get(), 1.2f * scale);
+            }
+            const D2D1_RECT_F saveR = TodoTabLayout::InputSaveBtnRect(contentW, rtl);
+            const D2D1_RECT_F cancelR = TodoTabLayout::InputCancelBtnRect(contentW, rtl);
+            drawRtlIconBtn(saveR, UiIconKind::Check, hovered == -6);
+            drawRtlIconBtn(cancelR, UiIconKind::Close, hovered == -7);
+
+            const D2D1_RECT_F tBox = rtl
+                ? D2D1::RectF(rect.left + (cancelR.right + 6.0f) * scale, box.top + 2.0f * scale,
+                              box.right - 8.0f * scale, box.bottom - 2.0f * scale)
+                : D2D1::RectF(box.left + 8.0f * scale, box.top + 2.0f * scale,
+                              rect.left + (cancelR.left - 6.0f) * scale, box.bottom - 2.0f * scale);
+            if (vazirTextFormat_ && dwriteFactory_) {
+                if (g_todoUi.draft.empty()) {
+                    mutedBrush_->SetOpacity(0.55f);
+                    const wchar_t* ph = rtl
+                        ? L"\x06A9\x0627\x0631 \x062C\x062F\x06CC\x062F \x0631\x0627 \x0628\x0646\x0648\x06CC\x0633\x06CC\x062F..."
+                        : L"Type a new task...";
+                    target_->DrawTextW(ph, static_cast<UINT32>(wcslen(ph)), vazirTextFormat_.Get(),
+                                       tBox, mutedBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
+                    const double phase = std::fmod(std::max(0.0, now - g_todoUi.caretResetAt), 1.0);
+                    if (phase < 0.55) {
+                        accentBrush_->SetOpacity(0.95f);
+                        const float caretX = rtl ? (tBox.right - 2.0f * scale) : (tBox.left + 2.0f * scale);
+                        target_->DrawLine(D2D1::Point2F(caretX, tBox.top + 4.0f * scale),
+                                          D2D1::Point2F(caretX, tBox.bottom - 4.0f * scale),
+                                          accentBrush_.Get(), 1.5f * scale);
+                    }
+                } else {
+                    ComPtr<IDWriteTextLayout> layout;
+                    const float boxW = std::max(10.0f, tBox.right - tBox.left);
+                    const float boxH = std::max(10.0f, tBox.bottom - tBox.top);
+                    if (SUCCEEDED(dwriteFactory_->CreateTextLayout(
+                            g_todoUi.draft.c_str(), static_cast<UINT32>(g_todoUi.draft.size()),
+                            vazirTextFormat_.Get(), boxW, boxH, &layout)) && layout) {
+                        if (g_todoUi.selectAll) {
+                            DWRITE_TEXT_METRICS tm = {};
+                            if (SUCCEEDED(layout->GetMetrics(&tm))) {
+                                ComPtr<ID2D1SolidColorBrush> selBrush;
+                                if (SUCCEEDED(target_->CreateSolidColorBrush(
+                                        WithAlpha(material_.accent, 0.28f * settingsOpacity_), &selBrush)) && selBrush) {
+                                    target_->FillRectangle(
+                                        D2D1::RectF(tBox.left + tm.left, tBox.top + 2.0f * scale,
+                                                    tBox.left + tm.left + tm.width, tBox.bottom - 2.0f * scale),
+                                        selBrush.Get());
+                                }
+                            }
+                        }
+                        textBrush_->SetOpacity(0.97f);
+                        target_->DrawTextLayout(D2D1::Point2F(tBox.left, tBox.top), layout.Get(),
+                                                textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
+
+                        const double phase = std::fmod(std::max(0.0, now - g_todoUi.caretResetAt), 1.0);
+                        if (phase < 0.55) {
+                            float cx = 0.0f, cy = 0.0f;
+                            DWRITE_HIT_TEST_METRICS hm = {};
+                            const UINT32 pos = static_cast<UINT32>(std::min(g_todoUi.caret, g_todoUi.draft.size()));
+                            if (SUCCEEDED(layout->HitTestTextPosition(pos, FALSE, &cx, &cy, &hm))) {
+                                const float drawX = Clamp(tBox.left + cx, tBox.left + 1.0f, tBox.right - 1.0f);
+                                accentBrush_->SetOpacity(0.95f);
+                                target_->DrawLine(D2D1::Point2F(drawX, tBox.top + 4.0f * scale),
+                                                  D2D1::Point2F(drawX, tBox.bottom - 4.0f * scale),
+                                                  accentBrush_.Get(), 1.5f * scale);
+                            }
+                        }
+                    }
+                }
+            }
+            listY += (TodoTabLayout::kInputH + TodoTabLayout::kRowGap) * scale;
+            visibleCap = 3;
+        }
+
+        if (state.todoItems.empty()) {
+            if (!g_todoUi.editing && vazirTextFormat_) {
+                vazirTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
+                mutedBrush_->SetOpacity(0.75f);
+                const wchar_t* emptyMsg = rtl
+                    ? L"\x06A9\x0627\x0631\x06CC \x062B\x0628\x062A \x0646\x0634\x062F\x0647 \x2014 \x00AB+ \x062C\x062F\x06CC\x062F\x00BB \x0631\x0627 \x0628\x0632\x0646\x06CC\x062F"
+                    : L"No tasks yet \u2014 click \"+ New\"";
+                target_->DrawTextW(emptyMsg, static_cast<UINT32>(wcslen(emptyMsg)), vazirTextFormat_.Get(),
+                                   D2D1::RectF(rect.left + padX, listY, rect.right - padX, rect.bottom - 18.0f * scale),
+                                   mutedBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
+                vazirTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+            }
+            textBrush_->SetOpacity(0.96f);
+            mutedBrush_->SetOpacity(0.75f);
+            return;
+        }
+
+        const int maxOffset = std::max(0, totalCount - visibleCap);
+        const int offset = ClampInt(g_todoUi.scrollOffset, 0, maxOffset);
+        const float rowH = TodoTabLayout::kRowH * scale;
+        const float rowGap = TodoTabLayout::kRowGap * scale;
+
+        for (int vis = 0; vis < visibleCap && (offset + vis) < totalCount; ++vis) {
+            const TodoItem& item = state.todoItems[static_cast<size_t>(offset + vis)];
+            const float ry = listY + vis * (rowH + rowGap);
+            const D2D1_RECT_F row = D2D1::RectF(rect.left + padX, ry, rect.right - padX, ry + rowH);
+            const bool rowHover = (hovered >= 0 && (hovered / 10) == vis);
+            DrawCard(row, 8.0f * scale, rowHover);
+
+            const float cbSize = 15.0f * scale;
+            const D2D1_RECT_F cb = rtl
+                ? D2D1::RectF(row.right - 9.0f * scale - cbSize, (row.top + row.bottom - cbSize) * 0.5f,
+                              row.right - 9.0f * scale, (row.top + row.bottom + cbSize) * 0.5f)
+                : D2D1::RectF(row.left + 9.0f * scale, (row.top + row.bottom - cbSize) * 0.5f,
+                              row.left + 9.0f * scale + cbSize, (row.top + row.bottom + cbSize) * 0.5f);
+            if (item.done) {
+                accentBrush_->SetOpacity(0.95f);
+                target_->FillRoundedRectangle(D2D1::RoundedRect(cb, 4.0f * scale, 4.0f * scale), accentBrush_.Get());
+                textBrush_->SetOpacity(1.0f);
+                DrawTabVectorIcon(D2D1::Point2F((cb.left + cb.right) * 0.5f, (cb.top + cb.bottom) * 0.5f),
+                                  cbSize * 0.78f, UiIconKind::Check, textBrush_.Get());
+            } else {
+                ComPtr<ID2D1SolidColorBrush> boxStroke;
+                if (SUCCEEDED(target_->CreateSolidColorBrush(
+                        WithAlpha(material_.textSecondary, 0.55f * settingsOpacity_), &boxStroke)) && boxStroke) {
+                    target_->DrawRoundedRectangle(D2D1::RoundedRect(cb, 4.0f * scale, 4.0f * scale),
+                                                  boxStroke.Get(), 1.3f * scale);
+                }
+            }
+
+            const float iconSz = 18.0f * scale;
+            const D2D1_RECT_F delR = rtl
+                ? D2D1::RectF(row.left + 6.0f * scale, (row.top + row.bottom - iconSz) * 0.5f,
+                              row.left + 6.0f * scale + iconSz, (row.top + row.bottom + iconSz) * 0.5f)
+                : D2D1::RectF(row.right - 6.0f * scale - iconSz, (row.top + row.bottom - iconSz) * 0.5f,
+                              row.right - 6.0f * scale, (row.top + row.bottom + iconSz) * 0.5f);
+            const D2D1_RECT_F editR = rtl
+                ? D2D1::RectF(delR.right + 3.0f * scale, delR.top,
+                              delR.right + 3.0f * scale + iconSz, delR.bottom)
+                : D2D1::RectF(delR.left - 3.0f * scale - iconSz, delR.top,
+                              delR.left - 3.0f * scale, delR.bottom);
+            mutedBrush_->SetOpacity(hovered == (vis * 10 + 2) ? 0.98f : (rowHover ? 0.72f : 0.42f));
+            DrawTabVectorIcon(D2D1::Point2F((delR.left + delR.right) * 0.5f, (delR.top + delR.bottom) * 0.5f),
+                              iconSz * 0.72f, UiIconKind::Close, mutedBrush_.Get());
+            mutedBrush_->SetOpacity(hovered == (vis * 10 + 1) ? 0.98f : (rowHover ? 0.72f : 0.42f));
+            DrawTabVectorIcon(D2D1::Point2F((editR.left + editR.right) * 0.5f, (editR.top + editR.bottom) * 0.5f),
+                              iconSz * 0.72f, UiIconKind::Pencil, mutedBrush_.Get());
+
+            const D2D1_RECT_F txtR = rtl
+                ? D2D1::RectF(editR.right + 6.0f * scale, row.top + 2.0f * scale,
+                              cb.left - 8.0f * scale, row.bottom - 2.0f * scale)
+                : D2D1::RectF(cb.right + 8.0f * scale, row.top + 2.0f * scale,
+                              editR.left - 6.0f * scale, row.bottom - 2.0f * scale);
+            if (vazirTextFormat_) {
+                if (item.done) {
+                    mutedBrush_->SetOpacity(0.58f);
+                    target_->DrawTextW(item.text.c_str(), static_cast<UINT32>(item.text.size()),
+                                       vazirTextFormat_.Get(), txtR, mutedBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
+                    const float midY = (row.top + row.bottom) * 0.5f;
+                    target_->DrawLine(D2D1::Point2F(txtR.left + 4.0f * scale, midY),
+                                      D2D1::Point2F(txtR.right - (rtl ? 0.0f : 4.0f * scale), midY),
+                                      mutedBrush_.Get(), 1.0f * scale);
+                } else {
+                    textBrush_->SetOpacity(0.95f);
+                    target_->DrawTextW(item.text.c_str(), static_cast<UINT32>(item.text.size()),
+                                       vazirTextFormat_.Get(), txtR, textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
+                }
+            }
+        }
+
+        textBrush_->SetOpacity(0.96f);
+        mutedBrush_->SetOpacity(0.75f);
+    }
+
     // Load colour is *semantic*, not decorative: the accent while a component is
     // comfortable, amber under pressure, red when saturated. The previous design
     // assigned a fixed rainbow colour per metric, which carried no information
@@ -15559,8 +18196,6 @@ class Renderer {
     }
 
     void DrawHardwareMonitorDashboard(const SharedState& state, D2D1_RECT_F rect, const Settings& settings, float scale) {
-        (void)settings;
-
         const float padX = 24.0f * scale;
 
         // Header, left aligned to match the File Tray and weather dashboards.
@@ -15599,31 +18234,39 @@ class Renderer {
             float fraction;  // negative means "no meaningful 0-100 scale"
         };
 
-        // Network throughput has no natural ceiling, so those two cards get no
-        // load bar rather than a bar against an invented maximum.
-        const HwMetric metrics[6] = {
-            {3, L"CPU",      cpuBuf,  Clamp(state.system.cpuPercent / 100.0f, 0.0f, 1.0f)},
-            {6, L"NET UP",   upBuf,   -1.0f},
-            {4, L"RAM",      ramBuf,  ramFraction},
-            {7, L"NET DOWN", downBuf, -1.0f},
-            {5, L"GPU",      gpuBuf,  state.system.gpuPercent >= 0
-                                          ? Clamp(state.system.gpuPercent / 100.0f, 0.0f, 1.0f)
-                                          : -1.0f},
-            {8, L"DISK",     diskBuf, Clamp(diskUsed / 100.0f, 0.0f, 1.0f)},
-        };
+        std::vector<HwMetric> metrics;
+        metrics.reserve(6);
+        if (settings.hardwareShowCpu) {
+            metrics.push_back({3, L"CPU", cpuBuf, Clamp(state.system.cpuPercent / 100.0f, 0.0f, 1.0f)});
+        }
+        if (settings.hardwareShowNet) {
+            metrics.push_back({6, L"NET UP", upBuf, -1.0f});
+        }
+        if (settings.hardwareShowRam) {
+            metrics.push_back({4, L"RAM", ramBuf, ramFraction});
+        }
+        if (settings.hardwareShowNet) {
+            metrics.push_back({7, L"NET DOWN", downBuf, -1.0f});
+        }
+        if (settings.hardwareShowGpu) {
+            metrics.push_back({5, L"GPU", gpuBuf, state.system.gpuPercent >= 0
+                                                      ? Clamp(state.system.gpuPercent / 100.0f, 0.0f, 1.0f)
+                                                      : -1.0f});
+        }
+        if (settings.hardwareShowDisk) {
+            metrics.push_back({8, L"DISK", diskBuf, Clamp(diskUsed / 100.0f, 0.0f, 1.0f)});
+        }
 
-        // 2 x 3 grid of cards. Cards give the grid its structure, so the old
-        // full-height centre divider is gone.
         const float colGap = 9.0f * scale;
         const float colW = (rect.right - rect.left - padX * 2.0f - colGap) * 0.5f;
         const float rowH = 38.0f * scale;
         const float rowGap = 6.0f * scale;
         const float gridTop = rect.top + 38.0f * scale;
 
-        for (int i = 0; i < 6; ++i) {
+        for (size_t i = 0; i < metrics.size(); ++i) {
             const HwMetric& m = metrics[i];
-            const int col = i % 2;
-            const int row = i / 2;
+            const int col = static_cast<int>(i % 2);
+            const int row = static_cast<int>(i / 2);
 
             const float cardLeft = rect.left + padX + static_cast<float>(col) * (colW + colGap);
             const float cardTop = gridTop + static_cast<float>(row) * (rowH + rowGap);
@@ -16504,74 +19147,105 @@ class Renderer {
                                    dashFadeLayer);
             }
 
-            // Collapsed Mode (Apple Dynamic Island status bar).
-            //
-            // Slots are placed from the same measurements that sized the pill, so
-            // the clock gets exactly the room it needs and the divider sits between
-            // the two strings instead of at an arbitrary geometric centre. The old
-            // version split the pill 50/50 at centerX and padded both ends by 6px,
-            // which is what produced the dead air on short strings
-            // (windhawk-mods#5086).
             const IdleStripMetrics idleMetrics = MeasureIdleStrip(state, settings, now);
             IDWriteTextFormat* idleFmt =
                 idleTextFormat_ ? idleTextFormat_.Get() : smallTextFormat_.Get();
 
-            // The dot is anchored to the right edge by DrawPrivacyDots, so reserve
-            // its lane rather than shrinking the text box out from under the clock.
             const float privacyReserve =
                 idleMetrics.hasPrivacy ? IdleStripLayout::kPrivacyReserve * scale : 0.0f;
             const float innerLeft = rect.left + IdleStripLayout::kPadX * scale;
             const float innerRight =
                 rect.right - IdleStripLayout::kPadX * scale - privacyReserve;
 
-            float blockWidth = idleMetrics.clockWidth;
+            float blockWidth = settings.clockCollapsed ? idleMetrics.clockWidth : 0.0f;
             if (idleMetrics.hasWeather) {
-                blockWidth += (IdleStripLayout::kSlotGap * 2.0f +
-                               IdleStripLayout::kDividerWidth) * scale +
-                              idleMetrics.weatherWidth;
+                if (settings.clockCollapsed) {
+                    blockWidth += (IdleStripLayout::kSlotGap * 2.0f +
+                                   IdleStripLayout::kDividerWidth) * scale;
+                }
+                blockWidth += idleMetrics.weatherWidth;
             }
 
-            // Centre the block in whatever room the pill currently has. Mid-spring
-            // the rect is wider or narrower than the natural width, and clamping
-            // the slack at zero stops the slots from inverting when it is narrower.
             const float slack = std::max(0.0f, (innerRight - innerLeft) - blockWidth);
             float slotX = innerLeft + slack * 0.5f;
 
-            // Each slot is exactly its measured width, and the measurement used the
-            // widest-digit form, so the live string is centred inside a box it is
-            // guaranteed to fit rather than drifting as the digits change.
             textBrush_->SetOpacity(0.96f);
-            const D2D1_RECT_F timeRect =
-                D2D1::RectF(slotX, rect.top, slotX + idleMetrics.clockWidth, rect.bottom);
-            target_->DrawTextW(timeBuf, static_cast<UINT32>(wcslen(timeBuf)), idleFmt,
-                               timeRect, textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
-            slotX += idleMetrics.clockWidth;
+            if (settings.clockCollapsed) {
+                if (settings.collapsedPillDate) {
+                    const wchar_t* pat = settings.collapsedPillDateFormat.empty()
+                                             ? L"d MMMM"
+                                             : settings.collapsedPillDateFormat.c_str();
+                    const std::wstring collapsedDate = FormatIslandDate(local, L"", pat);
+                    IDWriteTextFormat* dateFmt =
+                        idleDateFormat_ ? idleDateFormat_.Get() : smallTextFormat_.Get();
+                    const D2D1_RECT_F dateRect = D2D1::RectF(
+                        slotX, rect.top + 2.5f * scale,
+                        slotX + idleMetrics.clockWidth, rect.top + 15.0f * scale);
+                    mutedBrush_->SetOpacity(0.78f);
+                    target_->DrawTextW(collapsedDate.c_str(),
+                                       static_cast<UINT32>(collapsedDate.size()), dateFmt,
+                                       dateRect, mutedBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
+                    mutedBrush_->SetOpacity(0.75f);
+
+                    const D2D1_RECT_F timeRect = D2D1::RectF(
+                        slotX, rect.top + 13.5f * scale,
+                        slotX + idleMetrics.clockWidth, rect.top + 34.0f * scale);
+                    target_->DrawTextW(timeBuf, static_cast<UINT32>(wcslen(timeBuf)), idleFmt,
+                                       timeRect, textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
+                } else {
+                    const D2D1_RECT_F timeRect =
+                        D2D1::RectF(slotX, rect.top, slotX + idleMetrics.clockWidth, rect.bottom);
+                    target_->DrawTextW(timeBuf, static_cast<UINT32>(wcslen(timeBuf)), idleFmt,
+                                       timeRect, textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
+                }
+                slotX += idleMetrics.clockWidth;
+            }
 
             if (idleMetrics.hasWeather) {
-                slotX += IdleStripLayout::kSlotGap * scale;
+                if (settings.clockCollapsed) {
+                    slotX += IdleStripLayout::kSlotGap * scale;
 
-                ComPtr<ID2D1SolidColorBrush> divider;
-                target_->CreateSolidColorBrush(
-                    WithAlpha(material_.hairline, material_.hairline.a * settingsOpacity_),
-                    &divider);
-                if (divider) {
-                    const float divW = IdleStripLayout::kDividerWidth * scale;
-                    const float divTop = rect.top + IdleStripLayout::kDividerInsetY * scale;
-                    const float divBottom = rect.bottom - IdleStripLayout::kDividerInsetY * scale;
-                    target_->FillRoundedRectangle(
-                        D2D1::RoundedRect(D2D1::RectF(slotX, divTop, slotX + divW, divBottom),
-                                          divW * 0.5f, divW * 0.5f), divider.Get());
+                    ComPtr<ID2D1SolidColorBrush> divider;
+                    target_->CreateSolidColorBrush(
+                        WithAlpha(material_.hairline, material_.hairline.a * settingsOpacity_),
+                        &divider);
+                    if (divider) {
+                        const float divW = IdleStripLayout::kDividerWidth * scale;
+                        const float divTop = rect.top + IdleStripLayout::kDividerInsetY * scale;
+                        const float divBottom = rect.bottom - IdleStripLayout::kDividerInsetY * scale;
+                        target_->FillRoundedRectangle(
+                            D2D1::RoundedRect(D2D1::RectF(slotX, divTop, slotX + divW, divBottom),
+                                              divW * 0.5f, divW * 0.5f), divider.Get());
+                    }
+                    slotX += (IdleStripLayout::kDividerWidth + IdleStripLayout::kSlotGap) * scale;
                 }
-                slotX += (IdleStripLayout::kDividerWidth + IdleStripLayout::kSlotGap) * scale;
 
-                wchar_t weatherLabel[32] = {};
-                if (hasWeather) swprintf_s(weatherLabel, L"%s %.0f\x00B0", wIcon.c_str(), state.weather.temperature);
-                else wcscpy_s(weatherLabel, ARRAYSIZE(weatherLabel), L"\U0001F321\uFE0F --\x00B0");
+                const float iconSize = 13.0f * scale;
+                const float iconGap = 4.0f * scale;
+                const WeatherVisual visual = hasWeather
+                    ? WeatherVisualFromCode(state.weather.weatherCode)
+                    : WeatherVisual::Unknown;
+                ComPtr<ID2D1SolidColorBrush> iconStrong;
+                ComPtr<ID2D1SolidColorBrush> iconSoft;
+                target_->CreateSolidColorBrush(
+                    WithAlpha(material_.accent, 0.96f * settingsOpacity_), &iconStrong);
+                target_->CreateSolidColorBrush(
+                    WithAlpha(material_.textSecondary, 0.72f * settingsOpacity_), &iconSoft);
+                if (iconStrong && iconSoft) {
+                    DrawWeatherIcon(
+                        D2D1::Point2F(slotX + iconSize * 0.5f, (rect.top + rect.bottom) * 0.5f),
+                        iconSize, visual, iconStrong.Get(), iconSoft.Get());
+                }
+
+                wchar_t weatherLabel[16] = {};
+                if (hasWeather) swprintf_s(weatherLabel, L"%.0f\x00B0", state.weather.temperature);
+                else wcscpy_s(weatherLabel, ARRAYSIZE(weatherLabel), L"--\x00B0");
 
                 const D2D1_RECT_F wRect =
-                    D2D1::RectF(slotX, rect.top, slotX + idleMetrics.weatherWidth, rect.bottom);
+                    D2D1::RectF(slotX + iconSize + iconGap, rect.top,
+                                slotX + idleMetrics.weatherWidth, rect.bottom);
                 target_->DrawTextW(weatherLabel, static_cast<UINT32>(wcslen(weatherLabel)), idleFmt,
-                                   wRect, textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_ENABLE_COLOR_FONT);
+                                   wRect, textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
             }
             textBrush_->SetOpacity(1.0f);
 
@@ -16588,13 +19262,17 @@ class Renderer {
                                    dashFadeLayer);
             }
 
-            // Expanded Mode. Order must match ActiveTabCount()/FileTrayTabIndex().
+            // Expanded Mode. Order must match ActiveTabCount() and tab index helpers.
             std::vector<int> activeTabs;
-            activeTabs.push_back(3); // Time (shown first when the island expands/on hover)
-            activeTabs.push_back(0); // Calendar
-            if (settings.weather) activeTabs.push_back(1);
+            if (settings.clockTab || !HasAnyOtherIdleTab(settings)) activeTabs.push_back(3);
+            if (settings.calendarModule) activeTabs.push_back(0);
+            if (settings.weather && settings.weatherTab) activeTabs.push_back(1);
             if (settings.hardwareMonitorModule) activeTabs.push_back(2);
             if (settings.fileTrayModule) activeTabs.push_back(4);
+            if (settings.timerEnabled && settings.timerTab) activeTabs.push_back(6);
+            if (settings.marketModule) activeTabs.push_back(7);
+            if (settings.cryptoModule) activeTabs.push_back(9);
+            if (settings.todoModule) activeTabs.push_back(8);
 
             int maxTabs = static_cast<int>(activeTabs.size());
             int tabIdx = NormalizedTabIndex(settings);
@@ -16615,9 +19293,15 @@ class Renderer {
                 else if (activeTabId == 1) DrawWeatherDashboard(state, fullRect, settings, now, scale, hasWeather, wIcon, wText);
                 else if (activeTabId == 2) DrawHardwareMonitorDashboard(state, fullRect, settings, scale);
                 else if (activeTabId == 4) DrawFileTrayDashboard(state, fullRect, settings, scale);
+                else if (activeTabId == 6) DrawTimerDashboard(state, fullRect, settings, now, scale);
+                else if (activeTabId == 7) DrawMarketDashboard(state, fullRect, settings, scale);
+                else if (activeTabId == 9) DrawCryptoDashboard(state, fullRect, settings, scale);
+                else if (activeTabId == 8) DrawTodoDashboard(state, fullRect, settings, now, scale);
             });
 
-            DrawTabPagination(fullRect, maxTabs);
+            if (settings.showTabPagination) {
+                DrawTabPagination(fullRect, maxTabs);
+            }
 
             if (dashFadeLayer) {
                 target_->PopLayer();
@@ -17157,16 +19841,20 @@ class Renderer {
         if (expandedAlpha > 0.01f && mask && layer) {
             target_->PushLayer(D2D1::LayerParameters(rect, mask.Get(), D2D1_ANTIALIAS_MODE_PER_PRIMITIVE, D2D1::IdentityMatrix(), expandedAlpha, nullptr, D2D1_LAYER_OPTIONS_NONE), layer);
 
-            // Order must match ActiveTabCount()/FileTrayTabIndex().
+            // Order must match ActiveTabCount() and tab index helpers.
             std::vector<int> activeTabs;
             // Lyrics goes first when pinned; otherwise it stays last. Must match MediaTabIndex().
             const bool lyricsFirst = settings.lyricsPinnedFirst && settings.lyrics;
             if (lyricsFirst) activeTabs.push_back(5);  // Lyrics (pinned first)
             activeTabs.push_back(0); // Media
-            activeTabs.push_back(1); // Calendar
-            if (settings.weather) activeTabs.push_back(2);
+            if (settings.calendarModule) activeTabs.push_back(1);
+            if (settings.weather && settings.weatherTab) activeTabs.push_back(2);
             if (settings.hardwareMonitorModule) activeTabs.push_back(3);
             if (settings.fileTrayModule) activeTabs.push_back(4);
+            if (settings.timerEnabled && settings.timerTab) activeTabs.push_back(6);
+            if (settings.marketModule) activeTabs.push_back(7);
+            if (settings.cryptoModule) activeTabs.push_back(9);
+            if (settings.todoModule) activeTabs.push_back(8);
             if (settings.lyrics && !lyricsFirst) activeTabs.push_back(5);  // Lyrics (last)
 
             // Same settings object as the list above, so the index can't be
@@ -17416,6 +20104,14 @@ class Renderer {
                 DrawHardwareMonitorDashboard(state, rect, settings, 1.0f);
             } else if (activeTabId == 4) {
                 DrawFileTrayDashboard(state, rect, settings, 1.0f);
+            } else if (activeTabId == 6) {
+                DrawTimerDashboard(state, rect, settings, now, 1.0f);
+            } else if (activeTabId == 7) {
+                DrawMarketDashboard(state, rect, settings, 1.0f);
+            } else if (activeTabId == 9) {
+                DrawCryptoDashboard(state, rect, settings, 1.0f);
+            } else if (activeTabId == 8) {
+                DrawTodoDashboard(state, rect, settings, now, 1.0f);
             } else if (activeTabId == 5) {
                 // Laid out at the final expanded size and pinned to the top, so growing
                 // the island only reveals the lyrics instead of sliding them around.
@@ -17432,7 +20128,9 @@ class Renderer {
             };  // end drawTabContent
 
             DrawTabTransition(0, tabIdx, activeTabs, rect, now, drawTabContent);
-            DrawTabPagination(rect, maxTabs);
+            if (settings.showTabPagination) {
+                DrawTabPagination(rect, maxTabs);
+            }
 
             target_->PopLayer();
         }
@@ -22032,6 +24730,10 @@ class Renderer {
     ComPtr<IDWriteTextFormat> mediaNavIconFormat_;
     bool usingFluentIcons_ = true;
     ComPtr<IDWriteTextFormat> idleTextFormat_;
+    ComPtr<IDWriteTextFormat> idleDateFormat_;
+    ComPtr<IDWriteTextFormat> vazirTextFormat_;
+    ComPtr<IDWriteTextFormat> vazirSmallFormat_;
+    ComPtr<IDWriteTextFormat> vazirBoldFormat_;
     ComPtr<IDWriteTextFormat> calDayLargeFormat_;
     ComPtr<IDWriteTextFormat> calGridFormat_;
     ComPtr<IDWriteTextFormat> timeDashboardFormat_;
@@ -22064,6 +24766,7 @@ class Renderer {
     std::array<std::wstring, 7> calendarCachedInitials_;  // indexed 0 = Sunday
     int calendarCachedFirstDay_ = 0;                       // resolved, 0 = Sunday
     int calendarCachedFirstDaySetting_ = -2;               // -2 forces the first fill
+    bool calendarCachedJalali_ = true;
     ComPtr<IDWriteTextFormat> weatherDescFormat_;
     float weatherDescFormatSize_ = -1.0f;
     uint64_t notificationIconGeneration_ = 0;
@@ -22340,7 +25043,7 @@ Activity ActivityForKind(IslandKind kind, const Settings& settings, const Shared
                 // width here was the whole bug behind windhawk-mods#5086: dead
                 // air around a short "9:41", and clipping on "10:41:32 PM" once
                 // Text size reached 140.
-                activity.width = settings.weather ? 170.0f : 96.0f;
+                activity.width = (settings.weather && settings.weatherCollapsed) ? 170.0f : 96.0f;
                 activity.height = IdleStripLayout::kHeight;
             }
             break;
@@ -22362,7 +25065,7 @@ std::vector<IslandKind> ChooseActivities(const SharedState& state, const Setting
         activities.push_back(IslandKind::SongId);
     }
 
-    if (state.clipboard.active && now < state.clipboard.expiresAt) {
+    if (settings.clipboard && state.clipboard.active && now < state.clipboard.expiresAt) {
         activities.push_back(IslandKind::Clipboard);
     }
     // settings.capsLock is checked here, like every other module above and below.
@@ -22371,7 +25074,7 @@ std::vector<IslandKind> ChooseActivities(const SharedState& state, const Setting
     if (settings.capsLock && state.capsLock.active && now < state.capsLock.expiresAt) {
         activities.push_back(IslandKind::CapsLock);
     }
-    if (state.device.active && now < state.device.expiresAt) {
+    if (settings.usbIndicator && state.device.active && now < state.device.expiresAt) {
         activities.push_back(IslandKind::Device);
     }
     if (settings.bluetoothIndicator && state.bluetoothDevice.active &&
@@ -22388,7 +25091,7 @@ std::vector<IslandKind> ChooseActivities(const SharedState& state, const Setting
     if (settings.brightness && state.brightness.active && now < state.brightness.expiresAt) {
         activities.push_back(IslandKind::Brightness);
     }
-    if (state.notification.active && now < state.notification.expiresAt) {
+    if (settings.notificationsModule && state.notification.active && now < state.notification.expiresAt) {
         activities.push_back(IslandKind::Notification);
     }
     if (settings.battery && state.battery.active && now < state.battery.expiresAt) {
@@ -22399,7 +25102,7 @@ std::vector<IslandKind> ChooseActivities(const SharedState& state, const Setting
     }
     if (settings.timerEnabled &&
         ((state.timer.justFinished && now < state.timer.finishedExpiresAt) ||
-         state.timer.active)) {
+         (settings.timerShowCollapsed && state.timer.active))) {
         activities.push_back(IslandKind::Timer);
     }
     // Blocklisted sources stay off the island entirely (#114). Auto-expand was
@@ -22658,8 +25361,9 @@ bool ResolvePaths(std::wstring* dir, std::wstring* file) {
         return false;
     }
     const std::wstring userKey = GetCurrentUserSid();
-    *dir = std::wstring(storagePath) + L"\\filetray\\" + userKey;
-    *file = *dir + L"\\items.dat";
+    const std::wstring baseDir = std::wstring(storagePath) + L"\\filetray\\" + userKey;
+    if (dir) *dir = baseDir;
+    if (file) *file = baseDir + L"\\items.dat";
     return true;
 }
 
@@ -22865,6 +25569,86 @@ void LoadFileTray() {
         items.erase(items.begin());
     }
     Wh_Log(L"File Tray: restored %zu item(s).", items.size());
+}
+
+void SaveTodos() {
+    bool persist = true;
+    {
+        std::lock_guard lock(g_settingsMutex);
+        persist = g_settings.todoPersist;
+    }
+    std::vector<TodoItem> copy;
+    {
+        std::lock_guard lock(g_stateMutex);
+        copy = g_state.todoItems;
+    }
+    std::lock_guard io(FileTrayStore::g_ioMutex);
+    std::wstring dir;
+    if (!FileTrayStore::ResolvePaths(&dir, nullptr)) return;
+    const std::wstring file = dir + L"\\todos.txt";
+    if (!persist || copy.empty()) {
+        DeleteFileW(file.c_str());
+        return;
+    }
+    SHCreateDirectoryExW(nullptr, dir.c_str(), nullptr);
+    std::string data = "DIWTD 1\n";
+    for (const TodoItem& t : copy) {
+        data += (t.done ? "1\t" : "0\t") + FileTrayStore::Escape(t.text) + "\n";
+    }
+    LyricsCache::WriteFileAtomic(file, data);
+}
+
+void LoadTodos() {
+    bool persist = true;
+    {
+        std::lock_guard lock(g_settingsMutex);
+        persist = g_settings.todoPersist;
+    }
+    std::lock_guard io(FileTrayStore::g_ioMutex);
+    std::wstring dir;
+    if (!FileTrayStore::ResolvePaths(&dir, nullptr)) return;
+    const std::wstring file = dir + L"\\todos.txt";
+    if (!persist) {
+        DeleteFileW(file.c_str());
+        return;
+    }
+    HANDLE h = CreateFileW(file.c_str(), GENERIC_READ,
+                           FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, nullptr,
+                           OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (h == INVALID_HANDLE_VALUE) return;
+
+    std::string data;
+    char buf[4096];
+    DWORD read = 0;
+    while (ReadFile(h, buf, sizeof(buf), &read, nullptr) && read > 0) {
+        data.append(buf, read);
+    }
+    CloseHandle(h);
+
+    std::vector<TodoItem> loaded;
+    size_t pos = 0;
+    bool firstLine = true;
+    while (pos < data.size()) {
+        size_t end = data.find('\n', pos);
+        if (end == std::string::npos) end = data.size();
+        const std::string line = data.substr(pos, end - pos);
+        pos = end + 1;
+        if (firstLine) {
+            firstLine = false;
+            if (line != "DIWTD 1") return;
+            continue;
+        }
+        if (line.size() < 3 || line[1] != '\t') continue;
+        TodoItem item;
+        item.done = (line[0] == '1');
+        item.text = FileTrayStore::Unescape(line.substr(2));
+        if (!item.text.empty()) loaded.push_back(std::move(item));
+    }
+
+    if (!loaded.empty()) {
+        std::lock_guard lock(g_stateMutex);
+        g_state.todoItems = std::move(loaded);
+    }
 }
 
 bool TrayModuleEnabled() {
@@ -23656,7 +26440,7 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
 
         case WM_DEVICECHANGE: {
             // DBT_DEVICEARRIVAL = 0x8000, DBT_DEVICEREMOVECOMPLETE = 0x8004
-            if (wParam == 0x8000 || wParam == 0x8004) {
+            if ((wParam == 0x8000 || wParam == 0x8004) && g_settings.usbIndicator) {
                 bool arrived = (wParam == 0x8000);
                 std::wstring devName;
                 bool isBt = false;
@@ -23742,16 +26526,21 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
 
         case WM_KEYDOWN:
             if (HandleLookupKeyDown(hwnd, wParam)) return 0;
+            if (HandleTodoKeyDown(hwnd, wParam)) return 0;
             break;
 
         case WM_CHAR:
             if (HandleLookupChar(static_cast<wchar_t>(wParam))) return 0;
+            if (HandleTodoChar(static_cast<wchar_t>(wParam))) return 0;
             break;
 
         case WM_KILLFOCUS:
             // Clicked another window / Alt+Tab / Win key: the search is over.
             if (g_lookupUi.open) {
                 CloseLookupPanel(hwnd);
+            }
+            if (g_todoUi.editing) {
+                EndTodoInputSession(hwnd);
             }
             return 0;
 
@@ -23768,7 +26557,7 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                     SetCursor(LoadCursorW(nullptr, LookupCursorAt(cp.x, cp.y)));
                     return TRUE;
                 }
-                if (g_scrubbing.load()) {
+                if (g_scrubbing.load() || g_timerDialDragging.load()) {
                     SetCursor(LoadCursorW(nullptr, IDC_HAND));
                     return TRUE;
                 }
@@ -23801,6 +26590,18 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                 if (g_settings.fileTrayModule && currentTab == FileTrayTabIndex(g_settings) &&
                     (g_hoveredFileTrayRow.load(std::memory_order_relaxed) >= 0 ||
                      g_hoveredFileTrayAction.load(std::memory_order_relaxed) != -1)) {
+                    SetCursor(LoadCursorW(nullptr, IDC_HAND));
+                    return TRUE;
+                }
+
+                if ((g_settings.timerEnabled && g_settings.timerTab && currentTab == TimerTabIndex(g_settings) &&
+                     (g_hoveredTimerAction.load(std::memory_order_relaxed) != -1 ||
+                      g_hoveredTimerDial.load(std::memory_order_relaxed))) ||
+                    (((g_settings.marketModule && currentTab == MarketTabIndex(g_settings)) ||
+                      (g_settings.cryptoModule && currentTab == CryptoTabIndex(g_settings))) &&
+                     g_hoveredMarketRefresh.load(std::memory_order_relaxed)) ||
+                    (g_settings.todoModule && currentTab == TodoTabIndex(g_settings) &&
+                     g_hoveredTodoAction.load(std::memory_order_relaxed) != -1)) {
                     SetCursor(LoadCursorW(nullptr, IDC_HAND));
                     return TRUE;
                 }
@@ -23878,6 +26679,33 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                         return 0;
                     }
                 }
+
+                if (g_settings.timerEnabled && g_settings.timerTab && g_settings.timerShowDial &&
+                    currentTab == TimerTabIndex(g_settings)) {
+                    bool timerAct = false;
+                    {
+                        std::lock_guard lock(g_stateMutex);
+                        timerAct = g_state.timer.active;
+                    }
+                    const MediaContentPoint tcp = MediaContentFromClient(xPos, yPos);
+                    if (!timerAct && HitTimerDial(tcp, g_settings.timerShowPresets)) {
+                        {
+                            std::lock_guard lock(g_stateMutex);
+                            g_state.timer.justFinished = false;
+                        }
+                        constexpr float kTwoPi = 2.0f * 3.14159265f;
+                        const float angle = ComputeTimerDialAngle(tcp, g_settings.timerShowPresets);
+                        const int snapped = ClampInt(
+                            static_cast<int>(std::llround((angle / kTwoPi * 600.0f) / 10.0f)) * 10, 10, 600);
+                        g_timerDialDragPrevAngle = angle;
+                        g_timerDialDragAccumSec = static_cast<float>(snapped);
+                        g_timerDialSeconds.store(snapped, std::memory_order_relaxed);
+                        g_timerDialDragging = true;
+                        SetCapture(hwnd);
+                        g_layoutDirty = true;
+                        return 0;
+                    }
+                }
             }
             break;
 
@@ -23893,6 +26721,31 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
 
             if (g_lookupUi.open) {
                 HandleLookupMouseMove(xPos, yPos);
+                return 0;
+            }
+
+            if (g_timerDialDragging.load()) {
+                if (!(wParam & MK_LBUTTON)) {
+                    g_timerDialDragging = false;
+                    ReleaseCapture();
+                    g_layoutDirty = true;
+                    return 0;
+                }
+                const MediaContentPoint tcp = MediaContentFromClient(xPos, yPos);
+                if (tcp.valid) {
+                    constexpr float kPi = 3.14159265f;
+                    constexpr float kTwoPi = 2.0f * kPi;
+                    const float angle = ComputeTimerDialAngle(tcp, g_settings.timerShowPresets);
+                    float da = angle - g_timerDialDragPrevAngle;
+                    if (da > kPi) da -= kTwoPi;
+                    if (da < -kPi) da += kTwoPi;
+                    g_timerDialDragPrevAngle = angle;
+                    g_timerDialDragAccumSec = Clamp(g_timerDialDragAccumSec + da * (600.0f / kTwoPi), 10.0f, 7200.0f);
+                    const int snapped = ClampInt(
+                        static_cast<int>(std::llround(g_timerDialDragAccumSec / 10.0f)) * 10, 10, 7200);
+                    g_timerDialSeconds.store(snapped, std::memory_order_relaxed);
+                    g_layoutDirty = true;
+                }
                 return 0;
             }
 
@@ -23985,6 +26838,47 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                 g_layoutDirty = true;
             }
 
+            {
+                const MediaContentPoint tabPt = MediaContentFromClient(xPos, yPos);
+                int newTimerHover = -1;
+                bool newTimerDialHover = false;
+                if (g_settings.timerEnabled && g_settings.timerTab && currentTab == TimerTabIndex(g_settings)) {
+                    bool timerAct = false;
+                    { std::lock_guard lock(g_stateMutex); timerAct = g_state.timer.active; }
+                    newTimerHover = ResolveTimerTabAction(tabPt, timerAct, g_settings.timerShowPresets);
+                    newTimerDialHover = g_settings.timerShowDial && !timerAct && HitTimerDial(tabPt, g_settings.timerShowPresets);
+                }
+                if (g_hoveredTimerAction.exchange(newTimerHover) != newTimerHover) {
+                    g_layoutDirty = true;
+                }
+                if (g_hoveredTimerDial.exchange(newTimerDialHover) != newTimerDialHover) {
+                    g_layoutDirty = true;
+                }
+
+                bool newMarketHover = false;
+                if ((g_settings.marketModule && currentTab == MarketTabIndex(g_settings)) ||
+                    (g_settings.cryptoModule && currentTab == CryptoTabIndex(g_settings))) {
+                    newMarketHover = ResolveMarketTabRefresh(tabPt);
+                }
+                if (g_hoveredMarketRefresh.exchange(newMarketHover) != newMarketHover) {
+                    g_layoutDirty = true;
+                }
+
+                int newTodoHover = -1;
+                if (g_settings.todoModule && currentTab == TodoTabIndex(g_settings)) {
+                    int totalTodos = 0, doneTodos = 0;
+                    {
+                        std::lock_guard lock(g_stateMutex);
+                        totalTodos = static_cast<int>(g_state.todoItems.size());
+                        for (const auto& t : g_state.todoItems) if (t.done) ++doneTodos;
+                    }
+                    newTodoHover = ResolveTodoTabAction(tabPt, totalTodos, doneTodos, g_settings.todoRtl);
+                }
+                if (g_hoveredTodoAction.exchange(newTodoHover) != newTodoHover) {
+                    g_layoutDirty = true;
+                }
+            }
+
             // Pressed on a row and moved past the system drag threshold: pick the file up.
             if (s_trayPressActive) {
                 if (!(wParam & MK_LBUTTON)) {
@@ -24001,6 +26895,9 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
         }
 
         case WM_MOUSELEAVE:
+            if (g_hoveredTimerDial.exchange(false)) {
+                g_layoutDirty = true;
+            }
             if (g_hoveredSourceSlot.exchange(-1) != -1 || g_pressedSourceSlot.exchange(-1) != -1) {
                 g_layoutDirty = true;
             }
@@ -24021,6 +26918,9 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
 
         case WM_CAPTURECHANGED:
             if (reinterpret_cast<HWND>(lParam) != hwnd) {
+                if (g_timerDialDragging.exchange(false)) {
+                    g_layoutDirty = true;
+                }
                 if (g_scrubbing.exchange(false)) {
                     g_layoutDirty = true;
                 }
@@ -24035,6 +26935,11 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
 
         case WM_LBUTTONUP:
             {
+                if (g_timerDialDragging.exchange(false)) {
+                    ReleaseCapture();
+                    g_layoutDirty = true;
+                    return 0;
+                }
                 if (g_scrubbing.load()) {
                     g_scrubbing = false;
                     ReleaseCapture();
@@ -24224,6 +27129,114 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                     return 0;
                 }
 
+                if (g_settings.timerEnabled && g_settings.timerTab && currentTab == TimerTabIndex(g_settings)) {
+                    bool timerAct = false, timerFin = false;
+                    {
+                        std::lock_guard lock(g_stateMutex);
+                        timerAct = g_state.timer.active;
+                        timerFin = g_state.timer.justFinished;
+                    }
+                    const int act = ResolveTimerTabAction(cp, timerAct, g_settings.timerShowPresets);
+                    if (act == 0) {
+                        if (timerFin) {
+                            StopFocusTimer();
+                        } else if (timerAct) {
+                            ToggleTimerPause();
+                        } else {
+                            StartFocusTimerSeconds(ResolveTimerDialSeconds(g_settings), false);
+                        }
+                    } else if (act == 1 && timerAct) {
+                        StopFocusTimer();
+                    } else if (act >= 10 && act < 16) {
+                        const int idx = act - 10;
+                        const bool isBrk = (idx >= 4);
+                        const int mins = isBrk
+                            ? g_settings.timerBreakPresets[static_cast<size_t>(idx - 4)]
+                            : g_settings.timerFocusPresets[static_cast<size_t>(idx)];
+                        g_timerDialSeconds.store(0, std::memory_order_relaxed);
+                        StartFocusTimer(mins, isBrk);
+                    }
+                    return 0;
+                }
+
+                if (g_settings.marketModule && currentTab == MarketTabIndex(g_settings)) {
+                    if (ResolveMarketTabRefresh(cp) && g_marketRefreshEvent) {
+                        SetEvent(g_marketRefreshEvent);
+                        g_layoutDirty = true;
+                    }
+                    return 0;
+                }
+
+                if (g_settings.cryptoModule && currentTab == CryptoTabIndex(g_settings)) {
+                    if (ResolveMarketTabRefresh(cp) && g_cryptoRefreshEvent) {
+                        SetEvent(g_cryptoRefreshEvent);
+                        g_layoutDirty = true;
+                    }
+                    return 0;
+                }
+
+                if (g_settings.todoModule && currentTab == TodoTabIndex(g_settings)) {
+                    int totalTodos = 0, doneTodos = 0;
+                    {
+                        std::lock_guard lock(g_stateMutex);
+                        totalTodos = static_cast<int>(g_state.todoItems.size());
+                        for (const auto& t : g_state.todoItems) if (t.done) ++doneTodos;
+                    }
+                    const int act = ResolveTodoTabAction(cp, totalTodos, doneTodos, g_settings.todoRtl);
+                    if (act == -2) {
+                        BeginTodoInputSession(hwnd, -1, L"");
+                    } else if (act == -3) {
+                        {
+                            std::lock_guard lock(g_stateMutex);
+                            auto& items = g_state.todoItems;
+                            items.erase(std::remove_if(items.begin(), items.end(),
+                                                       [](const TodoItem& t) { return t.done; }),
+                                        items.end());
+                            g_todoUi.scrollOffset = 0;
+                        }
+                        SaveTodos();
+                    } else if (act == -4) {
+                        g_todoUi.scrollOffset = std::max(0, g_todoUi.scrollOffset - 1);
+                    } else if (act == -5) {
+                        const int cap = g_todoUi.editing ? 3 : TodoTabLayout::kMaxVisibleRows;
+                        g_todoUi.scrollOffset = std::min(std::max(0, totalTodos - cap), g_todoUi.scrollOffset + 1);
+                    } else if (act == -6) {
+                        CommitTodoInput(hwnd);
+                    } else if (act == -7) {
+                        EndTodoInputSession(hwnd);
+                    } else if (act >= 0) {
+                        const int vis = act / 10;
+                        const int kind = act % 10;
+                        const int cap = g_todoUi.editing ? 3 : TodoTabLayout::kMaxVisibleRows;
+                        const int maxOff = std::max(0, totalTodos - cap);
+                        const int idx = ClampInt(g_todoUi.scrollOffset, 0, maxOff) + vis;
+                        std::wstring editSeed;
+                        bool saveNow = false;
+                        {
+                            std::lock_guard lock(g_stateMutex);
+                            if (idx >= 0 && idx < static_cast<int>(g_state.todoItems.size())) {
+                                if (kind == 2) {
+                                    g_state.todoItems.erase(g_state.todoItems.begin() + idx);
+                                    saveNow = true;
+                                } else if (kind == 1) {
+                                    editSeed = g_state.todoItems[static_cast<size_t>(idx)].text;
+                                } else {
+                                    g_state.todoItems[static_cast<size_t>(idx)].done =
+                                        !g_state.todoItems[static_cast<size_t>(idx)].done;
+                                    saveNow = true;
+                                }
+                            }
+                        }
+                        if (kind == 1 && !editSeed.empty()) {
+                            BeginTodoInputSession(hwnd, idx, editSeed);
+                        } else if (saveNow) {
+                            SaveTodos();
+                        }
+                    }
+                    g_layoutDirty = true;
+                    return 0;
+                }
+
                 if (mediaActive && currentTab == MediaTabIndex(g_settings)) {
                     // Source dock: "+N" opens the list, another slot switches to it.
                     {
@@ -24295,6 +27308,37 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
         }
 
         case WM_MOUSEWHEEL: {
+            const int delta = GET_WHEEL_DELTA_WPARAM(wParam);
+            if (delta == 0) return 0;
+
+            const Settings wheelSettings = GetSettingsCopy();
+            if (wheelSettings.timerEnabled && wheelSettings.timerTab && wheelSettings.timerShowDial &&
+                NormalizedTabIndex(wheelSettings) == TimerTabIndex(wheelSettings)) {
+                bool timerAct = false;
+                {
+                    std::lock_guard lock(g_stateMutex);
+                    timerAct = g_state.timer.active;
+                }
+                if (!timerAct) {
+                    POINT wpt = {};
+                    GetCursorPos(&wpt);
+                    ScreenToClient(hwnd, &wpt);
+                    const MediaContentPoint wcp = MediaContentFromClient(wpt.x, wpt.y);
+                    if (HitTimerDial(wcp, wheelSettings.timerShowPresets)) {
+                        const int curSec = ResolveTimerDialSeconds(wheelSettings);
+                        const int step = (delta > 0 && curSec >= 600) || (delta < 0 && curSec > 600) ? 60 : 10;
+                        const int nextSec = ClampInt(curSec + (delta > 0 ? step : -step), 10, 7200);
+                        {
+                            std::lock_guard lock(g_stateMutex);
+                            g_state.timer.justFinished = false;
+                        }
+                        g_timerDialSeconds.store(nextSec, std::memory_order_relaxed);
+                        g_layoutDirty = true;
+                        return 0;
+                    }
+                }
+            }
+
             // Delta is accumulated rather than dropped inside a debounce window, so
             // every notch counts and touchpads (many small deltas) work properly.
             // The spring is interruptible, so a step never has to wait for the
@@ -24304,8 +27348,6 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             static ULONGLONG s_lastWheelStep = 0;
 
             const ULONGLONG wheelNow = GetTickCount64();
-            const int delta = GET_WHEEL_DELTA_WPARAM(wParam);
-            if (delta == 0) return 0;
 
             // File Tray: with the cursor over the list, the wheel scrolls it row by row.
             // At the top / bottom edge the list swallows leftover inertia of the same
@@ -24535,6 +27577,7 @@ DWORD WINAPI RenderThreadProc(void*) {
     // Restore the File Tray from disk. Done here because the shell icons need the
     // COM apartment this thread already initialised.
     LoadFileTray();
+    LoadTodos();
 
     // A 1ms timer resolution costs power, so it is requested only while the island
     // is actually animating. It used to be requested once here and released at
@@ -24741,7 +27784,7 @@ DWORD WINAPI RenderThreadProc(void*) {
                 g_state.timer.active = false;
                 g_state.timer.running = false;
                 g_state.timer.justFinished = true;
-                g_state.timer.finishedExpiresAt = now + 6.0;
+                g_state.timer.finishedExpiresAt = now + static_cast<double>(g_settings.timerFinishSeconds);
                 timerJustCompleted = true;
             }
             if (g_state.timer.justFinished && now >= g_state.timer.finishedExpiresAt) {
@@ -24779,6 +27822,20 @@ DWORD WINAPI RenderThreadProc(void*) {
         }
             if (timerJustCompleted) {
                 TriggerNudge();
+                if (g_settings.timerAlarmSound) {
+                    const std::wstring& snd = g_settings.timerAlarmSoundFile;
+                    if (EqualsNoCase(snd, L"SystemBeep")) {
+                        MessageBeep(MB_ICONEXCLAMATION);
+                    } else {
+                        const std::wstring wavPath = EqualsNoCase(snd, L"Notify")
+                            ? L"C:\\Windows\\Media\\Windows Notify System Generic.wav"
+                            : (L"C:\\Windows\\Media\\" + snd + L".wav");
+                        if (!PlaySoundW(wavPath.c_str(), nullptr,
+                                        SND_FILENAME | SND_ASYNC | SND_NODEFAULT)) {
+                            MessageBeep(MB_ICONEXCLAMATION);
+                        }
+                    }
+                }
         }
 
         // Quick Lookup: hand keyboard focus back once the panel has timed out or the
@@ -24789,6 +27846,9 @@ DWORD WINAPI RenderThreadProc(void*) {
         }
 
         const std::vector<IslandKind> kinds = ChooseActivities(snapshot, g_settings, now);
+        g_mediaTabAvailable.store(
+            g_settings.media && snapshot.media.available,
+            std::memory_order_relaxed);
         g_lyricsTabAvailable.store(
             g_settings.lyrics && g_settings.media && snapshot.media.available,
             std::memory_order_relaxed);
@@ -24853,7 +27913,7 @@ DWORD WINAPI RenderThreadProc(void*) {
 
         // A file drag hovering over the island counts as hover, so it expands onto
         // the File Tray even with "Expand on hover" turned off.
-        if (g_trayDragOver.load(std::memory_order_relaxed)) {
+        if (g_trayDragOver.load(std::memory_order_relaxed) || g_todoUi.editing) {
             hover = true;
         }
 
@@ -24905,7 +27965,7 @@ DWORD WINAPI RenderThreadProc(void*) {
             }
         }
 
-        bool isHoverExpanded = g_settings.expandOnHover ? hover : (hover && g_clickExpanded.load());
+        bool isHoverExpanded = g_todoUi.editing || (g_settings.expandOnHover ? hover : (hover && g_clickExpanded.load()));
         const bool gameMetricsPresent = primary.kind == IslandKind::Idle &&
             (g_settings.gameOverlay || g_gameOverlayPinned.load());
         if (gameMetricsPresent) {
@@ -25170,9 +28230,9 @@ DWORD WINAPI RenderThreadProc(void*) {
         // transparent and click-through in ANY state, so clicks pass through
         // to windows underneath. Releasing Ctrl or moving away restores it.
         const bool ctrlHeld = (GetKeyState(VK_CONTROL) & 0x8000) != 0;
-        const bool ctrlHoverCT = hover && ctrlHeld && !g_lookupUi.open;
+        const bool ctrlHoverCT = hover && ctrlHeld && !g_lookupUi.open && !g_todoUi.editing;
 
-        SetClickThrough(hwnd, (primary.kind == IslandKind::Idle && !draggingOrHover && !pinned) ||
+        SetClickThrough(hwnd, (primary.kind == IslandKind::Idle && !draggingOrHover && !pinned && !g_todoUi.editing) ||
                                   stripActive || ctrlHoverCT);
 
         // Check if animating structurally
@@ -25293,6 +28353,7 @@ DWORD WINAPI RenderThreadProc(void*) {
 
         const bool songIdAnimating = primary.kind == IslandKind::SongId;
         const bool continuousAnimation =
+            g_todoUi.editing ||
             mediaAnimating || songIdAnimating || isTransientPill(primary.kind) ||
             (secondary && isTransientPill(secondary->kind)) ||
             (countdownBarsOn && (hasCountdownBar(primary.kind) ||
@@ -25577,6 +28638,8 @@ bool StartThreads() {
     g_stopEvent = CreateEventW(nullptr, TRUE, FALSE, nullptr);
     g_settingsChangedEvent = CreateEventW(nullptr, FALSE, FALSE, nullptr);
     g_mediaRefreshEvent = CreateEventW(nullptr, FALSE, FALSE, nullptr);
+    g_marketRefreshEvent = CreateEventW(nullptr, FALSE, FALSE, nullptr);
+    g_cryptoRefreshEvent = CreateEventW(nullptr, FALSE, FALSE, nullptr);
     if (!g_stopEvent || !g_settingsChangedEvent) {
         return false;
     }
@@ -25590,6 +28653,8 @@ bool StartThreads() {
     g_mediaThread = CreateThread(nullptr, 0, MediaThreadProc, nullptr, 0, nullptr);
     g_audioThread = CreateThread(nullptr, 0, AudioThreadProc, nullptr, 0, nullptr);
     g_weatherThread = CreateThread(nullptr, 0, WeatherThreadProc, nullptr, 0, nullptr);
+    g_marketThread = CreateThread(nullptr, 0, MarketThreadProc, nullptr, 0, nullptr);
+    g_cryptoThread = CreateThread(nullptr, 0, CryptoThreadProc, nullptr, 0, nullptr);
     g_lyricsThread = CreateThread(nullptr, 0, LyricsThreadProc, nullptr, 0, nullptr);
     g_keyboardThread = CreateThread(nullptr, 0, KeyboardThreadProc, nullptr, 0, &g_keyboardThreadId);
     g_mouseThread = CreateThread(nullptr, 0, MouseThreadProc, nullptr, 0, &g_mouseThreadId);
@@ -25614,7 +28679,7 @@ void StopThreads() {
         SetEvent(g_stopEvent);
     }
 
-    HANDLE handles[] = {g_renderThread, g_mediaThread, g_audioThread, g_weatherThread, g_lyricsThread, g_notificationThread, g_keyboardThread, g_mouseThread, g_bluetoothThread};
+    HANDLE handles[] = {g_renderThread, g_mediaThread, g_audioThread, g_weatherThread, g_marketThread, g_cryptoThread, g_lyricsThread, g_notificationThread, g_keyboardThread, g_mouseThread, g_bluetoothThread};
     for (HANDLE handle : handles) {
         if (handle) {
             WaitForSingleObject(handle, 3000);
@@ -25626,6 +28691,8 @@ void StopThreads() {
     g_mediaThread = nullptr;
     g_audioThread = nullptr;
     g_weatherThread = nullptr;
+    g_marketThread = nullptr;
+    g_cryptoThread = nullptr;
     g_lyricsThread = nullptr;
     g_notificationThread = nullptr;
     g_keyboardThread = nullptr;
@@ -25645,6 +28712,14 @@ void StopThreads() {
     if (g_mediaRefreshEvent) {
         CloseHandle(g_mediaRefreshEvent);
         g_mediaRefreshEvent = nullptr;
+    }
+    if (g_marketRefreshEvent) {
+        CloseHandle(g_marketRefreshEvent);
+        g_marketRefreshEvent = nullptr;
+    }
+    if (g_cryptoRefreshEvent) {
+        CloseHandle(g_cryptoRefreshEvent);
+        g_cryptoRefreshEvent = nullptr;
     }
 
     g_running = false;
