@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img src="previews/showcase.gif" alt="Dynamic Island Persian Showcase Preview" width="720" style="border-radius: 10px; margin: 10px;"/>
+  <img src="previews/showcase.gif" alt="Dynamic Island Persian Showcase Preview" width="460" style="border-radius: 10px; margin: 10px;"/>
 </p>
 
 <p align="center">
