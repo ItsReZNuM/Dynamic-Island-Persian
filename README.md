@@ -14,6 +14,10 @@
 </p>
 
 <p align="center">
+  <img src="previews/showcase.gif" alt="Dynamic Island Persian Showcase Preview" width="720" style="border-radius: 10px; margin: 10px;"/>
+</p>
+
+<p align="center">
   <img src="previews/Full-preview-v2.png" alt="Dynamic Island surfaces" width="760" style="border-radius: 8px; margin: 10px;"/>
 </p>
 
