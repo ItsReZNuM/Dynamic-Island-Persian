@@ -132,13 +132,13 @@ Based on **Dynamic Island for Windows v1.4.0** — forked from **[devcode90/Dyna
   - BorderMergedMode: false
     $name: Border-Merged Mode
     $description: Attach the island flush to the top edge of the monitor without a floating gap.
-  - ShapeStyle: default
+  - ShapeStyle: notch
     $name: Island Shape Style
     $description: Change the overall shape of the island (Pill, Windows 11, or macOS Notch).
     $options:
-      - default: Default (Apple Pill)
+      - default: Apple Pill
       - w11: Windows 11 (Rounded Box)
-      - notch: macOS Notch (Top Edge Flush)
+      - notch: macOS Notch (Top Edge Flush, Default)
   - StripMode: false
     $name: Strip mode
     $description: Rests the island as a thin strip that uses almost no resources. Hover over it to open the island in the shape chosen above. Also available in the right-click menu under Shape style.
@@ -749,14 +749,14 @@ Based on **Dynamic Island for Windows v1.4.0** — forked from **[devcode90/Dyna
     $name: Show Crypto 24h mini chart
     $description: Draw the past 24h mini trend chart inside each Crypto card.
   - TodoModule: true
-    $name: Persian To-Do List tab
+    $name: To-Do List tab
     $description: Adds a compact To-Do List tab with checkmarks, add, edit, and delete.
   - TodoFont: "Vazirmatn"
     $name: Persian UI font (To-Do & Market)
     $description: Font family used for Persian text in the To-Do List and Market cards (e.g. Vazirmatn, Vazir, Tahoma). Falls back to an installed Persian font if this one is missing.
   - TodoRtl: false
-    $name: Right-to-left (RTL) To-Do layout
-    $description: Aligns the To-Do List right-to-left (enabled automatically when Language is Persian). Turn off for LTR.
+    $name: Force right-to-left (RTL) To-Do layout
+    $description: Forces RTL To-Do layout even when UI Language is English. When off (default), To-Do is LTR in English and switches to RTL automatically in Persian.
   - TodoPersist: true
     $name: Remember To-Do items (disk)
     $description: Saves your To-Do list in Windhawk mod storage across restarts.
@@ -1577,7 +1577,7 @@ struct Settings {
     bool expandOnHover = true;
     bool autoDpiScale = true;
     bool w11Style = false;
-    bool notchStyle = false;
+    bool notchStyle = true;
     bool stripMode = false;  // thin resting strip, opens on hover (independent of the shape)
     int stripSensitivity = 2;  // 0 = Minimum, 1 = Low, 2 = Medium, 3 = High, 4 = Maximum
     // Color customization
@@ -4223,7 +4223,7 @@ void LoadSettings() {
         Wh_SetIntValue(L"NotchStyleOverride", -1);
     }
     bool baseW11 = EqualsNoCase(shapeStr, L"w11");
-    bool baseNotch = EqualsNoCase(shapeStr, L"notch");
+    bool baseNotch = EqualsNoCase(shapeStr, L"notch") || shapeStr.empty();
 
     const int localW11Style = Wh_GetIntValue(L"W11StyleOverride", -1);
     next.w11Style = localW11Style >= 0 ? (localW11Style != 0) : baseW11;
@@ -15333,6 +15333,7 @@ class Renderer {
         lastVazirFamily_.clear();
         calDayLargeFormat_.Reset();
         calGridFormat_.Reset();
+        calHeaderFormat_.Reset();
         dwriteFactory_.Reset();
         skipTriFull_.Reset();
         skipTriNotch_.Reset();
@@ -15595,6 +15596,7 @@ class Renderer {
         idleDateFormat_ = nullptr;
         calDayLargeFormat_ = nullptr;
         calGridFormat_ = nullptr;
+        calHeaderFormat_ = nullptr;
         timeDashboardFormat_ = nullptr;
         dateDashboardFormat_ = nullptr;
 
@@ -15648,6 +15650,9 @@ class Renderer {
         createFormat(mainFamily, defaultDisplay,
                      DWRITE_FONT_WEIGHT_BOLD, DWRITE_FONT_STYLE_NORMAL,
                      DWRITE_FONT_STRETCH_NORMAL, 14.4f * ts, calGridFormat_);
+        createFormat(mainFamily, defaultDisplay,
+                     DWRITE_FONT_WEIGHT_SEMI_BOLD, DWRITE_FONT_STYLE_NORMAL,
+                     DWRITE_FONT_STRETCH_NORMAL, 11.2f * ts, calHeaderFormat_);
         createFormat(mainFamily, defaultDisplay,
                      DWRITE_FONT_WEIGHT_BOLD, DWRITE_FONT_STYLE_NORMAL,
                      DWRITE_FONT_STRETCH_NORMAL, 56.0f * ts, timeDashboardFormat_);
@@ -15743,6 +15748,11 @@ class Renderer {
             calGridFormat_->SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP);
             calGridFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
             calGridFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+        }
+        if (calHeaderFormat_) {
+            calHeaderFormat_->SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP);
+            calHeaderFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
+            calHeaderFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
         }
         if (timeDashboardFormat_) {
             timeDashboardFormat_->SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP);
@@ -16681,6 +16691,11 @@ class Renderer {
         ComPtr<ID2D1SolidColorBrush> accent;
         target_->CreateSolidColorBrush(accentColor, &accent);
 
+        static constexpr const wchar_t* kEnglishWeekdays[7] = {
+            L"Su", L"Mo", L"Tu", L"We", L"Th", L"Fr", L"Sa"};
+        static constexpr const wchar_t* kPersianWeekdays[7] = {
+            L"\x06CC\x06A9", L"\x062F\x0648", L"\x0633\x0647",
+            L"\x0686\x0647", L"\x067E\x0646", L"\x062C\x0645", L"\x0634\x0646"};
         const int curLang = g_uiLanguage.load(std::memory_order_relaxed);
         if (calendarCachedDate_.wYear != local.wYear || calendarCachedDate_.wMonth != local.wMonth ||
             calendarCachedDate_.wDay != local.wDay ||
@@ -16692,18 +16707,15 @@ class Renderer {
                 calendarCachedMonthName_ = GetJalaliMonthName(jalali.month, fa);
                 calendarCachedWeekdayName_ = GetEnglishWeekdayName(todayDow, fa);
                 calendarCachedFirstDay_ = (settings.firstDayOfWeek < 0) ? 6 : settings.firstDayOfWeek;
-                static const wchar_t* const kEnglishInitials[] = {L"S", L"M", L"T", L"W", L"T", L"F", L"S"};
-                static const wchar_t* const kPersianInitials[] = {L"ی", L"د", L"س", L"چ", L"پ", L"ج", L"ش"};
                 for (int weekday = 0; weekday < 7; ++weekday) {
-                    calendarCachedInitials_[weekday] = fa ? kPersianInitials[weekday] : kEnglishInitials[weekday];
+                    calendarCachedInitials_[weekday] = fa ? kPersianWeekdays[weekday] : kEnglishWeekdays[weekday];
                 }
             } else if (curLang == static_cast<int>(UiLanguage::Persian)) {
                 calendarCachedMonthName_ = GetPersianGregorianMonthName(local.wMonth);
                 calendarCachedWeekdayName_ = GetEnglishWeekdayName(todayDow, true);
                 calendarCachedFirstDay_ = (settings.firstDayOfWeek < 0) ? 6 : settings.firstDayOfWeek;
-                static const wchar_t* const kPersianInitials[] = {L"ی", L"د", L"س", L"چ", L"پ", L"ج", L"ش"};
                 for (int weekday = 0; weekday < 7; ++weekday) {
-                    calendarCachedInitials_[weekday] = kPersianInitials[weekday];
+                    calendarCachedInitials_[weekday] = kPersianWeekdays[weekday];
                 }
             } else {
                 wchar_t monthNameBuf[32] = {};
@@ -16725,7 +16737,6 @@ class Renderer {
                             : 0;
                 }
 
-                static const wchar_t* const kFallbackInitials[] = {L"S", L"M", L"T", L"W", L"T", L"F", L"S"};
                 for (int weekday = 0; weekday < 7; ++weekday) {
                     wchar_t initialBuf[16] = {};
                     const CALTYPE calType = CAL_SSHORTESTDAYNAME1 + static_cast<CALTYPE>((weekday + 6) % 7);
@@ -16733,7 +16744,7 @@ class Renderer {
                         GetCalendarInfoEx(LOCALE_NAME_USER_DEFAULT, CAL_GREGORIAN, nullptr, calType,
                                           initialBuf, ARRAYSIZE(initialBuf), nullptr) > 0
                             ? initialBuf
-                            : kFallbackInitials[weekday];
+                            : kEnglishWeekdays[weekday];
                 }
             }
             calendarCachedFirstDaySetting_ = settings.firstDayOfWeek;
@@ -16807,6 +16818,7 @@ class Renderer {
         const float rowH = (gridBottom - datesTop) / static_cast<float>(rowCount > 0 ? rowCount : 1);
 
         IDWriteTextFormat* gridFmt = calGridFormat_ ? calGridFormat_.Get() : boldTextFormat_.Get();
+        IDWriteTextFormat* headerFmt = calHeaderFormat_ ? calHeaderFormat_.Get() : gridFmt;
 
         // A Persian calendar reads right to left: the first day of the week
         // (Saturday) sits in the rightmost column.
@@ -16817,7 +16829,7 @@ class Renderer {
             const D2D1_RECT_F cell = D2D1::RectF(gridStart + visCol * colW, gridTop,
                                                  gridStart + (visCol + 1) * colW, gridTop + headerH);
             const std::wstring& initial = calendarCachedInitials_[(firstDay + i) % 7];
-            target_->DrawTextW(initial.c_str(), static_cast<UINT32>(initial.size()), gridFmt, cell,
+            target_->DrawTextW(initial.c_str(), static_cast<UINT32>(initial.size()), headerFmt, cell,
                                mutedBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
         }
 
@@ -25264,6 +25276,7 @@ class Renderer {
     ComPtr<IDWriteTextFormat> vazirBoldFormat_;
     ComPtr<IDWriteTextFormat> calDayLargeFormat_;
     ComPtr<IDWriteTextFormat> calGridFormat_;
+    ComPtr<IDWriteTextFormat> calHeaderFormat_;
     ComPtr<IDWriteTextFormat> timeDashboardFormat_;
     ComPtr<IDWriteTextFormat> dateDashboardFormat_;
     ComPtr<ID2D1SolidColorBrush> accentBrush_;
