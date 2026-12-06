@@ -4,6 +4,21 @@ All notable changes, enhancements, and bug fixes for **Dynamic Island for Window
 
 ---
 
+## [Unreleased] — Persian edition fixes
+
+### 🐛 Fixes
+
+- **No crash on unload or reload:** Market, Crypto, Weather and Lyrics threads made blocking WinHTTP requests of up to ~20 s, but `StopThreads` only waits 3 s per thread before the DLL is unloaded. In-flight requests are now tracked and closed on shutdown, so every worker exits right away.
+- **To-Do edit index stays correct:** deleting a row or using "Clear" while the input box was open could save the edited text over a different task. The edit now follows its own item, and closes if that item is removed.
+- **Persian font actually applies:** the default `Vazir` family is not what current Vazir releases install (`Vazirmatn`), and DirectWrite silently fell back to the system font. The installed family is now resolved (Vazirmatn → Vazir → Sahel → Shabnam → Tahoma), and the default is `Vazirmatn`.
+- **Persian digits in timer presets:** `۵،۱۵،۲۵،۵۰` typed on a Persian keyboard was read as zeros and fell back to defaults. Persian/Arabic-Indic digits and `،` are now accepted.
+- **RTL arrow keys:** Left/Right in a right-to-left To-Do draft moved the caret the opposite way on screen.
+- **Calendar reads right-to-left in Persian:** Saturday is now the rightmost column.
+- **Friday-only weekend** applies only in Jalali or Persian mode, not to Gregorian calendars.
+- **Market cards:** the 18k gold and 100-soot cards are only built when enabled, and Toman prices use the Persian thousands separator (`٬`) in Persian UI.
+
+---
+
 ## [1.4.0] — 2026-10-20
 
 ### ✨ New Features
