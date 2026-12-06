@@ -751,9 +751,9 @@ Based on **Dynamic Island for Windows v1.4.0** — forked from **[devcode90/Dyna
   - TodoModule: true
     $name: Persian To-Do List tab
     $description: Adds a compact To-Do List tab with checkmarks, add, edit, and delete.
-  - TodoFont: "Vazir"
+  - TodoFont: "Vazirmatn"
     $name: Persian UI font (To-Do & Market)
-    $description: Font family used for Persian text in the To-Do List and Market cards (e.g. Vazir, Tahoma).
+    $description: Font family used for Persian text in the To-Do List and Market cards (e.g. Vazirmatn, Vazir, Tahoma). Falls back to an installed Persian font if this one is missing.
   - TodoRtl: false
     $name: Right-to-left (RTL) To-Do layout
     $description: Aligns the To-Do List right-to-left (enabled automatically when Language is Persian). Turn off for LTR.
@@ -1685,7 +1685,7 @@ struct Settings {
     bool cryptoShowChangePct = true;
     bool cryptoShowSparkline = true;
     bool todoModule = true;
-    std::wstring todoFont = L"Vazir";
+    std::wstring todoFont = L"Vazirmatn";
     bool todoRtl = false;
     bool todoPersist = true;
 };
@@ -2592,6 +2592,15 @@ inline std::wstring LocDigits(std::wstring text) {
     return IsPersianUi() ? ToPersianDigits(std::move(text)) : text;
 }
 
+// LocDigits plus the Persian thousands separator (U+066C) for grouped numbers.
+inline std::wstring LocThousands(std::wstring text) {
+    if (!IsPersianUi()) return text;
+    for (wchar_t& ch : text) {
+        if (ch == L',') ch = 0x066C;
+    }
+    return ToPersianDigits(std::move(text));
+}
+
 inline bool UseTodoRtl(const Settings& s) {
     return s.todoRtl || IsPersianUi();
 }
@@ -3343,9 +3352,26 @@ bool DidSettingChangeSinceLastRun(PCWSTR storageKey, const std::wstring& current
     return false;
 }
 
+// Maps Persian (U+06F0..U+06F9) and Arabic-Indic (U+0660..U+0669) digits to
+// ASCII and the Persian/Arabic comma (U+060C) and semicolon (U+061B) to ','.
+// A Persian keyboard types these by default, and _wtoi would read "۲۵" as 0.
+std::wstring NormalizeNumericInput(std::wstring text) {
+    for (wchar_t& ch : text) {
+        if (ch >= 0x06F0 && ch <= 0x06F9) {
+            ch = static_cast<wchar_t>(L'0' + (ch - 0x06F0));
+        } else if (ch >= 0x0660 && ch <= 0x0669) {
+            ch = static_cast<wchar_t>(L'0' + (ch - 0x0660));
+        } else if (ch == 0x060C || ch == 0x061B) {
+            ch = L',';
+        }
+    }
+    return text;
+}
+
 template <size_t N>
-void ParseTimerPresetMinutes(const std::wstring& csv, int minVal, int maxVal,
+void ParseTimerPresetMinutes(const std::wstring& rawCsv, int minVal, int maxVal,
                              const std::array<int, N>& defaults, std::array<int, N>& out) {
+    const std::wstring csv = NormalizeNumericInput(rawCsv);
     out = defaults;
     std::vector<int> parsed;
     parsed.reserve(N);
@@ -3885,12 +3911,12 @@ void LoadSettings() {
     next.timerFocusMinutes = ClampInt(Wh_GetIntSetting(L"Custom.TimerFocusMinutes"), 1, 180);
     next.timerBreakMinutes = ClampInt(Wh_GetIntSetting(L"Custom.TimerBreakMinutes"), 1, 60);
     {
-        const std::wstring fp = GetStringSettingCopy(L"Custom.TimerFocusPresets");
+        const std::wstring fp = NormalizeNumericInput(GetStringSettingCopy(L"Custom.TimerFocusPresets"));
         ParseTimerPresetMinutes(fp, 1, 180, {5, 15, 25, 50}, next.timerFocusPresets);
         if ((fp.empty() || fp == L"5,15,25,50") && next.timerFocusMinutes != 25) {
             next.timerFocusPresets[2] = next.timerFocusMinutes;
         }
-        const std::wstring bp = GetStringSettingCopy(L"Custom.TimerBreakPresets");
+        const std::wstring bp = NormalizeNumericInput(GetStringSettingCopy(L"Custom.TimerBreakPresets"));
         ParseTimerPresetMinutes(bp, 1, 60, {5, 15}, next.timerBreakPresets);
         if ((bp.empty() || bp == L"5,15") && next.timerBreakMinutes != 5) {
             next.timerBreakPresets[0] = next.timerBreakMinutes;
@@ -3919,7 +3945,7 @@ void LoadSettings() {
     next.todoModule = Wh_GetIntSetting(L"Custom.TodoModule") != 0;
     next.todoFont = GetStringSettingCopy(L"Custom.TodoFont");
     if (next.todoFont.empty()) {
-        next.todoFont = L"Vazir";
+        next.todoFont = L"Vazirmatn";
     }
     next.todoRtl = Wh_GetIntSetting(L"Custom.TodoRtl") != 0;
     next.todoPersist = Wh_GetIntSetting(L"Custom.TodoPersist") != 0;
@@ -7728,9 +7754,58 @@ struct HttpResult {
     }
 };
 
+// In-flight WinHTTP request handles. Worker threads (market, crypto, weather,
+// lyrics...) make blocking requests with timeouts of up to ~20 s, while
+// StopThreads only waits 3 s per thread before the mod DLL is unloaded. A thread
+// still inside WinHttpReceiveResponse at that point would resume in unmapped
+// code and crash windhawk.exe. StopThreads closes every registered handle, which
+// makes the blocking call fail immediately, and once shutdown has begun no new
+// request is started.
+std::mutex g_httpInflightMutex;
+std::vector<HINTERNET> g_httpInflight;
+bool g_httpShuttingDown = false;
+
+// Registers a request handle. Returns false (and closes it) during shutdown.
+bool RegisterInflightRequest(HINTERNET hRequest) {
+    std::lock_guard lock(g_httpInflightMutex);
+    if (g_httpShuttingDown) {
+        WinHttpCloseHandle(hRequest);
+        return false;
+    }
+    g_httpInflight.push_back(hRequest);
+    return true;
+}
+
+// Unregisters and closes a request handle, unless StopThreads already closed it.
+void ReleaseInflightRequest(HINTERNET hRequest) {
+    std::lock_guard lock(g_httpInflightMutex);
+    const auto it = std::find(g_httpInflight.begin(), g_httpInflight.end(), hRequest);
+    if (it != g_httpInflight.end()) {
+        g_httpInflight.erase(it);
+        WinHttpCloseHandle(hRequest);
+    }
+}
+
+bool IsHttpShuttingDown() {
+    std::lock_guard lock(g_httpInflightMutex);
+    return g_httpShuttingDown;
+}
+
+void AbortInflightRequests() {
+    std::lock_guard lock(g_httpInflightMutex);
+    g_httpShuttingDown = true;
+    for (HINTERNET h : g_httpInflight) {
+        WinHttpCloseHandle(h);
+    }
+    g_httpInflight.clear();
+}
+
 HttpResult HttpGetEx(const wchar_t* host, const wchar_t* path, bool https, const wchar_t* userAgent,
                      DWORD connectTimeoutMs = 8000, DWORD readTimeoutMs = 15000) {
     HttpResult result;
+    if (IsHttpShuttingDown()) {
+        return result;
+    }
     HINTERNET hSession = WinHttpOpen(userAgent, WINHTTP_ACCESS_TYPE_DEFAULT_PROXY,
                                      WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0);
     if (!hSession) {
@@ -7744,6 +7819,9 @@ HttpResult HttpGetEx(const wchar_t* host, const wchar_t* path, bool https, const
         HINTERNET hRequest = WinHttpOpenRequest(hConnect, L"GET", path, nullptr, WINHTTP_NO_REFERER,
                                                 WINHTTP_DEFAULT_ACCEPT_TYPES,
                                                 https ? WINHTTP_FLAG_SECURE : 0);
+        if (hRequest && !RegisterInflightRequest(hRequest)) {
+            hRequest = nullptr;
+        }
         if (hRequest) {
             if (WinHttpSendRequest(hRequest, WINHTTP_NO_ADDITIONAL_HEADERS, 0,
                                    WINHTTP_NO_REQUEST_DATA, 0, 0, 0) &&
@@ -7782,7 +7860,7 @@ HttpResult HttpGetEx(const wchar_t* host, const wchar_t* path, bool https, const
                     }
                 }
             }
-            WinHttpCloseHandle(hRequest);
+            ReleaseInflightRequest(hRequest);
         }
         WinHttpCloseHandle(hConnect);
     }
@@ -8383,13 +8461,16 @@ DWORD WINAPI MarketThreadProc(void*) {
     while (WaitForSingleObject(g_stopEvent, 0) == WAIT_TIMEOUT) {
         bool enabled = true;
         int refreshMin = 10;
-        bool needDollar = true, needGold = true, needBahar = true, needNim = true, needRob = true;
+        bool needDollar = true, needGold = true, needGold18Card = true, needSoot = true;
+        bool needBahar = true, needNim = true, needRob = true;
         {
             std::lock_guard lock(g_settingsMutex);
             enabled = g_settings.marketModule;
             refreshMin = std::max(1, g_settings.marketRefreshMinutes);
             needDollar = g_settings.marketShowDollar;
-            needGold = g_settings.marketShowGold18 || g_settings.marketShowSoot100;
+            needGold18Card = g_settings.marketShowGold18;
+            needSoot = g_settings.marketShowSoot100;
+            needGold = needGold18Card || needSoot;  // 100-soot is derived from the 18k gram price
             needBahar = g_settings.marketShowBaharCoin;
             needNim = g_settings.marketShowHalfCoin;
             needRob = g_settings.marketShowQuarterCoin;
@@ -8500,7 +8581,9 @@ DWORD WINAPI MarketThreadProc(void*) {
         MarketAsset gold18;
         if (needGold) {
             gold18 = buildTgjuAsset(L"geram18", L"18k Gold", "geram18");
-            assets.push_back(gold18);
+            if (needGold18Card) {
+                assets.push_back(gold18);
+            }
         }
         if (needBahar) {
             assets.push_back(buildTgjuAsset(L"sekeb", L"Bahar Azadi Coin", "sekeb"));
@@ -8511,7 +8594,7 @@ DWORD WINAPI MarketThreadProc(void*) {
         if (needRob) {
             assets.push_back(buildTgjuAsset(L"rob", L"Quarter Coin", "rob"));
         }
-        if (needGold) {
+        if (needSoot) {
             MarketAsset soot100;
             soot100.id = L"soot100";
             soot100.label = L"100-Soot Coin";
@@ -13321,6 +13404,9 @@ HttpResult HttpPostJson(const wchar_t* host, const std::wstring& path, const std
         HINTERNET hRequest = WinHttpOpenRequest(hConnect, L"POST", path.c_str(), nullptr,
                                                 WINHTTP_NO_REFERER, WINHTTP_DEFAULT_ACCEPT_TYPES,
                                                 WINHTTP_FLAG_SECURE);
+        if (hRequest && !RegisterInflightRequest(hRequest)) {
+            hRequest = nullptr;
+        }
         if (hRequest) {
             if (WinHttpSendRequest(hRequest, headers, static_cast<DWORD>(-1L),
                                    const_cast<char*>(body.data()), static_cast<DWORD>(body.size()),
@@ -13349,7 +13435,7 @@ HttpResult HttpPostJson(const wchar_t* host, const std::wstring& path, const std
                     }
                 }
             }
-            WinHttpCloseHandle(hRequest);
+            ReleaseInflightRequest(hRequest);
         }
         WinHttpCloseHandle(hConnect);
     }
@@ -13809,6 +13895,12 @@ void InsertIntoTodoDraft(std::wstring s) {
 bool HandleTodoKeyDown(HWND hwnd, WPARAM vk) {
     if (!g_todoUi.editing) return false;
     const bool ctrl = (GetKeyState(VK_CONTROL) & 0x8000) != 0;
+    // The caret moves in logical (string) order. In a right-to-left draft the
+    // start of the string is on the visual right, so the arrow keys swap to keep
+    // the caret moving in the direction of the pressed arrow.
+    if ((vk == VK_LEFT || vk == VK_RIGHT) && UseTodoRtl(g_settings)) {
+        vk = (vk == VK_LEFT) ? VK_RIGHT : VK_LEFT;
+    }
     switch (vk) {
         case VK_ESCAPE:
             EndTodoInputSession(hwnd);
@@ -15707,13 +15799,44 @@ class Renderer {
     std::wstring lastVazirFamily_;
     float lastVazirScale_ = 0.0f;
     bool lastVazirRtl_ = true;
+    // CreateTextFormat succeeds even for a family that is not installed (the
+    // font is only resolved at layout time), so a missing "Vazir" used to fall
+    // back silently to the system UI font. Current Vazir releases install as
+    // "Vazirmatn", so probe the installed families and pick the first that exists.
+    std::wstring ResolveInstalledPersianFamily(const std::wstring& preferred) {
+        ComPtr<IDWriteFontCollection> fonts;
+        if (!dwriteFactory_ || FAILED(dwriteFactory_->GetSystemFontCollection(&fonts, FALSE)) || !fonts) {
+            return preferred;
+        }
+        auto installed = [&](const wchar_t* name) {
+            UINT32 index = 0;
+            BOOL exists = FALSE;
+            return name && *name && SUCCEEDED(fonts->FindFamilyName(name, &index, &exists)) && exists;
+        };
+        if (installed(preferred.c_str())) {
+            return preferred;
+        }
+        static constexpr const wchar_t* kFallbacks[] = {
+            L"Vazirmatn", L"Vazir", L"Vazirmatn RD", L"Sahel", L"Shabnam", L"Tahoma"};
+        for (const wchar_t* name : kFallbacks) {
+            if (installed(name)) {
+                Wh_Log(L"Persian font '%s' is not installed; using '%s'.", preferred.c_str(), name);
+                return name;
+            }
+        }
+        return preferred;
+    }
+
+    std::wstring lastVazirRequested_;
     void EnsureVazirFormats(const std::wstring& family, float textScale, bool rtl = true) {
-        const std::wstring targetFamily = family.empty() ? L"Vazir" : family;
+        const std::wstring requested = family.empty() ? L"Vazirmatn" : family;
         const float ts = Clamp(textScale, 0.7f, 1.6f);
-        if (vazirTextFormat_ && targetFamily == lastVazirFamily_ &&
+        if (vazirTextFormat_ && requested == lastVazirRequested_ &&
             std::abs(ts - lastVazirScale_) < 0.001f && rtl == lastVazirRtl_) {
             return;
         }
+        const std::wstring targetFamily = ResolveInstalledPersianFamily(requested);
+        lastVazirRequested_ = requested;
         vazirTextFormat_.Reset();
         vazirSmallFormat_.Reset();
         vazirBoldFormat_.Reset();
@@ -16685,10 +16808,14 @@ class Renderer {
 
         IDWriteTextFormat* gridFmt = calGridFormat_ ? calGridFormat_.Get() : boldTextFormat_.Get();
 
+        // A Persian calendar reads right to left: the first day of the week
+        // (Saturday) sits in the rightmost column.
+        const bool rtlGrid = (curLang == static_cast<int>(UiLanguage::Persian));
         mutedBrush_->SetOpacity(0.55f);
         for (int i = 0; i < 7; ++i) {
-            const D2D1_RECT_F cell = D2D1::RectF(gridStart + i * colW, gridTop,
-                                                 gridStart + (i + 1) * colW, gridTop + headerH);
+            const int visCol = rtlGrid ? (6 - i) : i;
+            const D2D1_RECT_F cell = D2D1::RectF(gridStart + visCol * colW, gridTop,
+                                                 gridStart + (visCol + 1) * colW, gridTop + headerH);
             const std::wstring& initial = calendarCachedInitials_[(firstDay + i) % 7];
             target_->DrawTextW(initial.c_str(), static_cast<UINT32>(initial.size()), gridFmt, cell,
                                mutedBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
@@ -16706,15 +16833,20 @@ class Renderer {
 
         const float markerR = std::min(colW, rowH) * 0.5f - 1.5f * scale;
 
+        // Friday-only weekends are an Iranian convention; outside Jalali/Persian
+        // mode the regular Saturday + Sunday weekend applies.
+        const bool fridayOnlyWeekend = settings.jalaliWeekendFridayOnly &&
+                                       (useJalali || curLang == static_cast<int>(UiLanguage::Persian));
         int row = 0;
         int col = startDayIdx;
         for (int d = 1; d <= monthDays; ++d) {
-            const D2D1_RECT_F cell = D2D1::RectF(gridStart + col * colW, datesTop + row * rowH,
-                                                 gridStart + (col + 1) * colW, datesTop + (row + 1) * rowH);
+            const int visCol = rtlGrid ? (6 - col) : col;
+            const D2D1_RECT_F cell = D2D1::RectF(gridStart + visCol * colW, datesTop + row * rowH,
+                                                 gridStart + (visCol + 1) * colW, datesTop + (row + 1) * rowH);
             const std::wstring dayText = LocDigits(std::to_wstring(d));
             const int weekday = (firstDay + col) % 7;
-            const bool isWeekend = settings.jalaliWeekendFridayOnly ? (weekday == 5)
-                                                                    : (weekday == 0 || weekday == 6);
+            const bool isWeekend = fridayOnlyWeekend ? (weekday == 5)
+                                                     : (weekday == 0 || weekday == 6);
 
             if (d == dispDay) {
                 target_->FillEllipse(
@@ -18208,7 +18340,7 @@ class Renderer {
             }
 
             const std::wstring priceStr = (a.priceToman > 0)
-                ? LocDigits(MarketParser::FormatWithCommas(a.priceToman))
+                ? LocThousands(MarketParser::FormatWithCommas(a.priceToman))
                 : std::wstring(L"--");
             if (smallTextFormat_) {
                 smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_TRAILING);
@@ -18297,7 +18429,7 @@ class Renderer {
                 const bool showToman = settings.cryptoShowToman;
                 const std::wstring usdStr = CryptoParser::FormatUsdPrice(a.priceUsd);
                 const std::wstring tomanStr = (a.priceToman > 0)
-                    ? LocDigits(MarketParser::FormatWithCommas(a.priceToman) + (IsPersianUi() ? L" \x062A" : L" T"))
+                    ? LocThousands(MarketParser::FormatWithCommas(a.priceToman) + (IsPersianUi() ? L" \x062A" : L" T"))
                     : std::wstring(L"--");
 
                 if (showUsd && showToman) {
@@ -27593,13 +27725,32 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                     if (act == -2) {
                         BeginTodoInputSession(hwnd, -1, L"");
                     } else if (act == -3) {
+                        bool editedItemRemoved = false;
                         {
                             std::lock_guard lock(g_stateMutex);
                             auto& items = g_state.todoItems;
+                            // Keep an open edit pointing at the same item: count the
+                            // done items removed above it, or drop the edit if the
+                            // item being edited is itself removed.
+                            const int editIdx = g_todoUi.editing ? g_todoUi.editIndex : -1;
+                            if (editIdx >= 0 && editIdx < static_cast<int>(items.size())) {
+                                if (items[static_cast<size_t>(editIdx)].done) {
+                                    editedItemRemoved = true;
+                                } else {
+                                    int removedAbove = 0;
+                                    for (int i = 0; i < editIdx; ++i) {
+                                        if (items[static_cast<size_t>(i)].done) ++removedAbove;
+                                    }
+                                    g_todoUi.editIndex = editIdx - removedAbove;
+                                }
+                            }
                             items.erase(std::remove_if(items.begin(), items.end(),
                                                        [](const TodoItem& t) { return t.done; }),
                                         items.end());
                             g_todoUi.scrollOffset = 0;
+                        }
+                        if (editedItemRemoved) {
+                            EndTodoInputSession(hwnd);
                         }
                         SaveTodos();
                     } else if (act == -4) {
@@ -27619,12 +27770,23 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                         const int idx = ClampInt(g_todoUi.scrollOffset, 0, maxOff) + vis;
                         std::wstring editSeed;
                         bool saveNow = false;
+                        bool editedItemRemoved = false;
                         {
                             std::lock_guard lock(g_stateMutex);
                             if (idx >= 0 && idx < static_cast<int>(g_state.todoItems.size())) {
                                 if (kind == 2) {
                                     g_state.todoItems.erase(g_state.todoItems.begin() + idx);
                                     saveNow = true;
+                                    // An open edit must keep pointing at its own item:
+                                    // shift it up if a row above was removed, and end
+                                    // it if the edited row itself was deleted.
+                                    if (g_todoUi.editing && g_todoUi.editIndex >= 0) {
+                                        if (idx == g_todoUi.editIndex) {
+                                            editedItemRemoved = true;
+                                        } else if (idx < g_todoUi.editIndex) {
+                                            --g_todoUi.editIndex;
+                                        }
+                                    }
                                 } else if (kind == 1) {
                                     editSeed = g_state.todoItems[static_cast<size_t>(idx)].text;
                                 } else {
@@ -27633,6 +27795,9 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                                     saveNow = true;
                                 }
                             }
+                        }
+                        if (editedItemRemoved) {
+                            EndTodoInputSession(hwnd);
                         }
                         if (kind == 1 && !editSeed.empty()) {
                             BeginTodoInputSession(hwnd, idx, editSeed);
@@ -29048,6 +29213,10 @@ DWORD WINAPI RenderThreadProc(void*) {
 
 
 bool StartThreads() {
+    {
+        std::lock_guard lock(g_httpInflightMutex);
+        g_httpShuttingDown = false;
+    }
     g_stopEvent = CreateEventW(nullptr, TRUE, FALSE, nullptr);
     g_weatherWakeEvent = CreateEventW(nullptr, FALSE, FALSE, nullptr);
     g_mediaRefreshEvent = CreateEventW(nullptr, FALSE, FALSE, nullptr);
@@ -29092,6 +29261,9 @@ void StopThreads() {
     if (g_stopEvent) {
         SetEvent(g_stopEvent);
     }
+    // Break worker threads out of blocking WinHTTP calls so they exit within the
+    // join timeout below instead of running on after the DLL is unloaded.
+    AbortInflightRequests();
 
     HANDLE handles[] = {g_renderThread, g_mediaThread, g_audioThread, g_weatherThread, g_marketThread, g_cryptoThread, g_lyricsThread, g_notificationThread, g_keyboardThread, g_mouseThread, g_bluetoothThread};
     for (HANDLE handle : handles) {
