@@ -4,18 +4,25 @@ All notable changes, enhancements, and bug fixes for **Dynamic Island for Window
 
 ---
 
-## [Unreleased] — Persian edition fixes
+## [1.1.0] — 2026-12-06
+
+### ✨ Improvements
+
+- **Default macOS Notch shape:** `Appearance.ShapeStyle` now defaults to `notch` (`macOS Notch`) out of the box (still switchable to Apple Pill or Windows 11 in Settings or the right-click menu).
+- **2-letter calendar weekday headers:** English weekday headers now use `Su`, `Mo`, `Tu`, `We`, `Th`, `Fr`, `Sa` (with a dedicated `calHeaderFormat_` header text format) and Persian UI uses distinct 2-letter abbreviations (`یک`, `دو`, `سه`, `چه`, `پن`, `جم`, `شن`) so Saturday and Sunday remain clearly distinguishable.
+- **To-Do LTR / Auto-RTL alignment:** Kept To-Do left-to-right (`TodoRtl: false`) while UI language is English, switching automatically to right-to-left when Persian is selected.
+- **Documentation & Project Memory:** Added `AGENTS.md` persistent architecture/release memory and `previews/showcase.gif` preview banner in `README.md`.
 
 ### 🐛 Fixes
 
-- **No crash on unload or reload:** Market, Crypto, Weather and Lyrics threads made blocking WinHTTP requests of up to ~20 s, but `StopThreads` only waits 3 s per thread before the DLL is unloaded. In-flight requests are now tracked and closed on shutdown, so every worker exits right away.
-- **To-Do edit index stays correct:** deleting a row or using "Clear" while the input box was open could save the edited text over a different task. The edit now follows its own item, and closes if that item is removed.
-- **Persian font actually applies:** the default `Vazir` family is not what current Vazir releases install (`Vazirmatn`), and DirectWrite silently fell back to the system font. The installed family is now resolved (Vazirmatn → Vazir → Sahel → Shabnam → Tahoma), and the default is `Vazirmatn`.
-- **Persian digits in timer presets:** `۵،۱۵،۲۵،۵۰` typed on a Persian keyboard was read as zeros and fell back to defaults. Persian/Arabic-Indic digits and `،` are now accepted.
-- **RTL arrow keys:** Left/Right in a right-to-left To-Do draft moved the caret the opposite way on screen.
-- **Calendar reads right-to-left in Persian:** Saturday is now the rightmost column.
-- **Friday-only weekend** applies only in Jalali or Persian mode, not to Gregorian calendars.
-- **Market cards:** the 18k gold and 100-soot cards are only built when enabled, and Toman prices use the Persian thousands separator (`٬`) in Persian UI.
+- **No crash on unload or reload (#1):** Market, Crypto, Weather and Lyrics threads made blocking WinHTTP requests of up to ~20 s, but `StopThreads` only waits 3 s per thread before the DLL is unloaded. In-flight requests (`HttpGetEx` & `HttpPostJson`) are now tracked and closed on shutdown (`AbortInflightRequests`), so every worker exits right away.
+- **To-Do edit index stays correct (#1):** deleting a row or using "Clear" while the input box was open could save the edited text over a different task. The edit now follows its own item, and closes if that item is removed.
+- **Persian font actually applies (#1):** the default `Vazir` family is not what current Vazir releases install (`Vazirmatn`), and DirectWrite silently fell back to the system font. The installed family is now resolved (Vazirmatn → Vazir → Vazirmatn RD → Sahel → Shabnam → Tahoma), and the default is `Vazirmatn`.
+- **Persian digits in timer presets (#1):** `۵،۱۵،۲۵،۵۰` typed on a Persian keyboard was read as zeros and fell back to defaults. Persian/Arabic-Indic digits and `،`/`؛` are now accepted.
+- **RTL arrow keys (#1):** Left/Right in a right-to-left To-Do draft moved the caret the opposite way on screen.
+- **Calendar reads right-to-left in Persian (#1):** Saturday is now the rightmost column.
+- **Friday-only weekend (#1)** applies only in Jalali or Persian mode, not to Gregorian calendars.
+- **Market cards (#1):** the 18k gold and 100-soot cards are only built when enabled, and Toman prices use the Persian thousands separator (`٬`) in Persian UI.
 
 ---
 

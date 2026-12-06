@@ -2,7 +2,7 @@
 // @id              dynamic-island-persian
 // @name            Dynamic Island Persian
 // @description     Persian & Iranian edition of Dynamic Island for Windows with Jalali calendar, live Toman Market & Crypto tickers, Focus Timer, RTL To-Do list, and full customization.
-// @version         1.0.0
+// @version         1.1.0
 // @author          ItsReZNuM
 // @github          https://github.com/ItsReZNuM
 // @homepage        https://reznum.ir
