@@ -4,6 +4,18 @@ All notable changes, enhancements, and bug fixes for **Dynamic Island for Window
 
 ---
 
+## [1.2.1] — 2026-12-07
+
+### ✨ Improvements
+
+- **Neutral `Glass` material (`TranslucentStartMenu`-inspired):** Switched the `Glass` preset (`ThemePreset::Glass`) to neutral `#323232` (`#E2E6EE` secondary text, `#FFFFFF38` border) with lighter DWM `Blur` defaults (`0.08f` fill opacity, `0.145f` tint) and softer top specular sheen (`FillGlassSheen`), while disabling colored `FillSurfaceDepth` and `FillAccentBloom` washes on `Glass` (`isNeutralGlass`) so desktop colors show through cleanly in both collapsed and hover-expanded views.
+
+### 🐛 Fixes
+
+- **Smooth `Transparency` curve for `Glass`:** Tuned `backdropFillAlpha` scaling (`0.92 * pow(t, 2.7)` across `35–100%` `Transparency`) so changing transparency smoothly controls glass opacity from clear to dark without tinting or dimming foreground text.
+
+---
+
 ## [1.2.0] — 2026-12-07
 
 ### ✨ New Features
