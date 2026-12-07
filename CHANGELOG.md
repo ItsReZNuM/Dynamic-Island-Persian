@@ -4,6 +4,18 @@ All notable changes, enhancements, and bug fixes for **Dynamic Island for Window
 
 ---
 
+## [1.2.0] — 2026-12-07
+
+### ✨ New Features
+
+- **Translucent `Glass` theme preset:** Added `Glass` (`ThemePreset::Glass`) to both Windhawk Mod Settings (`Colors & Theming > Theme preset`) and the right-click `Theme` menu. Automatically enables lighter DWM `Blur` (`kAccentEnableBlurBehind`) with a soft translucent slate-glass base (`#161E2C`), frosted top specular highlight (`FillGlassSheen`), translucent white border (`#FFFFFF44`), and boosted inner card readability (`BuildMaterialTokens`) so desktop colors blend naturally through the island.
+
+### 🐛 Fixes
+
+- **Glass `Transparency` control:** Adjusting right-click `Transparency` (`100%` / `85%` / `70%` / `55%`) or `Themes.PillOpacity` (`35–100%`) now scales the Glass fill and DWM tint density directly instead of dimming foreground white text over the DWM backdrop.
+
+---
+
 ## [1.1.0] — 2026-12-06
 
 ### ✨ Improvements
