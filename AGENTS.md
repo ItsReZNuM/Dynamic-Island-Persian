@@ -12,7 +12,7 @@ Persistent engineering memory, architecture notes, and release/version-control r
 - **Primary Repo (Source of Truth):** `ItsReZNuM/Dynamic-Island-Persian` (`main`)
   - `dynamic-island-persian.wh.cpp` — single-file Windhawk tool mod (`@include windhawk.exe`, C++23, Direct2D/DirectWrite/DWM/WinHTTP/WinRT).
   - `README.md` — bilingual Persian + English documentation and showcase previews (`previews/showcase.gif` width `460`, etc.).
-  - `CHANGELOG.md` — SemVer changelog (`1.0.0`, `1.1.0`, plus historical upstream `1.4.0` section).
+  - `CHANGELOG.md` — SemVer changelog (`1.0.0`, `1.1.0`, `1.2.0`, plus historical upstream `1.4.0` section).
   - `previews/` — static screenshots, `blur.mp4`/`blur.gif`, and `showcase.gif` (`420x228`, 25 fps, 32 colors, `14.43 MB` seamless pan).
 - **Windhawk Submission Fork:** `ItsReZNuM/windhawk-mods` (`main`, tracks `mods/dynamic-island-persian.wh.cpp`)
   - Submitted to [`ramensoftware/windhawk-mods#8320`](https://github.com/ramensoftware/windhawk-mods/pull/8320).
@@ -25,6 +25,7 @@ Persistent engineering memory, architecture notes, and release/version-control r
 
 ### Defaults & UI Shape
 - **Default Shape:** `Appearance.ShapeStyle: notch` (`Settings::notchStyle = true` — macOS Notch, top-edge flush; auto-disabled when anchored at bottom). Users can switch between `notch`, `default` (Apple Pill), and `w11` in Settings or right-click menu.
+- **Glass Theme (`ThemePreset::Glass`, index `8`, `#161E2C` / `#DCE7F7` / `#FFFFFF44`):** Appended before `Custom` (`9`). Auto-enables `BackdropMaterial::Blur` (`kAccentEnableBlurBehind`) when `BackdropMaterial` is `none` so background colors show clearly behind frosted glass with top `FillGlassSheen`. Right-click `Transparency` / `Themes.PillOpacity` scales `backdropFillAlpha` (`0.88 * pow(t, 2.7)`, default `0.09f`) and `backdropTint` (`0.05..0.70`, default `0.18f`) while keeping `renderSettings.pillOpacity = 1.0f` when DWM Blur is active so foreground text/icons never dim.
 - **Default Language:** `Modules.Language: en` (`en` default for global catalog compliance; supports `fa` and `auto` via `GetUserDefaultUILanguage()`). Right-click context menu includes **`Language / زبان`** submenu (`kLangMenuIdBase = 70`, persisted per-install via `LanguageOverride` until Settings `Modules.Language` changes).
 - **Default Weather City:** `Tehran` (blank falls back to `wttr.in` IP geolocation).
 
