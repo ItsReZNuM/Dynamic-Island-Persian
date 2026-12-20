@@ -108,7 +108,7 @@
 در این نسخه تقریباً **تمامی بخش‌ها** به صورت جداگانه قابل خاموش یا تنظیم هستند:
 - **خاموش کردن هر تب داشبورد:** ساعت (`ClockTab`)، تقویم (`CalendarModule`)، آب‌وهوا (`WeatherTab`)، مانیتور سخت‌افزار (`HardwareMonitorModule` + تک‌تک کارت‌های CPU/RAM/GPU/Disk/Network)، قفسه فایل (`FileTrayModule`)، تایمر تمرکز (`TimerTab`)، بازار ارز و طلا (`MarketModule`)، کریپتو (`CryptoModule`)، لیست کارها (`TodoModule`) و لیریک (`Lyrics`).
 - **خاموش کردن بخش‌های حالت جمع‌شده:** ساعت جمع‌شده (`ClockCollapsed`)، تاریخ بالای ساعت (`CollapsedPillDate`)، آب‌وهوای جمع‌شده (`WeatherCollapsed`)، ساعت کنار پخش موسیقی (`MediaPillClock`) و تایمر جمع‌شده (`TimerShowCollapsed`).
-- **خاموش کردن تمامی اعلان‌ها و پاپ‌آپ‌ها:** نوتیفیکیشن‌های ویندوز (`Notifications`)، هشدار اتصال/قطع USB (`UsbIndicator`)، کلیپ‌بورد (`Clipboard`)، ولوم (`Volume`)، روشنایی (`Brightness`)، Caps/Num Lock (`CapsLock`)، باتری (`Battery`)، بلوتوث (`BluetoothIndicator`)، Do Not Disturb، نوار پیشرفت (`Progress`)، نقاط حریم خصوصی دوربین/میکروفون (`PrivacyDots` / `PrivacyDotsMic` / `PrivacyDotsCam`) و حتی **نقطه‌های صفحه‌بندی کنار جزیره** (`ShowTabPagination`).
+- **خاموش کردن تمامی اعلان‌ها و پاپ‌آپ‌ها:** نوتیفیکیشن‌های ویندوز (`Notifications`)، هشدار اتصال/قطع USB (`UsbIndicator`)، کلیپ‌بورد (`Clipboard`)، ولوم (`Volume`)، روشنایی (`Brightness`)، Caps/Num Lock (`CapsLock`)، نشانگر تغییر زبان کیبورد (`KeyboardLayout`)، اعلان قطع/وصل اینترنت (`NetworkIndicator`)، باتری (`Battery`)، بلوتوث (`BluetoothIndicator`)، نوار پیشرفت (`Progress`)، نقاط حریم خصوصی دوربین/میکروفون (`PrivacyDots` / `PrivacyDotsMic` / `PrivacyDotsCam`) و حتی **نقطه‌های صفحه‌بندی کنار جزیره** (`ShowTabPagination`).
 
 ---
 
@@ -195,7 +195,7 @@
 - 📖 **Quick Lookup:** Press `Ctrl+Alt+Space` to look up words or clipboard text right inside the island.
 - 🔀 **Cross-Source Media Switching:** Swap between multiple active media players directly from the island.
 - 🗂️ **File Tray:** Drag files onto the island to park them on a shelf, click to open, or drag back out into any folder/app.
-- 🟢 **Privacy Dots & System Flyouts:** Mic/camera dots, Volume & Brightness sliders, Bluetooth battery cards, Caps/Num Lock, USB alerts, Do Not Disturb, Clipboard text/image previews, and Windows Notifications.
+- 🟢 **Privacy Dots & System Flyouts:** Mic/camera dots, Volume & Brightness sliders, Bluetooth battery cards, Caps/Num Lock, Keyboard Language (`FA`/`EN`) flyout, Internet Connect/Disconnect flyout, USB alerts, Clipboard text/image previews, and Windows Notifications.
 - 📺 **Full-Screen Autohide & Strip Mode:** Automatically hides during fullscreen apps/games, or rests as a thin strip until hovered (`Ctrl+Alt+D` instant hide/show).
 - 🎢 **360Hz+ Fluid Animations & Themes:** High-refresh spring physics, 8 curated themes + custom `#RRGGBBAA` hex colors, and real Windows DWM Blur / Acrylic backdrop.
 
@@ -210,6 +210,7 @@
 | `call.tgju.org`, `api.tgju.org` | No user data / Toman Gold, Coin, USDT chart & fallback JSON | 3.5 s after startup, every `MarketRefreshMinutes` (10m default) + refresh button (also Crypto fallback) | Turn off both `Currency & Gold Market tab` and `Crypto Market tab` |
 | `api.coingecko.com`, `api.mexc.com`, `api.gateio.ws` | Coin symbols / USD prices & 24h charts (fallback only if missing from Nobitex, Wallex & TGJU) | Crypto cycle when primary sources miss a coin or hit limits | `Custom > Crypto Market tab` |
 | `wttr.in` | `WeatherCity` (`Tehran` default, or IP if blank) / weather JSON | 3 s after startup, every 15 min | `Modules > Weather module` |
+| `www.time.ir` | No user data / current Jalali month official holidays | Only when opening the Calendar tab with Jalali enabled; cached on disk once per Jalali month | `Modules > Calendar module` or `Custom > Jalali (Shamsi) calendar` |
 | `amp.shazam.com` (+ cover URL) | Audio fingerprint peaks & random UUIDs / track info | Only on Song recognition hotkey (`Ctrl+Alt+R`) or menu item | `Modules > Song recognition (Shazam)` |
 | `lrclib.net` | Track title & artist / lyrics | On track change | `Modules > Lyrics module` (off by default) |
 | `api.dictionaryapi.dev`, `en.wikipedia.org`, `en.wiktionary.org` | Typed search query / definitions | When submitting a Quick Lookup search | `Modules > Quick Lookup` (off by default) |
@@ -219,7 +220,7 @@
 ## ⚙️ Weather City & Customization Notes
 
 - **Weather Default (`Tehran`):** `Weather City (Optional)` is hardcoded to **`Tehran`** by default. Replace it with your own city (e.g., `Mashhad`, `Shiraz`, `London`) to see your local weather, or leave it blank to detect your city via IP. **⚠️ VPN Warning:** If you leave it blank while using a VPN, your IP changes constantly and the weather widget may show cities from other countries.
-- **Full Per-Section Control:** Every dashboard tab (`ClockTab`, `CalendarModule`, `WeatherTab`, `HardwareMonitorModule` + per-metric toggles, `FileTrayModule`, `TimerTab`, `MarketModule`, `CryptoModule`, `TodoModule`, `Lyrics`), every collapsed strip item (`ClockCollapsed`, `CollapsedPillDate`, `WeatherCollapsed`, `MediaPillClock`, `TimerShowCollapsed`), every alert (`Notifications`, `UsbIndicator`, `Clipboard`, `Volume`, `Brightness`, `CapsLock`, `Battery`, `BluetoothIndicator`, `Progress`, `DoNotDisturbIndicator`), and `ShowTabPagination` can be toggled independently in **Mod Settings**.
+- **Full Per-Section Control:** Every dashboard tab (`ClockTab`, `CalendarModule`, `WeatherTab`, `HardwareMonitorModule` + per-metric toggles, `FileTrayModule`, `TimerTab`, `MarketModule`, `CryptoModule`, `TodoModule`, `Lyrics`), every collapsed strip item (`ClockCollapsed`, `CollapsedPillDate`, `WeatherCollapsed`, `MediaPillClock`, `TimerShowCollapsed`), every alert (`Notifications`, `UsbIndicator`, `Clipboard`, `Volume`, `Brightness`, `CapsLock`, `KeyboardLayout`, `NetworkIndicator`, `Battery`, `BluetoothIndicator`, `Progress`, `SongRecognition`, `QuickLookup`), and `ShowTabPagination` can be toggled independently in **Mod Settings**.
 - **Blur & Acrylic:** Requires Windows **Transparency effects** ON (**Settings → Personalization → Colors → Transparency effects**) and **Battery saver** OFF.
 - **⚠️ Right-click menu vs Mod Settings:** Theme, shape style, and pin open from the right-click menu are per-session — set persistent choices in Windhawk's **Mod Settings** tab.
 

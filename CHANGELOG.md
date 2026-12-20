@@ -4,6 +4,20 @@ All notable changes, enhancements, and bug fixes for **Dynamic Island for Window
 
 ---
 
+## [1.3.0] — 2026-12-21
+
+### ✨ New Features
+
+- **Jalali Official Holidays & Red Fridays (`www.time.ir`):** Opening the Calendar tab in Jalali mode highlights both Fridays and official Iranian holidays in red (including the Friday column header and today's indicator when applicable). Holidays are fetched lazily on demand from `https://www.time.ir/` (`day_list` JSON with HTML fallback) and cached on disk per Jalali month (`jalali_holidays.txt`) so at most one request is made per month across restarts.
+- **Keyboard Language Switch Flyout (`FA` / `EN`):** Added `Modules.KeyboardLayout` (`KeyboardLayoutMonitor`), showing a compact bilingual flyout (`FA` / `EN` and any installed Windows layout) for `1.6 s` when switching keyboard language via `Alt+Shift` or `Win+Space` (including UWP `ApplicationFrameWindow` apps), without extra hooks or popup spam on `Alt+Tab` window switches.
+- **Zero-Thread Network Connect/Disconnect Flyout:** Added `Modules.NetworkIndicator` (`NetworkMonitor`) using Windows `iphlpapi.dll` `NotifyRouteChange2` kernel route callbacks with a `550 ms` debounce and zero background polling, zero COM overhead, and zero extra threads to show bilingual `Wi-Fi` / `Ethernet` / `Internet` Connected & Disconnected alerts.
+
+### 🧹 Removed
+
+- **Removed Do Not Disturb ON/OFF Status Alert:** Completely removed the `Modules.DoNotDisturbIndicator` flyout alert (`IslandKind::DoNotDisturb`, `DoNotDisturbSnapshot`, `DrawDoNotDisturb`) while keeping silent `NotificationRespectDnD` suppression intact.
+
+---
+
 ## [1.2.1] — 2026-12-07
 
 ### ✨ Improvements

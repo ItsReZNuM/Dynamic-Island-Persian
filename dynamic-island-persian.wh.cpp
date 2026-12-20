@@ -2,7 +2,7 @@
 // @id              dynamic-island-persian
 // @name            Dynamic Island Persian
 // @description     Persian & Iranian edition of Dynamic Island for Windows with Jalali calendar, live Toman Market & Crypto tickers, Focus Timer, RTL To-Do list, and full customization.
-// @version         1.2.1
+// @version         1.3.0
 // @author          ItsReZNuM
 // @github          https://github.com/ItsReZNuM
 // @homepage        https://reznum.ir
@@ -63,6 +63,7 @@ All network requests use WinHTTP and send no personal accounts or credentials. B
 | `call.tgju.org`, `api.tgju.org` | No user data / Toman Gold, Coin, USDT chart & fallback JSON | 3.5 s after startup, then every `Market refresh interval` (10 min default) + refresh button (also Crypto fallback) | Turn off both `Currency & Gold Market tab` and `Crypto Market tab` |
 | `api.coingecko.com`, `api.mexc.com`, `api.gateio.ws` | Configured coin symbols / USD prices & 24h charts (fallback only if missing from Nobitex, Wallex & TGJU) | Each Crypto cycle only when a coin isn't covered by primary sources | `Jalali, Focus Timer, Market & To-Do > Crypto Market tab` |
 | `wttr.in` | `Weather City` (`Tehran` default, or client IP if blank) / weather JSON | 3 s after startup, then every 15 min | `Modules & Features > Weather module` |
+| `www.time.ir` | No user data / current Jalali month official holidays | Only when opening the Calendar tab with Jalali enabled; cached on disk once per Jalali month | `Modules & Features > Calendar module` or `Jalali (Shamsi) calendar` |
 | `amp.shazam.com` (+ cover URL host) | Audio frequency-peak fingerprint, random UUIDs / track match & artwork | Only when pressing the Song recognition hotkey (`Ctrl+Alt+R`) or right-click menu | `Modules & Features > Song recognition (Shazam)` |
 | `lrclib.net` | Track title & artist / synced lyrics | Only on track change | `Modules & Features > Lyrics module` (off by default) |
 | `api.dictionaryapi.dev`, `en.wikipedia.org`, `en.wiktionary.org` | User-typed search query / definitions | Only when submitting a Quick Lookup search | `Modules & Features > Quick Lookup` (off by default) |
@@ -71,7 +72,7 @@ All network requests use WinHTTP and send no personal accounts or credentials. B
 
 ## ⚙️ Full Customization & Weather Note
 
-- **Every Section Toggleable:** Turn off any dashboard tab (Clock, Calendar, Weather, Hardware Monitor, File Tray, Focus Timer, Currency Market, Crypto Market, To-Do, Lyrics), any collapsed element (Collapsed Clock, Collapsed Date, Collapsed Weather, Media Pill Clock), any popup alert (Notifications, USB/Device, Clipboard, Volume, Brightness, Caps Lock, Battery, Bluetooth, Do Not Disturb, Progress, Song Recognition, Quick Lookup), or even the side pagination dots.
+- **Every Section Toggleable:** Turn off any dashboard tab (Clock, Calendar, Weather, Hardware Monitor, File Tray, Focus Timer, Currency Market, Crypto Market, To-Do, Lyrics), any collapsed element (Collapsed Clock, Collapsed Date, Collapsed Weather, Media Pill Clock), any popup alert (Notifications, USB/Device, Clipboard, Volume, Brightness, Caps Lock, Keyboard Language, Network Status, Battery, Bluetooth, Progress, Song Recognition, Quick Lookup), or even the side pagination dots.
 - **Weather City (`Tehran` Default):** `Weather City` defaults to **`Tehran`**. Replace it with your own city (e.g., `Mashhad`, `Shiraz`, `London`), or leave it blank to auto-detect by IP. **Warning:** If you use a **VPN**, your IP changes continuously and IP-based geolocation may show weather from another country.
 - **Blur & Acrylic need Transparency effects:** Turn on **Settings > Personalization > Colors > Transparency effects** (and keep **Battery saver** off), then choose **Blur** or **Acrylic** under **Colors & Theming > Backdrop material**.
 - **Notifications:** Turn on **Settings > Privacy & security > Notifications > "Let apps access your notifications"**, or turn off `Modules > Notifications module` if you prefer not to show toasts on the island.
@@ -372,6 +373,12 @@ Based on **Dynamic Island for Windows v1.4.0** — forked from **[devcode90/Dyna
   - CapsLock: true
     $name: Caps Lock module
     $description: Shows an indicator when Caps Lock or Num Lock state changes.
+  - KeyboardLayout: true
+    $name: Keyboard language indicator
+    $description: Shows a compact flyout on the island when you switch your Windows keyboard input language (e.g. FA / EN via Alt+Shift or Win+Space).
+  - NetworkIndicator: true
+    $name: Network connect/disconnect alert
+    $description: Shows a brief status flyout when network connectivity disconnects or reconnects (Wi-Fi / Ethernet). Uses Windows route notifications with zero background polling.
   - Battery: true
     $name: Battery module
     $description: Shows an alert when your laptop battery is running low.
@@ -399,9 +406,6 @@ Based on **Dynamic Island for Windows v1.4.0** — forked from **[devcode90/Dyna
   - StatusCountdownProgress: false
     $name: Status countdown progress bar
     $description: Shows a subtle countdown progress bar at the bottom of temporary status alert cards (such as Clipboard, Notifications, and Device alerts). Disabled by default.
-  - DoNotDisturbIndicator: true
-    $name: Do Not Disturb status alert
-    $description: Shows a status alert card when Do Not Disturb is toggled in the Windows notification panel.
   - NotificationRespectDnD: true
     $name: Notifications respect Do Not Disturb
     $description: Suppresses Dynamic Island notification alerts when Windows Do Not Disturb is active.
@@ -775,6 +779,7 @@ Based on **Dynamic Island for Windows v1.4.0** — forked from **[devcode90/Dyna
 #endif
 
 #include <windows.h>
+#include <iphlpapi.h>
 #include <unknwn.h>
 #include <dwmapi.h>
 #include <shellapi.h>
@@ -1320,10 +1325,11 @@ enum class IslandKind {
     Brightness,
     BatteryLow,
     CapsLock,
+    KeyboardLayout,
+    NetworkStatus,
     Device,
     Bluetooth,
     Timer,
-    DoNotDisturb,
     Split,
     Lookup,
     SongId,
@@ -1533,6 +1539,8 @@ struct Settings {
     // The activity gate is the one that actually hides the pill; the others stop
     // the work leading up to it.
     bool capsLock = true;
+    bool keyboardLayout = true;
+    bool networkIndicator = true;
     bool timerEnabled = true;
     bool hideShowHotkeyEnabled = true;
     UINT hideShowModifiers = MOD_CONTROL | MOD_ALT | MOD_NOREPEAT;
@@ -1597,7 +1605,6 @@ struct Settings {
     D2D1_COLOR_F micDotColor = D2D1::ColorF(1.0f, 0.584f, 0.0f, 1.0f); // #FF9500
     D2D1_COLOR_F camDotColor = D2D1::ColorF(0.204f, 0.780f, 0.349f, 1.0f); // #34C759
     bool hardwareMonitorModule = true;
-    bool doNotDisturbIndicator = true;
     bool notificationRespectDnD = true;
 
     // ── Premium material / redesign ──────────────────────────────────────────
@@ -1807,6 +1814,29 @@ struct CapsLockSnapshot {
     double expiresAt = 0.0;
 };
 
+struct KeyboardLayoutSnapshot {
+    bool active = false;
+    HKL hkl = nullptr;
+    std::wstring shortCode;    // e.g. L"FA", L"EN"
+    std::wstring displayName;  // e.g. L"Persian" / L"English"
+    bool isPersian = false;
+    double expiresAt = 0.0;
+};
+
+enum class NetworkMedium {
+    Offline,
+    WiFi,
+    Ethernet,
+    Other,
+};
+
+struct NetworkStatusSnapshot {
+    bool active = false;
+    bool connected = true;
+    NetworkMedium medium = NetworkMedium::Other;
+    double expiresAt = 0.0;
+};
+
 struct TimerSnapshot {
     bool active = false;          // a session exists (running or paused)
     bool running = false;         // currently counting down
@@ -1877,12 +1907,6 @@ struct WeatherSnapshot {
     std::wstring humidity;
     std::wstring feelsLike;
     double lastUpdated = 0.0;
-};
-
-struct DoNotDisturbSnapshot {
-    bool active = false;
-    bool enabled = false;
-    double expiresAt = 0.0;
 };
 
 // One file parked on the island's shelf (#33). Kept deliberately small: the
@@ -2099,10 +2123,11 @@ struct SharedState {
     VolumeSnapshot volume;
     BrightnessSnapshot brightness;
     CapsLockSnapshot capsLock;
+    KeyboardLayoutSnapshot keyboardLayout;
+    NetworkStatusSnapshot networkStatus;
     TimerSnapshot timer;
     DeviceSnapshot device;
     BluetoothDeviceSnapshot bluetoothDevice;
-    DoNotDisturbSnapshot doNotDisturb;
     BatterySnapshot battery;
     ProgressSnapshot progress;
     SystemSnapshot system;
@@ -3885,6 +3910,8 @@ void LoadSettings() {
     next.notificationsModule = Wh_GetIntSetting(L"Modules.Notifications") != 0;
     next.usbIndicator = Wh_GetIntSetting(L"Modules.UsbIndicator") != 0;
     next.capsLock = Wh_GetIntSetting(L"Modules.CapsLock") != 0;
+    next.keyboardLayout = Wh_GetIntSetting(L"Modules.KeyboardLayout") != 0;
+    next.networkIndicator = Wh_GetIntSetting(L"Modules.NetworkIndicator") != 0;
     next.timerEnabled = Wh_GetIntSetting(L"Modules.TimerModule") != 0;
     next.calendarModule = Wh_GetIntSetting(L"Modules.CalendarModule") != 0;
     next.clockTab = Wh_GetIntSetting(L"Modules.ClockTab") != 0;
@@ -4026,7 +4053,6 @@ void LoadSettings() {
 
     next.bluetoothIndicator = Wh_GetIntSetting(L"Modules.BluetoothIndicator") != 0;
     next.bluetoothShowBattery = Wh_GetIntSetting(L"Modules.BluetoothShowBattery") != 0;
-    next.doNotDisturbIndicator = Wh_GetIntSetting(L"Modules.DoNotDisturbIndicator") != 0;
     next.notificationRespectDnD = Wh_GetIntSetting(L"Modules.NotificationRespectDnD") != 0;
 
     // ── Premium material / redesign ──────────────────────────────────────────
@@ -6739,22 +6765,7 @@ NTSTATUS NTAPI WnfDndCallback(
         val = *reinterpret_cast<const int*>(buffer);
     }
     const bool active = (val != 0);
-    static std::atomic<bool> s_firstWnf = true;
-    if (s_firstWnf.exchange(false)) {
-        g_isDnDActive.store(active);
-        return 0;
-    }
-
-    const bool prev = g_isDnDActive.exchange(active);
-    if (prev != active && g_settings.doNotDisturbIndicator) {
-        {
-            std::lock_guard lock(g_stateMutex);
-            g_state.doNotDisturb.active = true;
-            g_state.doNotDisturb.enabled = active;
-            g_state.doNotDisturb.expiresAt = NowSeconds() + 3.0;
-        }
-        TriggerNudge();
-    }
+    g_isDnDActive.store(active);
     return 0;
 }
 
@@ -7886,6 +7897,290 @@ inline std::string HttpGetBody(const wchar_t* host, const wchar_t* path,
                                      connectTimeoutMs, readTimeoutMs);
     return (res.ok && res.status == 200) ? res.body : std::string();
 }
+
+// ── Jalali Official Holidays (time.ir, cached once per Jalali month) ─────────
+// Fetches official Iranian holidays from https://www.time.ir/ lazily the first
+// time the Calendar tab is opened in a given Jalali (year, month), and persists
+// the 31-day bitmask under Wh_GetModStoragePath so no second request is made
+// until the next Jalali month even across restarts.
+namespace JalaliHolidays {
+
+std::mutex g_mutex;
+int g_cachedYear = 0;
+int g_cachedMonth = 0;
+uint32_t g_cachedMask = 0;  // bit (1u << day) for 1..31
+int g_diskCheckedYear = 0;
+int g_diskCheckedMonth = 0;
+bool g_inFlight = false;
+int g_failedYear = 0;
+int g_failedMonth = 0;
+double g_lastAttemptAt = -1e9;
+[[clang::no_destroy]] std::optional<std::thread> g_fetchThread;
+
+bool FindKeyValuePos(std::string_view text, std::string_view key, size_t startPos, size_t& outPos) {
+    // Matches both raw JSON ("key":) and Next.js RSC escaped JSON (\"key\":).
+    size_t pos = startPos;
+    while (pos < text.size()) {
+        size_t k = text.find(key, pos);
+        if (k == std::string_view::npos) return false;
+        const bool quoteBefore = (k >= 1 && text[k - 1] == '"');
+        const size_t afterKey = k + key.size();
+        if (quoteBefore && afterKey < text.size()) {
+            size_t p = afterKey;
+            if (text[p] == '\\' && p + 1 < text.size() && text[p + 1] == '"') {
+                p += 2;
+            } else if (text[p] == '"') {
+                p += 1;
+            } else {
+                pos = afterKey;
+                continue;
+            }
+            while (p < text.size() && (text[p] == ' ' || text[p] == '\t')) ++p;
+            if (p < text.size() && text[p] == ':') {
+                ++p;
+                while (p < text.size() && (text[p] == ' ' || text[p] == '\t')) ++p;
+                outPos = p;
+                return true;
+            }
+        }
+        pos = afterKey;
+    }
+    return false;
+}
+
+bool ReadIntField(std::string_view obj, std::string_view key, int& out) {
+    size_t p = 0;
+    if (!FindKeyValuePos(obj, key, 0, p) || p >= obj.size()) return false;
+    if (obj[p] < '0' || obj[p] > '9') return false;
+    int val = 0;
+    while (p < obj.size() && obj[p] >= '0' && obj[p] <= '9') {
+        val = val * 10 + (obj[p] - '0');
+        ++p;
+    }
+    out = val;
+    return true;
+}
+
+bool ReadBoolField(std::string_view obj, std::string_view key, bool& out) {
+    size_t p = 0;
+    if (!FindKeyValuePos(obj, key, 0, p)) return false;
+    if (obj.substr(p, 4) == "true") { out = true; return true; }
+    if (obj.substr(p, 5) == "false") { out = false; return true; }
+    return false;
+}
+
+bool ParseTimeIrHolidays(std::string_view html, int expectedYear, int expectedMonth, uint32_t& outMask) {
+    outMask = 0;
+    if (html.size() < 256) return false;
+
+    size_t dayListPos = 0;
+    if (FindKeyValuePos(html, "day_list", 0, dayListPos) && dayListPos < html.size() && html[dayListPos] == '[') {
+        // Verify page Jalali (year, month) from calendar_detail_list right before day_list.
+        const size_t metaStart = (dayListPos > 2048) ? (dayListPos - 2048) : 0;
+        const std::string_view metaSlice = html.substr(metaStart, dayListPos - metaStart);
+        size_t detailPos = 0;
+        if (FindKeyValuePos(metaSlice, "calendar_detail_list", 0, detailPos)) {
+            const std::string_view detailTail = metaSlice.substr(detailPos);
+            size_t basePos = 0;
+            if (FindKeyValuePos(detailTail, "base", 0, basePos) &&
+                basePos < detailTail.size() && detailTail[basePos] == '0') {
+                int pageMonth = 0, pageYear = 0;
+                const std::string_view jalaliMeta = detailTail.substr(basePos, std::min<size_t>(320, detailTail.size() - basePos));
+                if (ReadIntField(jalaliMeta, "month_index", pageMonth) &&
+                    ReadIntField(jalaliMeta, "year", pageYear)) {
+                    if (pageYear != expectedYear || pageMonth != expectedMonth) {
+                        return false;
+                    }
+                }
+            }
+        }
+
+        // Walk each `{ ... }` object inside the day_list array.
+        uint32_t mask = 0;
+        int enabledCount = 0;
+        size_t i = dayListPos + 1;
+        while (i < html.size() && html[i] != ']') {
+            if (html[i] != '{') { ++i; continue; }
+            size_t objStart = i;
+            int depth = 0;
+            while (i < html.size()) {
+                if (html[i] == '{') ++depth;
+                else if (html[i] == '}') {
+                    if (--depth == 0) { ++i; break; }
+                }
+                ++i;
+            }
+            const std::string_view obj = html.substr(objStart, i - objStart);
+            bool enabled = false;
+            if (!ReadBoolField(obj, "enabled", enabled) || !enabled) continue;
+            int day = 0;
+            if (!ReadIntField(obj, "index_in_base1", day) || day < 1 || day > 31) continue;
+            ++enabledCount;
+            bool isHol = false, isWknd = false;
+            ReadBoolField(obj, "is_holiday", isHol);
+            ReadBoolField(obj, "is_weekend", isWknd);
+            if (isHol || isWknd) {
+                mask |= (1u << day);
+            }
+        }
+        if (enabledCount >= 28) {
+            outMask = mask;
+            return true;
+        }
+    }
+
+    // Fallback: parse rendered HTML holiday cells (`mainDate__holiday`), skipping disabled spillover days.
+    uint32_t htmlMask = 0;
+    int htmlHits = 0;
+    size_t pos = 0;
+    while ((pos = html.find("mainDate__holiday", pos)) != std::string_view::npos) {
+        size_t tagStart = html.rfind('<', pos);
+        size_t tagEnd = html.find('>', pos);
+        if (tagStart == std::string_view::npos || tagEnd == std::string_view::npos) break;
+        const std::string_view tag = html.substr(tagStart, tagEnd - tagStart + 1);
+        pos = tagEnd + 1;
+        if (tag.find("disabled") != std::string_view::npos) continue;
+        size_t closeTag = html.find('<', pos);
+        if (closeTag == std::string_view::npos || closeTag - pos > 16) continue;
+        int day = 0;
+        for (size_t k = pos; k < closeTag; ++k) {
+            unsigned char ch = static_cast<unsigned char>(html[k]);
+            if (ch >= '0' && ch <= '9') {
+                day = day * 10 + (ch - '0');
+            } else if (ch == 0xDB && k + 1 < closeTag) {
+                unsigned char ch2 = static_cast<unsigned char>(html[k + 1]);
+                if (ch2 >= 0xB0 && ch2 <= 0xB9) {
+                    day = day * 10 + (ch2 - 0xB0);
+                    ++k;
+                }
+            }
+        }
+        if (day >= 1 && day <= 31) {
+            htmlMask |= (1u << day);
+            ++htmlHits;
+        }
+    }
+    if (htmlHits > 0) {
+        outMask = htmlMask;
+        return true;
+    }
+    return false;
+}
+
+std::wstring CacheFilePath() {
+    wchar_t storagePath[MAX_PATH] = {};
+    if (!Wh_GetModStoragePath(storagePath, ARRAYSIZE(storagePath)) || !storagePath[0]) {
+        return {};
+    }
+    CreateDirectoryW(storagePath, nullptr);
+    return std::wstring(storagePath) + L"\\jalali_holidays.txt";
+}
+
+bool LoadFromDisk(int year, int month, uint32_t& outMask) {
+    const std::wstring path = CacheFilePath();
+    if (path.empty()) return false;
+    HANDLE hf = CreateFileW(path.c_str(), GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE,
+                            nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (hf == INVALID_HANDLE_VALUE) return false;
+    char buf[64] = {};
+    DWORD readBytes = 0;
+    const BOOL ok = ReadFile(hf, buf, sizeof(buf) - 1, &readBytes, nullptr);
+    CloseHandle(hf);
+    if (!ok || readBytes == 0) return false;
+    int fy = 0, fm = 0;
+    unsigned int fmask = 0;
+    if (sscanf_s(buf, "%d %d %u", &fy, &fm, &fmask) == 3 && fy == year && fm == month) {
+        outMask = static_cast<uint32_t>(fmask);
+        return true;
+    }
+    return false;
+}
+
+void SaveToDisk(int year, int month, uint32_t mask) {
+    const std::wstring path = CacheFilePath();
+    if (path.empty()) return;
+    HANDLE hf = CreateFileW(path.c_str(), GENERIC_WRITE, FILE_SHARE_READ,
+                            nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (hf == INVALID_HANDLE_VALUE) return;
+    char buf[64] = {};
+    const int n = sprintf_s(buf, "%d %d %u\n", year, month, static_cast<unsigned int>(mask));
+    if (n > 0) {
+        DWORD written = 0;
+        WriteFile(hf, buf, static_cast<DWORD>(n), &written, nullptr);
+    }
+    CloseHandle(hf);
+}
+
+void FetchWorker(int year, int month) {
+    const std::string body = HttpGetBody(L"www.time.ir", L"/", 8000, 12000);
+    uint32_t mask = 0;
+    const bool ok = !body.empty() && ParseTimeIrHolidays(body, year, month, mask);
+    if (ok) {
+        SaveToDisk(year, month, mask);
+    }
+    {
+        std::lock_guard lock(g_mutex);
+        if (ok) {
+            g_cachedYear = year;
+            g_cachedMonth = month;
+            g_cachedMask = mask;
+        } else {
+            g_failedYear = year;
+            g_failedMonth = month;
+        }
+        g_inFlight = false;
+    }
+    if (ok) {
+        g_layoutDirty = true;
+    }
+}
+
+uint32_t GetMonthHolidayMask(int year, int month) {
+    if (year <= 0 || month < 1 || month > 12) return 0u;
+    bool shouldLaunch = false;
+    uint32_t result = 0u;
+    {
+        std::lock_guard lock(g_mutex);
+        if (g_cachedYear == year && g_cachedMonth == month) {
+            return g_cachedMask;
+        }
+        if (g_diskCheckedYear != year || g_diskCheckedMonth != month) {
+            g_diskCheckedYear = year;
+            g_diskCheckedMonth = month;
+            uint32_t diskMask = 0u;
+            if (LoadFromDisk(year, month, diskMask)) {
+                g_cachedYear = year;
+                g_cachedMonth = month;
+                g_cachedMask = diskMask;
+                return diskMask;
+            }
+        }
+        const double now = NowSeconds();
+        const bool cooldownActive = (g_failedYear == year && g_failedMonth == month &&
+                                     (now - g_lastAttemptAt) < 600.0);
+        if (!g_inFlight && !cooldownActive && !IsHttpShuttingDown()) {
+            g_inFlight = true;
+            g_lastAttemptAt = now;
+            shouldLaunch = true;
+        }
+    }
+    if (shouldLaunch) {
+        if (g_fetchThread && g_fetchThread->joinable()) {
+            g_fetchThread->join();
+        }
+        g_fetchThread.emplace(FetchWorker, year, month);
+    }
+    return result;
+}
+
+void Shutdown() {
+    if (g_fetchThread && g_fetchThread->joinable()) {
+        g_fetchThread->join();
+    }
+    g_fetchThread.reset();
+}
+
+}  // namespace JalaliHolidays
 
 // Percent-encodes a city name for use as a wttr.in path segment. Only spaces
 // used to be escaped, so a city containing a comma, an accent or any other
@@ -14411,6 +14706,8 @@ void DismissTransientState() {
     g_state.brightness.active = false;
     g_state.progress.active = false;
     g_state.capsLock.active = false;
+    g_state.keyboardLayout.active = false;
+    g_state.networkStatus.active = false;
     g_state.device.active = false;
     g_state.bluetoothDevice.active = false;
     g_state.battery.active = false;
@@ -16297,6 +16594,12 @@ class Renderer {
             case IslandKind::CapsLock:
                 DrawCapsLock(state, unscaledRect);
                 break;
+            case IslandKind::KeyboardLayout:
+                DrawKeyboardLayout(state, unscaledRect, settings);
+                break;
+            case IslandKind::NetworkStatus:
+                DrawNetworkStatus(state, unscaledRect, settings);
+                break;
             case IslandKind::Device:
                 DrawDevice(state, unscaledRect);
                 break;
@@ -16311,9 +16614,6 @@ class Renderer {
                 break;
             case IslandKind::Progress:
                 DrawProgress(state, unscaledRect);
-                break;
-            case IslandKind::DoNotDisturb:
-                DrawDoNotDisturb(state, unscaledRect);
                 break;
             case IslandKind::Lookup:
                 DrawLookup(state, unscaledRect, settings, now);
@@ -16829,14 +17129,26 @@ class Renderer {
                                        hero.right, hero.bottom - 26.0f * scale),
                            textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
 
+        const bool fridayOnlyWeekend = settings.jalaliWeekendFridayOnly &&
+                                       (useJalali || curLang == static_cast<int>(UiLanguage::Persian));
+        const uint32_t jalaliHolidayMask = useJalali
+            ? JalaliHolidays::GetMonthHolidayMask(jalali.year, jalali.month)
+            : 0u;
+        const D2D1_COLOR_F holidayRed = D2D1::ColorF(1.0f, 0.35f, 0.33f, 0.96f * settingsOpacity_);
+        const D2D1_COLOR_F holidayHeaderRed = D2D1::ColorF(1.0f, 0.40f, 0.38f, 0.78f * settingsOpacity_);
+        ID2D1SolidColorBrush* redDayBrush = AcquireBrush(holidayRed);
+        const bool todayIsRed = (fridayOnlyWeekend && todayDow == 5) ||
+                                (useJalali && ((jalaliHolidayMask & (1u << jalali.day)) != 0u));
+
         mutedBrush_->SetOpacity(0.70f);
         if (boldTextFormat_) {
+            ID2D1SolidColorBrush* wdBrush = (todayIsRed && redDayBrush) ? redDayBrush : mutedBrush_.Get();
             target_->DrawTextW(calendarCachedWeekdayName_.c_str(),
                                static_cast<UINT32>(calendarCachedWeekdayName_.size()),
                                boldTextFormat_.Get(),
                                D2D1::RectF(hero.left + 4.0f * scale, hero.bottom - 24.0f * scale,
                                            hero.right - 4.0f * scale, hero.bottom - 6.0f * scale),
-                               mutedBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
+                               wdBrush, D2D1_DRAW_TEXT_OPTIONS_CLIP);
         }
 
         // ── Month grid ───────────────────────────────────────────────────────
@@ -16865,14 +17177,19 @@ class Renderer {
         // A Persian calendar reads right to left: the first day of the week
         // (Saturday) sits in the rightmost column.
         const bool rtlGrid = (curLang == static_cast<int>(UiLanguage::Persian));
+        ID2D1SolidColorBrush* redHeaderBrush = AcquireBrush(holidayHeaderRed);
         mutedBrush_->SetOpacity(0.55f);
         for (int i = 0; i < 7; ++i) {
             const int visCol = rtlGrid ? (6 - i) : i;
             const D2D1_RECT_F cell = D2D1::RectF(gridStart + visCol * colW, gridTop,
                                                  gridStart + (visCol + 1) * colW, gridTop + headerH);
-            const std::wstring& initial = calendarCachedInitials_[(firstDay + i) % 7];
+            const int colDow = (firstDay + i) % 7;
+            const std::wstring& initial = calendarCachedInitials_[colDow];
+            ID2D1SolidColorBrush* hBrush = (fridayOnlyWeekend && colDow == 5 && redHeaderBrush)
+                ? redHeaderBrush
+                : mutedBrush_.Get();
             target_->DrawTextW(initial.c_str(), static_cast<UINT32>(initial.size()), headerFmt, cell,
-                               mutedBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
+                               hBrush, D2D1_DRAW_TEXT_OPTIONS_NONE);
         }
 
         // Hairline under the weekday headers.
@@ -16887,10 +17204,6 @@ class Renderer {
 
         const float markerR = std::min(colW, rowH) * 0.5f - 1.5f * scale;
 
-        // Friday-only weekends are an Iranian convention; outside Jalali/Persian
-        // mode the regular Saturday + Sunday weekend applies.
-        const bool fridayOnlyWeekend = settings.jalaliWeekendFridayOnly &&
-                                       (useJalali || curLang == static_cast<int>(UiLanguage::Persian));
         int row = 0;
         int col = startDayIdx;
         for (int d = 1; d <= monthDays; ++d) {
@@ -16901,15 +17214,21 @@ class Renderer {
             const int weekday = (firstDay + col) % 7;
             const bool isWeekend = fridayOnlyWeekend ? (weekday == 5)
                                                      : (weekday == 0 || weekday == 6);
+            const bool isOfficialHoliday = useJalali && ((jalaliHolidayMask & (1u << d)) != 0u);
+            const bool isRedDay = (fridayOnlyWeekend && weekday == 5) || isOfficialHoliday;
 
             if (d == dispDay) {
+                ID2D1SolidColorBrush* todayFill = (isRedDay && redDayBrush) ? redDayBrush : accent.Get();
                 target_->FillEllipse(
                     D2D1::Ellipse(D2D1::Point2F(cell.left + colW * 0.5f, cell.top + rowH * 0.5f),
                                   markerR, markerR),
-                    accent.Get());
+                    todayFill);
                 textBrush_->SetOpacity(1.0f);
                 target_->DrawTextW(dayText.c_str(), static_cast<UINT32>(dayText.size()), gridFmt,
                                    cell, textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
+            } else if (isRedDay && redDayBrush) {
+                target_->DrawTextW(dayText.c_str(), static_cast<UINT32>(dayText.size()), gridFmt,
+                                   cell, redDayBrush, D2D1_DRAW_TEXT_OPTIONS_NONE);
             } else if (isWeekend) {
                 mutedBrush_->SetOpacity(0.62f);
                 target_->DrawTextW(dayText.c_str(), static_cast<UINT32>(dayText.size()), gridFmt,
@@ -24202,6 +24521,149 @@ class Renderer {
         }
     }
 
+    void DrawKeyboardLayout(const SharedState& state, D2D1_RECT_F rect, const Settings& settings) {
+        if (rect.bottom - rect.top < 24.0f || rect.right - rect.left < 110.0f) return;
+        const float cy = (rect.top + rect.bottom) * 0.5f;
+        const float badgeH = (rect.bottom - rect.top) - 16.0f;
+        const float badgeW = badgeH + 10.0f;
+        const D2D1_RECT_F badge = D2D1::RectF(rect.left + 14.0f, cy - badgeH * 0.5f,
+                                              rect.left + 14.0f + badgeW, cy + badgeH * 0.5f);
+        const float br = badgeH * 0.34f;
+
+        const bool isFa = state.keyboardLayout.isPersian;
+        const D2D1_COLOR_F keyBg = isFa
+            ? WithAlpha(material_.accent, 0.24f * settingsOpacity_)
+            : material_.raisedStrong;
+        if (ID2D1SolidColorBrush* bgBrush = AcquireBrush(keyBg)) {
+            target_->FillRoundedRectangle(D2D1::RoundedRect(badge, br, br), bgBrush);
+        }
+
+        const std::wstring& code = state.keyboardLayout.shortCode;
+        if (!code.empty() && boldTextFormat_) {
+            boldTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
+            ID2D1SolidColorBrush* codeBrush = isFa
+                ? AcquireBrush(WithAlpha(material_.accent, 0.98f * settingsOpacity_))
+                : textBrush_.Get();
+            if (!codeBrush) codeBrush = textBrush_.Get();
+            textBrush_->SetOpacity(0.96f);
+            target_->DrawTextW(code.c_str(), static_cast<UINT32>(code.size()),
+                               boldTextFormat_.Get(), badge, codeBrush, D2D1_DRAW_TEXT_OPTIONS_CLIP);
+        }
+
+        const float tx = badge.right + 12.0f;
+        const D2D1_RECT_F labelRect = D2D1::RectF(tx, cy - 10.0f, rect.right - 14.0f, cy + 10.0f);
+        const std::wstring& name = state.keyboardLayout.displayName;
+        bool hasPersian = false;
+        for (wchar_t ch : name) {
+            if (ch >= 0x0600 && ch <= 0x06FF) { hasPersian = true; break; }
+        }
+        textBrush_->SetOpacity(0.95f);
+        if (hasPersian) {
+            EnsureVazirFormats(settings.todoFont, settings.textScale, false);
+            if (vazirBoldFormat_) {
+                target_->DrawTextW(name.c_str(), static_cast<UINT32>(name.size()),
+                                   vazirBoldFormat_.Get(), labelRect, textBrush_.Get(),
+                                   D2D1_DRAW_TEXT_OPTIONS_CLIP);
+            }
+        } else if (textFormat_) {
+            textFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+            textFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+            target_->DrawTextW(name.c_str(), static_cast<UINT32>(name.size()),
+                               textFormat_.Get(), labelRect, textBrush_.Get(),
+                               D2D1_DRAW_TEXT_OPTIONS_CLIP);
+            textFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
+        }
+
+        const double now = NowSeconds();
+        const float ttl = 1.6f;
+        const float remaining = Clamp(static_cast<float>(state.keyboardLayout.expiresAt - now), 0.0f, ttl);
+        DrawCountdownProgress(tx, rect.right - 14.0f, rect.bottom - 4.0f, remaining / ttl);
+        mutedBrush_->SetOpacity(0.58f);
+        textBrush_->SetOpacity(0.90f);
+    }
+
+    void DrawNetworkStatus(const SharedState& state, D2D1_RECT_F rect, const Settings& settings) {
+        if (rect.bottom - rect.top < 24.0f || rect.right - rect.left < 120.0f) return;
+        const float cy = (rect.top + rect.bottom) * 0.5f;
+        const float badgeSz = (rect.bottom - rect.top) - 16.0f;
+        const D2D1_RECT_F badge = D2D1::RectF(rect.left + 14.0f, cy - badgeSz * 0.5f,
+                                              rect.left + 14.0f + badgeSz, cy + badgeSz * 0.5f);
+        const float br = badgeSz * 0.35f;
+
+        const bool online = state.networkStatus.connected;
+        const NetworkMedium med = state.networkStatus.medium;
+        const D2D1_COLOR_F statusCol = online
+            ? D2D1::ColorF(0.20f, 0.84f, 0.44f, 0.96f * settingsOpacity_)
+            : D2D1::ColorF(1.0f, 0.34f, 0.30f, 0.96f * settingsOpacity_);
+        const D2D1_COLOR_F badgeTint = online
+            ? D2D1::ColorF(0.20f, 0.84f, 0.44f, 0.20f * settingsOpacity_)
+            : D2D1::ColorF(1.0f, 0.34f, 0.30f, 0.22f * settingsOpacity_);
+
+        if (ID2D1SolidColorBrush* bgBrush = AcquireBrush(badgeTint)) {
+            target_->FillRoundedRectangle(D2D1::RoundedRect(badge, br, br), bgBrush);
+        }
+
+        const wchar_t* glyph = L"\uE774";  // Globe
+        if (online && med == NetworkMedium::WiFi) glyph = L"\uE701";       // Wi-Fi
+        else if (online && med == NetworkMedium::Ethernet) glyph = L"\uE839";  // Ethernet
+
+        if (iconFormat_) {
+            ID2D1SolidColorBrush* glyphBrush = AcquireBrush(statusCol);
+            if (!glyphBrush) glyphBrush = textBrush_.Get();
+            iconFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
+            iconFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+            target_->DrawTextW(glyph, static_cast<UINT32>(wcslen(glyph)), iconFormat_.Get(), badge,
+                               glyphBrush, D2D1_DRAW_TEXT_OPTIONS_CLIP);
+            iconFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+            iconFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
+        }
+
+        if (ID2D1SolidColorBrush* dotBrush = AcquireBrush(statusCol)) {
+            target_->FillEllipse(D2D1::Ellipse(D2D1::Point2F(badge.right - 5.0f, badge.top + 5.0f),
+                                               2.3f, 2.3f), dotBrush);
+        }
+
+        const bool faUi = IsPersianUi();
+        std::wstring label;
+        if (online) {
+            if (med == NetworkMedium::WiFi) {
+                label = faUi ? L"\x0648\x0627\x06CC\x200C\x0641\x0627\x06CC \x0645\x062A\x0635\x0644 \x0634\x062F" : L"Wi-Fi Connected";
+            } else if (med == NetworkMedium::Ethernet) {
+                label = faUi ? L"\x0627\x062A\x0631\x0646\x062A \x0645\x062A\x0635\x0644 \x0634\x062F" : L"Ethernet Connected";
+            } else {
+                label = faUi ? L"\x0627\x06CC\x0646\x062A\x0631\x0646\x062A \x0645\x062A\x0635\x0644 \x0634\x062F" : L"Internet Connected";
+            }
+        } else {
+            label = faUi ? L"\x0627\x06CC\x0646\x062A\x0631\x0646\x062A \x0642\x0637\x0639 \x0634\x062F" : L"Internet Disconnected";
+        }
+
+        const float tx = badge.right + 12.0f;
+        const D2D1_RECT_F labelRect = D2D1::RectF(tx, cy - 10.0f, rect.right - 14.0f, cy + 10.0f);
+        textBrush_->SetOpacity(0.95f);
+        if (faUi) {
+            EnsureVazirFormats(settings.todoFont, settings.textScale, false);
+            if (vazirBoldFormat_) {
+                target_->DrawTextW(label.c_str(), static_cast<UINT32>(label.size()),
+                                   vazirBoldFormat_.Get(), labelRect, textBrush_.Get(),
+                                   D2D1_DRAW_TEXT_OPTIONS_CLIP);
+            }
+        } else if (textFormat_) {
+            textFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+            textFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+            target_->DrawTextW(label.c_str(), static_cast<UINT32>(label.size()),
+                               textFormat_.Get(), labelRect, textBrush_.Get(),
+                               D2D1_DRAW_TEXT_OPTIONS_CLIP);
+            textFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
+        }
+
+        const double now = NowSeconds();
+        const float ttl = online ? 2.4f : 3.0f;
+        const float remaining = Clamp(static_cast<float>(state.networkStatus.expiresAt - now), 0.0f, ttl);
+        DrawCountdownProgress(tx, rect.right - 14.0f, rect.bottom - 4.0f, remaining / ttl);
+        mutedBrush_->SetOpacity(0.58f);
+        textBrush_->SetOpacity(0.90f);
+    }
+
     void DrawDevice(const SharedState& state, D2D1_RECT_F rect) {
         if (rect.bottom - rect.top < 24.0f || rect.right - rect.left < 100.0f) return;
         const float cy = (rect.top + rect.bottom) * 0.5f;
@@ -24268,69 +24730,6 @@ class Renderer {
 
         DrawCountdownProgress(tx, rect.right - 14.0f, rect.bottom - 6.0f, progress);
         mutedBrush_->SetOpacity(0.58f);
-    }
-
-    void DrawDoNotDisturb(const SharedState& state, D2D1_RECT_F rect) {
-        if (rect.bottom - rect.top < 24.0f || rect.right - rect.left < 110.0f) return;
-        const float cy = (rect.top + rect.bottom) * 0.5f;
-        const float badgeSz = (rect.bottom - rect.top) - 16.0f;
-        D2D1_RECT_F badge = D2D1::RectF(rect.left + 14.0f, cy - badgeSz * 0.5f,
-                                        rect.left + 14.0f + badgeSz, cy + badgeSz * 0.5f);
-        const float br = badgeSz * 0.35f;
-
-        ComPtr<ID2D1SolidColorBrush> badgeBg;
-        target_->CreateSolidColorBrush(material_.raisedStrong, &badgeBg);
-        target_->FillRoundedRectangle(D2D1::RoundedRect(badge, br, br), badgeBg.Get());
-
-        const bool isOn = state.doNotDisturb.enabled;
-        const wchar_t* glyph = isOn ? L"\uE7ED" : L"\uEA8F";
-        textBrush_->SetOpacity(0.95f);
-        if (iconFormat_) {
-            iconFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
-            iconFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
-            target_->DrawTextW(glyph, static_cast<UINT32>(wcslen(glyph)), iconFormat_.Get(), badge,
-                               textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
-            iconFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
-            iconFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
-        }
-
-        ComPtr<ID2D1SolidColorBrush> ledBrush;
-        D2D1_COLOR_F ledColor = isOn
-            ? D2D1::ColorF(0.19f, 0.83f, 0.38f, 1.0f)
-            : D2D1::ColorF(1.0f,  1.0f,  1.0f,  0.22f);
-        target_->CreateSolidColorBrush(ledColor, &ledBrush);
-
-        const float ledR = 2.2f;
-        D2D1_POINT_2F ledCenter = D2D1::Point2F(badge.right - 5.5f, badge.top + 5.5f);
-        target_->FillEllipse(D2D1::Ellipse(ledCenter, ledR, ledR), ledBrush.Get());
-
-        const float tx = badge.right + 14.0f;
-        D2D1_RECT_F labelRect = D2D1::RectF(tx, cy - 9.0f, rect.right - 46.0f, cy + 11.0f);
-        textBrush_->SetOpacity(0.95f);
-        std::wstring label = Loc(L"Do Not Disturb");
-        target_->DrawTextW(label.c_str(), static_cast<UINT32>(label.size()),
-                           textFormat_.Get(), labelRect, textBrush_.Get(),
-                           D2D1_DRAW_TEXT_OPTIONS_CLIP);
-
-        std::wstring status = isOn ? Loc(L"On") : Loc(L"Off");
-        D2D1_RECT_F statusRect = D2D1::RectF(rect.right - 44.0f, cy - 9.0f, rect.right - 14.0f, cy + 11.0f);
-        if (isOn) {
-            textBrush_->SetOpacity(0.95f);
-            target_->DrawTextW(status.c_str(), static_cast<UINT32>(status.size()), textFormat_.Get(),
-                               statusRect, textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
-        } else {
-            mutedBrush_->SetOpacity(0.75f);
-            target_->DrawTextW(status.c_str(), static_cast<UINT32>(status.size()), textFormat_.Get(),
-                               statusRect, mutedBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
-        }
-
-        const double now = NowSeconds();
-        const float ttl = 3.0f;
-        const float remaining = Clamp(static_cast<float>(state.doNotDisturb.expiresAt - now), 0.0f, ttl);
-        const float progress = remaining / ttl;
-        DrawCountdownProgress(tx, rect.right - 14.0f, rect.bottom - 4.0f, progress);
-        mutedBrush_->SetOpacity(0.58f);
-        textBrush_->SetOpacity(0.90f);
     }
 
     void DrawBluetoothCategoryIcon(D2D1_RECT_F badge, BluetoothDeviceCategory category) {
@@ -25585,6 +25984,14 @@ Activity ActivityForKind(IslandKind kind, const Settings& settings, const Shared
             activity.width = 180.0f;
             activity.height = 42.0f;
             break;
+        case IslandKind::KeyboardLayout:
+            activity.width = 188.0f;
+            activity.height = 42.0f;
+            break;
+        case IslandKind::NetworkStatus:
+            activity.width = 224.0f;
+            activity.height = 42.0f;
+            break;
         case IslandKind::Device:
             activity.width = 240.0f;
             activity.height = 50.0f;
@@ -25596,10 +26003,6 @@ Activity ActivityForKind(IslandKind kind, const Settings& settings, const Shared
         case IslandKind::Timer:
             activity.width = 260.0f;
             activity.height = 54.0f;
-            break;
-        case IslandKind::DoNotDisturb:
-            activity.width = 220.0f;
-            activity.height = 42.0f;
             break;
         case IslandKind::Lookup:
             // Width is fixed; the real height is measured per result by
@@ -25659,16 +26062,18 @@ std::vector<IslandKind> ChooseActivities(const SharedState& state, const Setting
     if (settings.capsLock && state.capsLock.active && now < state.capsLock.expiresAt) {
         activities.push_back(IslandKind::CapsLock);
     }
+    if (settings.keyboardLayout && state.keyboardLayout.active && now < state.keyboardLayout.expiresAt) {
+        activities.push_back(IslandKind::KeyboardLayout);
+    }
+    if (settings.networkIndicator && state.networkStatus.active && now < state.networkStatus.expiresAt) {
+        activities.push_back(IslandKind::NetworkStatus);
+    }
     if (settings.usbIndicator && state.device.active && now < state.device.expiresAt) {
         activities.push_back(IslandKind::Device);
     }
     if (settings.bluetoothIndicator && state.bluetoothDevice.active &&
         now < state.bluetoothDevice.expiresAt) {
         activities.push_back(IslandKind::Bluetooth);
-    }
-    if (settings.doNotDisturbIndicator && state.doNotDisturb.active &&
-        now < state.doNotDisturb.expiresAt) {
-        activities.push_back(IslandKind::DoNotDisturb);
     }
     if (settings.volume && state.volume.active && now < state.volume.expiresAt) {
         activities.push_back(IslandKind::Volume);
@@ -25704,6 +26109,207 @@ std::vector<IslandKind> ChooseActivities(const SharedState& state, const Setting
 
     return activities;
 }
+
+// ── Keyboard Language Switch Detector (no extra hook) ────────────────────────
+namespace KeyboardLayoutMonitor {
+
+struct UwpChildTidCtx {
+    DWORD parentPid = 0;
+    DWORD childTid = 0;
+};
+
+static BOOL CALLBACK FindUwpCoreWindowTidProc(HWND child, LPARAM lp) {
+    auto* ctx = reinterpret_cast<UwpChildTidCtx*>(lp);
+    DWORD pid = 0;
+    const DWORD tid = GetWindowThreadProcessId(child, &pid);
+    if (pid != 0 && pid != ctx->parentPid && tid != 0) {
+        ctx->childTid = tid;
+        return FALSE;
+    }
+    return TRUE;
+}
+
+static bool IsInputSwitcherWindow(HWND hwnd) {
+    if (!hwnd) return false;
+    wchar_t cls[64] = {};
+    if (GetClassNameW(hwnd, cls, ARRAYSIZE(cls)) <= 0) return false;
+    return wcscmp(cls, L"Shell_TrayWnd") == 0 ||
+           wcscmp(cls, L"Shell_InputSwitchTopLevelWindow") == 0 ||
+           wcscmp(cls, L"Windows.UI.Core.CoreWindow") == 0 ||
+           wcscmp(cls, L"InputIndicator") == 0;
+}
+
+static HKL QueryForegroundLayout(HWND fg) {
+    if (!fg) return GetKeyboardLayout(0);
+    DWORD fgPid = 0;
+    DWORD fgTid = GetWindowThreadProcessId(fg, &fgPid);
+    if (!fgTid) return GetKeyboardLayout(0);
+    wchar_t cls[64] = {};
+    if (GetClassNameW(fg, cls, ARRAYSIZE(cls)) > 0 &&
+        wcscmp(cls, L"ApplicationFrameWindow") == 0) {
+        UwpChildTidCtx ctx{fgPid, 0};
+        EnumChildWindows(fg, FindUwpCoreWindowTidProc, reinterpret_cast<LPARAM>(&ctx));
+        if (ctx.childTid != 0) fgTid = ctx.childTid;
+    }
+    return GetKeyboardLayout(fgTid);
+}
+
+static void FormatLayoutInfo(HKL hkl, bool persianUi,
+                             std::wstring& outCode, std::wstring& outName, bool& outIsPersian) {
+    const LANGID langId = LOWORD(reinterpret_cast<uintptr_t>(hkl));
+    const WORD primaryLang = PRIMARYLANGID(langId);
+    const LCID lcid = MAKELCID(langId, SORT_DEFAULT);
+    outIsPersian = (primaryLang == LANG_PERSIAN);
+
+    wchar_t isoBuf[16] = {};
+    if (GetLocaleInfoW(lcid, LOCALE_SISO639LANGNAME, isoBuf, ARRAYSIZE(isoBuf)) > 0) {
+        outCode = isoBuf;
+        for (wchar_t& c : outCode) {
+            if (c >= L'a' && c <= L'z') c = static_cast<wchar_t>(c - L'a' + L'A');
+        }
+        if (outCode.size() > 3) outCode.resize(3);
+    } else {
+        outCode = outIsPersian ? L"FA" : L"EN";
+    }
+
+    if (primaryLang == LANG_PERSIAN) {
+        outName = persianUi ? L"\x0641\x0627\x0631\x0633\x06CC" : L"Persian";
+    } else if (primaryLang == LANG_ENGLISH) {
+        outName = persianUi ? L"\x0627\x0646\x06AF\x0644\x06CC\x0633\x06CC" : L"English";
+    } else {
+        wchar_t nameBuf[64] = {};
+        const LCTYPE field = persianUi ? LOCALE_SNATIVELANGUAGENAME : LOCALE_SENGLISHLANGUAGENAME;
+        if (GetLocaleInfoW(lcid, field, nameBuf, ARRAYSIZE(nameBuf)) > 0) {
+            outName = nameBuf;
+        } else {
+            outName = outCode;
+        }
+    }
+}
+
+}  // namespace KeyboardLayoutMonitor
+
+// ── Event-Driven Network Status Monitor (iphlpapi.dll, 0 threads, 0 polling) ─
+namespace NetworkMonitor {
+
+using GetBestInterface_t = DWORD(WINAPI*)(IPAddr, PDWORD);
+using GetIfEntry_t = DWORD(WINAPI*)(PMIB_IFROW);
+using RouteChangeCb_t = VOID(WINAPI*)(PVOID, PVOID, DWORD);
+using NotifyRouteChange2_t = DWORD(WINAPI*)(USHORT, RouteChangeCb_t, PVOID, BOOLEAN, HANDLE*);
+using CancelMibChangeNotify2_t = DWORD(WINAPI*)(HANDLE);
+
+HMODULE g_hIp = nullptr;
+GetBestInterface_t g_pBestIf = nullptr;
+GetIfEntry_t g_pIfEntry = nullptr;
+CancelMibChangeNotify2_t g_pCancel = nullptr;
+HANDLE g_notifyHandle = nullptr;
+std::atomic<bool> g_dirty{false};
+std::atomic<uint64_t> g_dirtyTickMs{0};
+bool g_initialized = false;
+bool g_lastConnected = true;
+NetworkMedium g_lastMedium = NetworkMedium::Other;
+
+static VOID WINAPI RouteChangeCallback(PVOID, PVOID, DWORD) {
+    g_dirtyTickMs.store(GetTickCount64(), std::memory_order_relaxed);
+    g_dirty.store(true, std::memory_order_release);
+}
+
+static void QueryState(bool& outConnected, NetworkMedium& outMedium) {
+    outConnected = false;
+    outMedium = NetworkMedium::Offline;
+    if (!g_pBestIf || !g_pIfEntry) return;
+    DWORD ifIdx = 0;
+    if (g_pBestIf(0x01010101u, &ifIdx) != NO_ERROR) return;
+    MIB_IFROW row{};
+    row.dwIndex = ifIdx;
+    if (g_pIfEntry(&row) != NO_ERROR) return;
+    if (row.dwOperStatus != IF_OPER_STATUS_OPERATIONAL || row.dwType == IF_TYPE_SOFTWARE_LOOPBACK) {
+        return;
+    }
+    outConnected = true;
+    if (row.dwType == IF_TYPE_IEEE80211) outMedium = NetworkMedium::WiFi;
+    else if (row.dwType == IF_TYPE_ETHERNET_CSMACD) outMedium = NetworkMedium::Ethernet;
+    else outMedium = NetworkMedium::Other;
+}
+
+static bool ShouldNotifyTransition(bool prevConn, NetworkMedium prevMed,
+                                   bool curConn, NetworkMedium curMed) {
+    if (prevConn != curConn) return true;
+    // Notify direct Wi-Fi <-> Ethernet handoff; ignore virtual tunnel sub-routes while already online.
+    if (curConn &&
+        (prevMed == NetworkMedium::WiFi || prevMed == NetworkMedium::Ethernet) &&
+        (curMed == NetworkMedium::WiFi || curMed == NetworkMedium::Ethernet) &&
+        prevMed != curMed) {
+        return true;
+    }
+    return false;
+}
+
+static void Subscribe() {
+    if (g_hIp) return;
+    g_hIp = LoadLibraryW(L"iphlpapi.dll");
+    if (!g_hIp) return;
+    g_pBestIf = reinterpret_cast<GetBestInterface_t>(GetProcAddress(g_hIp, "GetBestInterface"));
+    g_pIfEntry = reinterpret_cast<GetIfEntry_t>(GetProcAddress(g_hIp, "GetIfEntry"));
+    auto pNotify = reinterpret_cast<NotifyRouteChange2_t>(GetProcAddress(g_hIp, "NotifyRouteChange2"));
+    g_pCancel = reinterpret_cast<CancelMibChangeNotify2_t>(GetProcAddress(g_hIp, "CancelMibChangeNotify2"));
+    if (!g_pBestIf || !g_pIfEntry || !pNotify || !g_pCancel) {
+        FreeLibrary(g_hIp);
+        g_hIp = nullptr;
+        g_pBestIf = nullptr;
+        g_pIfEntry = nullptr;
+        g_pCancel = nullptr;
+        return;
+    }
+    QueryState(g_lastConnected, g_lastMedium);
+    g_initialized = true;
+    g_dirty.store(false, std::memory_order_relaxed);
+    if (pNotify(0 /* AF_UNSPEC */, RouteChangeCallback, nullptr, FALSE, &g_notifyHandle) != NO_ERROR) {
+        g_notifyHandle = nullptr;
+    }
+}
+
+static void Unsubscribe() {
+    if (g_notifyHandle && g_pCancel) {
+        g_pCancel(g_notifyHandle);
+        g_notifyHandle = nullptr;
+    }
+    g_dirty.store(false, std::memory_order_relaxed);
+    g_initialized = false;
+    g_pBestIf = nullptr;
+    g_pIfEntry = nullptr;
+    g_pCancel = nullptr;
+    if (g_hIp) {
+        FreeLibrary(g_hIp);
+        g_hIp = nullptr;
+    }
+}
+
+static void PollPending(double now, bool enabled, bool manuallyHidden) {
+    if (!g_initialized || !g_dirty.load(std::memory_order_acquire)) return;
+    // 550ms debounce collapses multi-step DHCP/adapter bring-up into a single alert.
+    if (GetTickCount64() - g_dirtyTickMs.load(std::memory_order_relaxed) < 550) return;
+    g_dirty.store(false, std::memory_order_relaxed);
+
+    bool curConn = false;
+    NetworkMedium curMed = NetworkMedium::Offline;
+    QueryState(curConn, curMed);
+    const bool notify = ShouldNotifyTransition(g_lastConnected, g_lastMedium, curConn, curMed);
+    g_lastConnected = curConn;
+    g_lastMedium = curMed;
+    if (notify && enabled && !manuallyHidden) {
+        {
+            std::lock_guard lock(g_stateMutex);
+            g_state.networkStatus.active = true;
+            g_state.networkStatus.connected = curConn;
+            g_state.networkStatus.medium = curMed;
+            g_state.networkStatus.expiresAt = now + (curConn ? 2.4 : 3.0);
+        }
+        TriggerNudge();
+    }
+}
+
+}  // namespace NetworkMonitor
 
 constexpr UINT WM_APP_CAPSLOCK = WM_APP + 0x444;
 HHOOK g_keyboardHook = nullptr;
@@ -28402,6 +29008,44 @@ DWORD WINAPI RenderThreadProc(void*) {
             UpdatePrivacyIndicators();
             nextPrivacyPoll = now + 2.0;  // poll every 2 s
         }
+        static double nextKbLayoutPoll = 0.0;
+        static HWND s_lastKbFg = nullptr;
+        static HKL s_lastKbHkl = nullptr;
+        static bool s_kbInit = false;
+        if (g_settings.keyboardLayout && !g_manuallyHidden.load() && now >= nextKbLayoutPoll) {
+            nextKbLayoutPoll = now + 0.08;
+            HWND fg = GetForegroundWindow();
+            if (fg && fg != hwnd && !KeyboardLayoutMonitor::IsInputSwitcherWindow(fg)) {
+                const HKL curHkl = KeyboardLayoutMonitor::QueryForegroundLayout(fg);
+                if (!s_kbInit) {
+                    s_lastKbFg = fg;
+                    s_lastKbHkl = curHkl;
+                    s_kbInit = true;
+                } else if (fg == s_lastKbFg && curHkl != s_lastKbHkl) {
+                    s_lastKbHkl = curHkl;
+                    std::wstring code, name;
+                    bool isFa = false;
+                    KeyboardLayoutMonitor::FormatLayoutInfo(curHkl, IsPersianUi(), code, name, isFa);
+                    {
+                        std::lock_guard lock(g_stateMutex);
+                        g_state.keyboardLayout.active = true;
+                        g_state.keyboardLayout.hkl = curHkl;
+                        g_state.keyboardLayout.shortCode = std::move(code);
+                        g_state.keyboardLayout.displayName = std::move(name);
+                        g_state.keyboardLayout.isPersian = isFa;
+                        g_state.keyboardLayout.expiresAt = now + 1.6;
+                    }
+                    TriggerNudge();
+                } else if (fg != s_lastKbFg) {
+                    // Window switched (Alt+Tab): update baseline silently without popping a flyout.
+                    s_lastKbFg = fg;
+                    s_lastKbHkl = curHkl;
+                }
+            }
+        } else if (!g_settings.keyboardLayout) {
+            s_kbInit = false;
+        }
+        NetworkMonitor::PollPending(now, g_settings.networkIndicator, g_manuallyHidden.load());
 
         bool timerJustCompleted = false;
         SharedState snapshot;
@@ -28438,6 +29082,14 @@ DWORD WINAPI RenderThreadProc(void*) {
             if (g_state.capsLock.active && now >= g_state.capsLock.expiresAt) {
                 g_state.capsLock.active = false;
                 snapshot.capsLock.active = false;
+            }
+            if (g_state.keyboardLayout.active && now >= g_state.keyboardLayout.expiresAt) {
+                g_state.keyboardLayout.active = false;
+                snapshot.keyboardLayout.active = false;
+            }
+            if (g_state.networkStatus.active && now >= g_state.networkStatus.expiresAt) {
+                g_state.networkStatus.active = false;
+                snapshot.networkStatus.active = false;
             }
             if (g_state.battery.active && now >= g_state.battery.expiresAt) {
                 g_state.battery.active = false;
@@ -28580,9 +29232,10 @@ DWORD WINAPI RenderThreadProc(void*) {
                                  primary.kind == IslandKind::Brightness ||
                                  primary.kind == IslandKind::BatteryLow ||
                                  primary.kind == IslandKind::CapsLock ||
+                                 primary.kind == IslandKind::KeyboardLayout ||
+                                 primary.kind == IslandKind::NetworkStatus ||
                                  primary.kind == IslandKind::Device ||
                                  primary.kind == IslandKind::Bluetooth ||
-                                 primary.kind == IslandKind::DoNotDisturb ||
                                  primary.kind == IslandKind::Lookup ||
                                  primary.kind == IslandKind::SongId ||
                                  recentTrackChange);
@@ -28973,7 +29626,7 @@ DWORD WINAPI RenderThreadProc(void*) {
         // Transient alert pills. All expire within a few seconds, so treating them as
         // continuous cannot run away.
         //
-        // Device, Bluetooth and Do Not Disturb are here only when the countdown bar
+        // Device and Bluetooth are here only when the countdown bar
         // is switched on, since that bar is the one thing on them that moves.
         const auto isTransientPill = [](IslandKind kind) {
             return kind == IslandKind::BatteryLow || kind == IslandKind::Clipboard ||
@@ -28981,7 +29634,7 @@ DWORD WINAPI RenderThreadProc(void*) {
         };
         const auto hasCountdownBar = [](IslandKind kind) {
             return kind == IslandKind::Device || kind == IslandKind::Bluetooth ||
-                   kind == IslandKind::DoNotDisturb;
+                   kind == IslandKind::KeyboardLayout || kind == IslandKind::NetworkStatus;
         };
         const bool countdownBarsOn = g_settings.statusCountdownProgress;
 
@@ -29061,6 +29714,10 @@ DWORD WINAPI RenderThreadProc(void*) {
         static int prevBat = -1;
         static bool prevCharging = false;
         static int prevProg = -1;
+        static HKL prevKbHkl = nullptr;
+        static bool prevKbActive = false;
+        static bool prevNetActive = false;
+        static bool prevNetConnected = true;
         static std::wstring prevMediaTitle;
         static bool prevPlaying = false;
 
@@ -29090,7 +29747,11 @@ DWORD WINAPI RenderThreadProc(void*) {
             snapshot.brightness.percent != prevBright ||
             snapshot.battery.percent != prevBat ||
             snapshot.battery.charging != prevCharging ||
-            snapshot.progress.percent != prevProg) {
+            snapshot.progress.percent != prevProg ||
+            snapshot.keyboardLayout.active != prevKbActive ||
+            snapshot.keyboardLayout.hkl != prevKbHkl ||
+            snapshot.networkStatus.active != prevNetActive ||
+            snapshot.networkStatus.connected != prevNetConnected) {
             needsRender = true;
             prevArtGen = snapshot.media.artGeneration;
             prevSrcIconGen = snapshot.media.sourceIconGeneration;
@@ -29107,6 +29768,10 @@ DWORD WINAPI RenderThreadProc(void*) {
             prevBat = snapshot.battery.percent;
             prevCharging = snapshot.battery.charging;
             prevProg = snapshot.progress.percent;
+            prevKbActive = snapshot.keyboardLayout.active;
+            prevKbHkl = snapshot.keyboardLayout.hkl;
+            prevNetActive = snapshot.networkStatus.active;
+            prevNetConnected = snapshot.networkStatus.connected;
         }
 
         // Track whether Ctrl+hover click-through state changed so we re-render
@@ -29312,12 +29977,14 @@ bool StartThreads() {
 #endif
     g_bluetoothThread = CreateThread(nullptr, 0, BluetoothThreadProc, nullptr, 0, nullptr);
     SubscribeDndNotification();
+    NetworkMonitor::Subscribe();
 
     return true;
 }
 
 void StopThreads() {
     UnsubscribeDndNotification();
+    NetworkMonitor::Unsubscribe();
     if (g_keyboardThreadId != 0) {
         PostThreadMessageW(g_keyboardThreadId, WM_QUIT, 0, 0);
     }
@@ -29343,6 +30010,7 @@ void StopThreads() {
         g_songIdThread->join();
     }
     g_songIdThread.reset();
+    JalaliHolidays::Shutdown();
 
     g_renderThread = nullptr;
     g_mediaThread = nullptr;

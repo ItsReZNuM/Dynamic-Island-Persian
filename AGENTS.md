@@ -39,7 +39,11 @@ Persistent engineering memory, architecture notes, and release/version-control r
     - English: `Su`, `Mo`, `Tu`, `We`, `Th`, `Fr`, `Sa`
     - Persian: `یک` (`\x06CC\x06A9`), `دو`, `سه`, `چه`, `پن`, `جم`, `شن`
   - **RTL Grid Mirroring:** In Persian UI (`curLang == UiLanguage::Persian`), weekday columns mirror right-to-left (`visCol = 6 - col`).
-  - **Friday-only Weekend:** `fridayOnlyWeekend` applies only when Jalali or Persian UI is active; Gregorian English keeps Saturday+Sunday weekends.
+  - **Friday-only Weekend & Official Holidays (`JalaliHolidays`):** `fridayOnlyWeekend` applies only when Jalali or Persian UI is active; Gregorian English keeps Saturday+Sunday weekends. In Jalali mode, both Fridays and official Iranian holidays from `https://www.time.ir/` (`day_list` JSON + `mainDate__holiday` HTML fallback) are highlighted in red; holidays are fetched lazily only when the Calendar tab opens and cached on disk in `jalali_holidays.txt` (one 4-byte bitmask per Jalali month, joined on shutdown via `JalaliHolidays::Shutdown()`).
+- **Lightweight System Flyouts (`KeyboardLayoutMonitor`, `NetworkMonitor`):**
+  - `Modules.KeyboardLayout` (`DrawKeyboardLayout`): polls active foreground `HKL` (including UWP `ApplicationFrameWindow` child threads, ignoring `Win+Space` switcher overlays) every `80 ms` with zero extra hooks, firing a `1.6 s` `FA`/`EN` flyout only when language changes on the same window (no `Alt+Tab` spam).
+  - `Modules.NetworkIndicator` (`DrawNetworkStatus`): dynamically loads `iphlpapi.dll` (`NotifyRouteChange2` + `GetBestInterface` + `GetIfEntry`, `550 ms` debounce, `CancelMibChangeNotify2` in `StopThreads`) for zero-thread, zero-polling, low-RAM Connected/Disconnected flyouts (`Wi-Fi` / `Ethernet` / `Internet`).
+  - `DoNotDisturbIndicator` popup alert was removed cleanly; silent `NotificationRespectDnD` (`g_isDnDActive`) remains active.
 
 ### Focus Timer (`TimerTabLayout`)
 - Rotary drag/scroll dial + customizable presets (`TimerFocusPresets`, `TimerBreakPresets`).
